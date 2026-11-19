@@ -44,7 +44,7 @@ Büyük dosyalar bütün okunmaz. Numaralar `5 · O0` kapanışınındır; içer
 ## 3. Mevcut durum
 
 **Beklenen durum (`5 · O0` kapanışından sonra):**
-- **Git:** dal `integrate/impl-96`, ağaç temiz, 95 commit. Uç ve kapanış: `Window 5 O0: discovery for the first Step 4 slice` (`git log --grep '^Window 5 O0:'` tek commit = uç). Etiket yok, 356 izlenen dosya. Plan §1: `5 · O0` `done`, ilk `pending` `5 · O1`.
+- **Git:** dal `integrate/impl-96`, ağaç temiz, 96 commit. Uç: onaylı takip commit'i `Window 5 O0 follow-up: shifted pipe exception lines in the hand-off` (`git log --grep '^Window 5 O0 follow-up:'` tek commit = uç); kapanış `Window 5 O0: discovery for the first Step 4 slice` (`git log --grep '^Window 5 O0:'` tek commit = `HEAD~1`). Etiket yok, 356 izlenen dosya. Plan §1: `5 · O0` `done`, ilk `pending` `5 · O1`.
 - **`5 · O0` sonuçları:** açılış, yayın ve taban tuttu (W5OPN, W5F01-W5F03); C4 push edilmişti (W5F01). `O0`+`O1` koşullu birleşimi formla onaylandı; `O0` sonunda 159,0k > 140k, `O1` ayrı oturum. Envanter plan §9.1; açık kararlar W5F30 (on madde).
 - **Yayın:** iki geçerli durum (§4 b).
 - **GitHub:** origin `ahmetxa/ishtar_cam_modes` (özel). Silinecek üç depo (`DEC-30`): `ahmetxa/ishtar` (özel), `ahmetxa/android_local_manifests`, `ahmetxa/android_device_xiaomi_ishtar` (açık); 19:08Z'de hâlâ 200 (W5F02).
@@ -60,10 +60,10 @@ Büyük dosyalar bütün okunmaz. Numaralar `5 · O0` kapanışınındır; içer
 
 Yazılanlar: plan yeni `### 9.2` (§9.1'den sonra) ve §1 aşama satırları; PROJECT_LOG §2.6 ve §11; bu dosya. Taslaklar `local://`'da kalır, commit'e girmez.
 
-**(a) Açılış kontrolleri** (alt ajanlardan önce): `git status` (temiz); `git log --oneline -8`; `git branch -vv`; `git log -1 --format=%s` = `Window 5 O0: discovery for the first Step 4 slice`; `git log --grep '^Window 5 O0:'` tek commit = uç; `git rev-list --count HEAD` = 95; `git tag` boş; `git ls-files` = 356; plan §1'de `5 · O0` `done`, ilk `pending` `5 · O1`.
+**(a) Açılış kontrolleri** (alt ajanlardan önce): `git status` (temiz); `git log --oneline -8`; `git branch -vv`; `git log -1 --format=%s` = `Window 5 O0 follow-up: shifted pipe exception lines in the hand-off`; `git log --grep '^Window 5 O0 follow-up:'` tek commit = uç; `git log --grep '^Window 5 O0:'` tek commit = `HEAD~1`; `git rev-list --count HEAD` = 96; `git tag` boş; `git ls-files` = 356; plan §1'de `5 · O0` `done`, ilk `pending` `5 · O1`.
 
 **(b) Yayın** (iki durum da geçerli; hangisi olduğu kaydedilir):
-- **(a) Push edilmedi (beklenen):** `origin/main` = `77b5ded`; `git rev-list --count origin/main..HEAD` = 1; `git ls-remote origin` üç ref = `77b5ded`; yerel `main` = `77b5ded` (ya da FF yapılıp push reddedildiyse = `HEAD`).
+- **(a) Push edilmedi (beklenen):** `origin/main` = `77b5ded`; `git rev-list --count origin/main..HEAD` = 2; `git ls-remote origin` üç ref = `77b5ded`; yerel `main` = `77b5ded` (ya da FF yapılıp push reddedildiyse = `HEAD`).
 - **(b) Push edildi** (yalnız kullanıcı `5 · O0` sonunda istediyse): `main` = `origin/main` = `integrate/impl-96` = `HEAD`; `origin/main..HEAD` = 0; üç ref = `HEAD`.
 - Başka her durum beklenmedik durumdur. Kayıt: PROJECT_LOG §11 ve plan §1 `5 · O1` satırı.
 
@@ -160,7 +160,7 @@ py -3 scripts/build-release.py --self-test
 | V2 `--mode step4 --strict` | Yalnız bilinen `strict_warning` (`execution_queue_state=READY`, baş `Faz10.1`); çıkış 1 (taban) |
 | V3 `--self-test` | `SELF-TEST: PASS`; sha256 `407fb9be180d96ff0fc6d409d27ad35d4b3de10e0ea3dea8e53a1daee33cb2e0` |
 | Kimlik taraması (Ek A.5) | `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=28` → PASS; `prose_mentions` artabilir |
-| Boru ve bayt | Boru dışı yalnız plan `:183`, `:1019` ve ledger satırları; ledger ve `Main-Planing.md` CRLF, öteki LF; NUL yalnız Ontology'de (2); Audit LF, NUL 0 |
+| Boru ve bayt | Boru dışı yalnız plan `:187`, `:1061` (`77b5ded`'de `:183`, `:1019`) ve ledger satırları; ledger ve `Main-Planing.md` CRLF, öteki LF; NUL yalnız Ontology'de (2); Audit LF, NUL 0 |
 
 - Step 4'te önce dilimin hedefli doğrulaması, sonra bu geçitler (`run-step4.md`; plan §9).
 - Kimlik taraması Ek A.5 betiğiyle, kökten `py -3`; değer basmaz. Bayraksız `build-release.py` `dist/`'i yeniden yazar: sürüm prosedürü dışında çalıştırılmaz.
@@ -177,7 +177,7 @@ py -3 scripts/build-release.py --self-test
 - **Okuma aracı:** 768 karakteri aşan satırları keser, büyük dosyada blok atlar. Tek satır için `:raw:N-N`.
 - **Ledger:** satırlar 1-9 KB; değişen satır baştan sona yazılır, sonra difflib ile "yalnız ekleme" kontrolü; CRLF baytla doğrulanır (plan §3 Bayt).
 - **Ontology'de 2 NUL:** `grep` orada sessizce sonuç vermeyebilir.
-- **Boru sayımı:** ham `|` (kaçışlı dahil) sayılır; plan `:183`, `:1019` ve ledger satırları boru dışıdır.
+- **Boru sayımı:** ham `|` (kaçışlı dahil) sayılır; plan `:187`, `:1061` (`77b5ded`'de `:183`, `:1019`) ve ledger satırları boru dışıdır.
 - **AGC değerleri:** ajanlar tercih değerini kopyalayabilir: `[value withheld]` ile maskele; `pref_*=` taramasında maskesiz eşleşme `0` olmalı.
 - **`smoke.sh`:** `-s` seçeneği yok, seri `ANDROID_SERIAL` ile; `-o` yalnız ad alır (`-o snapshots/NAME` dosya yazmaz; Ek A.6 `SMK-O`).
 - **`local://` oturumlar arasında kaybolur** (§0 adım 8): plan oturum bitmeden depoya.
