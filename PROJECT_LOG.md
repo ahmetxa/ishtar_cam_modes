@@ -225,19 +225,19 @@ Aşağıdaki her şey (2026-09-20 ölçümü, kanonik yapılandırma, son ölç�
 1. DEV §4 (2026-09-20): Kullanıcıya göre MIUI ve AOSPA'nın kerneli "has been upstreamed by third parties". K3 ile 2026-11-13'te düştü: telefon artık 5.15.215 kernelli HyperOS 4'te (§2.3).
 2. **Çelişki (giderildi):** DEV §7 "An Android 16 build ships a different binary, so the table does not carry over" diyordu; oysa IMPL-92 (L:102, L:521) pinlenmiş A16 HAL'inin md5'ini stok korumayla eşit ölçmüştü. Cümle yerinde bırakıldı; 2026-11-13'te DEV §10'a düzeltme notu eklendi (`03b0898`). Android 16 derlemesi bırakıldığı için konu kapandı.
 
-### 2.6 Bu oturumun durumu (Pencere 4 · O5, 2026-11-19)
+### 2.6 Bu oturumun durumu (Pencere 5 · O0, 2026-11-19)
 
-- **Genel durum:** Pencere 4 · O5 (son inceleme ve kapanış; plan §8.2) bitti; Pencere 4 (12. denetim) kapandı. Kapanış `Window 4 O5: final review and closing for the twelfth audit` (§11). `REV-5` ∥ `SEC-D`: P0 0, P1 0; dört bulgu `FIX4` ile düzeltildi; `GATE4` tabanla aynı. Cihaza komut gönderilmedi. Sıradaki: Pencere 5 (`5+`, K7 = (a) Step 4 dilimleri; plan §9).
-- **Açılış (2026-11-19T10:54Z):** kontrollerin hepsi tuttu: ağaç temiz, 93 commit, uç `Window 4 O4:` (tek eşleşme); `main` = `origin/main` = ls-remote'taki üç ref = `081790f`, `origin/main..HEAD` = 6; etiket yok, 356 dosya; diff kapsamı beş dosya; dört depo 200 (10:56:37Z–10:56:39Z).
-- **Taban (10:56:36Z–10:56:45Z):** plan §3 Geçitler'deki değerler; kimlik taraması PASS (`prose_mentions=28`).
-- **İnceleme:** `REV-5` (`reviewer`) ve `SEC-D` (`security-reviewer`, kabuksuz; diff `local://`'dan) tam. `REV-5`: P2 1 (Audit'teki on `AUDIT12_FINDINGS.md` çapası dört satır geride), P3 1 (§14 `:589` bayat). `SEC-D`: P2 1 (`AUDIT12_FINDINGS.md:248`'de maskesiz AGC değeri), P3 1 (Audit'te "the push" `adb push` demek).
-- **`FIX4`:** Audit'te sekiz satır (`:31`, `:45`, `:226`, `:314`, `:341`, `:421`, `:487`, `:589`), bulgu dosyasında bir satır (`:248`); betikle kopyalama kontrolü tuttu. Audit 635 satır, 102.396 B; bulgu dosyası 509 satır, 111.618 B; LF, NUL 0. Sayılar ve durumlar değişmedi.
-- **`GATE4` (11:14:57Z–11:15:07Z):** `all` 0 (yalnız `P2:6,P3:49`; P0/P1 0; 47/47/10); `step3` 0, `--strict` 1; `step4 --strict` 1 (`READY`); `step2`, `step1`, `step3-preflight` `--strict` 0; V3 PASS; kimlik taraması PASS (`prose_mentions=28`). Plan §3 Geçitler değişmedi.
-- **Gözlem (düzeltilmedi):** genişletilmiş `pref_*` taraması bu dosyanın `081790f`'ten önceki on satırında maskesiz `pref_48m_key` değeri buldu (§11, `4 · O5`). Pencere 4 diff'inin dışında ve push edilmiş; karar kullanıcının.
-- **Bağlam:** açılış 80,9k; gönderimden sonra 175,5k; üç sonuçtan sonra 201,7k; `GATE4`'ten sonra 245,4k; kapanış §11'de.
-- **Değişen dosyalar:** `Planner-docs/Sub-Planing-Audit.md` ve `AUDIT12_FINDINGS.md` (`FIX4`), `ORCHESTRATION_PLAN.md` (§1 `4` ve `4 · O5` satırları), `PROJECT_LOG.md` (§2.6, §11), `NEXT_PROMPT.md` (Pencere 5 için).
-- **Yayın:** `C4` yerel. FF, `RID`, push, `LSR` ve `DEL4` `C4`'ten sonra, ayrı onaylarla; sonuçlar kullanıcıya bildirildi, kalıcı kaydı Pencere 5 açılışında (`NEXT_PROMPT.md` §4 b, c).
-- **Bekleyen işler ve devam:** Pencere 5 · `O0` (yeni oturum, `NEXT_PROMPT.md`; plan §9): ilk Step 4 diliminin keşfi; `O0`+`O1` koşullu birleşimi açılışta sorulur.
+- **Genel durum:** Pencere 5 · O0 (ilk Step 4 diliminin keşfi; plan §9) bitti. Kapanış `Window 5 O0: discovery for the first Step 4 slice` (§11). Envanter plan §9.1 (`W5OPN`, `W5F01`–`W5F30`). `O0`+`O1` koşullu birleşimi açılışta onaylandı; `O0` sonunda bağlam 159,0k (> 140k), `O1` ayrı oturum. Cihaza komut gönderilmedi.
+- **Açılış (2026-11-19T19:08Z):** kontrollerin hepsi tuttu: ağaç temiz, 94 commit, uç `Window 4 O5:` (tek eşleşme); etiket yok; 356 dosya. Yayın durum (a): `main` = `origin/main` = `integrate/impl-96` = `77b5ded`, `origin/main..HEAD` = 0, `ls-remote` üç ref = `77b5ded`. Depolar (19:08:39Z–19:08:41Z): `ishtar_cam_modes` 200 (özel); silinecek üç depo hâlâ 200.
+- **`4 · O5` yayın sonuçları (kalıcı kayıt, plan §9.1 `W5F01`):** FF 19:02:41Z, push 19:03:56Z (reflog); `RID` PASS (`prose_mentions=28`); `LSR` üç ref = `77b5ded`; `DEL4` 19:04:01Z–19:04:03Z üç depo 200.
+- **Taban (19:08Z):** plan §3 Geçitler'deki değerler; kimlik taraması PASS (`prose_mentions=28`); `Main-Planing.md` sha256, ledger ve Audit değişmedi.
+- **Keşif:** üç salt-okur scout (S1 kuyruk, bulgular ve Audit §14; S2 `Faz10.1`; S3 bağımlılık haritası) ve `reviewer` envanter taslağı; taslak plana eklendi, `W5F28`'deki iki satır numarası (`service.sh:32`, `action.sh:30`) orkestratörce düzeltildi.
+- **Öne çıkanlar:** kuyruk READY, baş `Faz10.1` (`F10.1-01`); `Faz10.1`'in Ontology, Comprehension ve `snapshots/` yazımları orkestratörün (Ontology bayt korumalı, `-22`/`-99`); `-74` kök yöneticisi kuralı plan `:641` (`PRB` komutları) ile çelişir; `-86` host dosya modu cihaz onayından önce yapılabilir; `O1` için on açık konu (`W5F30`).
+- **Gözlem (düzeltilmedi):** bu dosyanın `081790f`'ten önceki on satırındaki maskesiz `pref_48m_key` değeri duruyor (`W5F24`); karar kullanıcının.
+- **Bağlam:** açılış 66,9k; taban sonrası 90,3k; S1 sonrası 133,3k; S3 sonrası 136,2k; S2 sonrası 138,5k; `O0` sonu 159,0k; kapanış §11'de.
+- **Değişen dosyalar:** `ORCHESTRATION_PLAN.md` (§1 Pencere 5 satırları, §3 adlandırma, §9.1), `PROJECT_LOG.md` (§2.6, §11), `NEXT_PROMPT.md` (`5 · O1` için).
+- **Yayın:** kapanış commit'i yerel; FF ve push bu aşamada planlı değil, yalnız kullanıcı isterse ayrı onaylarla.
+- **Bekleyen işler ve devam:** Pencere 5 · `O1` (yeni oturum, `NEXT_PROMPT.md`; plan §9): dilim seçimi, aşama ve görev planı, `W5F30` kararları, plan onayı.
 
 ## 3. Kronoloji
 
@@ -1350,3 +1350,15 @@ Ek not: `docs/pre-rental-plan.md`'deki "Step 1–4" o planın kendi sırasıdır
 - **Doğrulama:** değişen dosyalarda bayt ve boru kontrolü ve kimlik taraması (Ek A.5); `git diff --stat` ile `Planner-docs/` içinde yalnız Audit.
 - **Bağlam (Ek A.7):** açılış 80,9k; gönderimden sonra 175,5k; `SEC-D`'den sonra 185,7k; üç sonuçtan sonra 201,7k; `GATE4`'ten sonra 245,4k; bu girdi yazılırken ≈ 260k (tahmin ≈ 220k; fark: uzun plan okumaları ve iki kez gönderilen taslak görevi).
 - **Kapanış:** `Window 4 O5: final review and closing for the twelfth audit` (yerel commit). FF, `RID`, push, `LSR` ve `DEL4` bu commit'ten sonra, ayrı onaylarla; sonuçları kullanıcıya bildirildi, kalıcı kaydı Pencere 5 açılışında. Sonraki oturum: Pencere 5 · O0 (`NEXT_PROMPT.md`; plan §9).
+
+**2026-11-19: Pencere 5 · O0 (omp, yirmi dördüncü pencere).** Kapsam: `ORCHESTRATION_PLAN.md` §9, ilk Step 4 diliminin keşfi (açılış, `4 · O5` yayın kaydı, taban, S1–S3, envanter §9.1). Bu girdi bir IMPL satırı değildir; ledger'a yazılmadı. `Planner-docs/`'a, `docs/`'a ve cihaza dokunulmadı.
+
+- **Açılış (2026-11-19T19:07Z–19:09Z, salt-okur):** ağaç temiz; 94 commit, uç `Window 4 O5:` (tek eşleşme); etiket yok; 356 dosya; yayın durum (a): `main` = `origin/main` = `integrate/impl-96` = `77b5ded`, `origin/main..HEAD` 0, `ls-remote` üç ref = `77b5ded`; dört depo 200 (19:08:39Z–19:08:41Z); snapshot değişmedi.
+- **`4 · O5` yayın sonuçları:** FF 19:02:41Z, push 19:03:56Z (reflog); `RID` PASS; `LSR` üç ref = `77b5ded`; `DEL4` 19:04:01Z–19:04:03Z üç depo 200. `RID` ve `DEL4` `4 · O5` oturum dökümünden okundu (`archive`); plan §9.1 `W5F01`.
+- **Taban (19:08Z):** plan §3 Geçitler'deki değerler; V3 PASS; kimlik taraması PASS (`prose_mentions=28`).
+- **Orkestrasyon şablonu:** komut Faz 0–5'i (yeni dal, kontrat, paralel uygulama, entegrasyon, son inceleme) ve plan tablosunda durmayı istiyordu; plan kazandı (§0, §9): yalnız `O0` yürüdü, yeni dal yok; Faz 2–5 sonraki oturumların `O2`–`O5`'idir.
+- **Soru:** `O0`+`O1` birleşimi (form): koşullu birleşim seçildi; `O0` sonunda bağlam 159,0k > 140k olduğu için `O1` ayrı oturum.
+- **Keşif:** S1 (kuyruk, bulgular, Audit §14), S2 (`Faz10.1`), S3 (bağımlılık haritası) salt-okur scout; `InvDraft` (`reviewer`) envanter taslağını yazdı; taslak plana betikle eklendi (§9.1, 38 satır; LF, NUL 0); `W5F28`'deki iki satır numarası `grep` ile düzeltildi (`service.sh:32`, `action.sh:30`). `NP5O1Draft` (`reviewer`) `NEXT_PROMPT.md` taslağını yazdı, `cp` ile kondu.
+- **Bulgu özeti:** P0/P1 yok. `Faz10.1`'in sıcak nokta yazımları (Ontology, Comprehension, `snapshots/`) orkestratörün; `-74`, `-86`, `-66` `Faz10.1`'i bağlar; `Index:165` ve `-67`'nin yanlış destek eylemi; `O1` için on karar (`W5F30`).
+- **Bağlam (Ek A.7):** açılış 66,9k; taban sonrası 90,3k; S1 133,3k; S3 136,2k; S2 138,5k; `O0` sonu 159,0k; bu girdi yazılırken 184,8k (tahmin: `O0` sonu 120–140k; fark: uzun düşünme ve plan okumaları).
+- **Kapanış:** `Window 5 O0: discovery for the first Step 4 slice` (yerel commit). FF ve push planlı değil. Sonraki oturum: Pencere 5 · O1 (`NEXT_PROMPT.md`; plan §9, §9.1).

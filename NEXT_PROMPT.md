@@ -1,20 +1,20 @@
 # NEXT_PROMPT - ishtar (yeni oturum için)
 
 > **Kullanım notu:** Yeni pencereyi depo kökünde (`C:\Users\ahmet\Documents\Projeler\ishtar`) aç, omp'u buradan başlat, iki `---` çizgisi arasını ilk mesaj olarak yapıştır.
-> Pencere 4 · O5'in kapanış commit'inde yazıldı. Aşama: **Pencere 5 · O0 - İlk Step 4 diliminin keşfi** (plan §1 `5+`, K7 = (a), plan §9). Öneri: `O0`+`O1` tek oturumda (§1). Özettir; nihai kaynak plan, ledger ve `PROJECT_LOG.md`'dir.
+> Pencere 5 · O0'ın kapanışında yazıldı. Aşama: **Pencere 5 · O1 - İlk Step 4 diliminin planı** (plan §1 `5 · O1`, §9, §9.1). Oturum yalnız `O1`'i yürütür, plan "onay"ında durur, sonra kapanır; `O2` ve sonrası başlamaz. Kullanıcının orkestrasyon şablonundaki 2-5. fazlar `O2`-`O5`'e karşılık gelir (sonraki oturumlar). Özettir; nihai kaynak plan, ledger ve `PROJECT_LOG.md`'dir.
 
 ---
 
 ## 0. Rol ve ilk kurallar
 
 Orkestratör olarak devam ediyorsun. `ishtar`, kullanıcının Xiaomi 13 Ultra'sı (`dc27e5d0`) için root tabanlı kamera özelleştirmesidir (`ishtar-cam-modes` v2.2, `ishtar-aon-fix` v1.1, AGC yapılandırması; AOSPA Android 15'te ölçüldü). ROM derleme bırakıldı (`DEC-28`): telefon HyperOS 4'te, proje modülleri kurulu değil.
-Pencere 4 (12. denetim, ClaudeQB Step 3) bitti: Audit `PASS_WITH_WARNINGS`, P0 0, P1 0; kuyruk READY, baş `Faz10.1`. Pencere 5 ilk Step 4 dilimidir (plan §9; `run-step4.md`).
+Pencere 4 (12. denetim) bitti: Audit `PASS_WITH_WARNINGS`, P0 0, P1 0; kuyruk READY, baş `Faz10.1`. Pencere 5 ilk Step 4 dilimidir (plan §9; `run-step4.md`). `5 · O0` (keşif) kapandı: envanter plan §9.1 (`W5OPN`, `W5F01`-`W5F30`).
 
-1. **Tek aşama:** plan §1'de `4 · O5` `done`, ilk `pending` `5+` (`:77`). Bu oturum yalnız Pencere 5 · `O0`'ı yürütür; kullanıcı açılışta birleşimi onaylarsa `O1`'i de (§1). `O2` ve sonrası bu oturumda başlamaz.
+1. **Tek aşama:** plan §1'de `5 · O0` `done`, ilk `pending` `5 · O1` (`:79`). Bu oturum yalnız `5 · O1`'i yürütür; plan onayından sonra kapanış. `O2` ve sonrası bu oturumda başlamaz.
 2. **Plan kazanır:** bu dosya planla çelişirse plan geçerlidir; çelişki kullanıcıya söylenir.
-3. **Dilimi kuyruk belirler:** hangi `Faz10.x` olduğu `O0`/`O1`'de Audit §12 kuyruğundan, Index sırasıyla seçilir (baş `Faz10.1`). Her dilim bir fazdır; küçük dilimler, toplam tahmin izin verirse, bir fazda birleşir (en çok dört; plan §9).
-4. **Cihaz** (plan §3 Cihaz, §9): Pencere 4'ün "cihaza komut yok" kuralı Pencere 4 ile bitti. adb yalnız `platform-tools/adb.exe -s dc27e5d0`; betikler `ANDROID_SERIAL=dc27e5d0 MSYS_NO_PATHCONV=1` ile. Ajan yalnız salt-okunur komut çalıştırır. Kurulum, mod değiştirme, deklanşör, izin diyaloğu ve AGC tercihlerine yazma kullanıcıdadır ve onay ister. Her cihaz değişikliği `smoke.sh` ile önce ve sonra ölçülür; yalnız `BEGIN COMPARABLE`…`END COMPARABLE` karşılaştırılır. AOSPA A15 ölçümleri HyperOS 4'te varsayılmaz.
-5. **Onay kapıları** (plan §0 adım 5, 9; kısa evet/hayır): `O0`+`O1` birleşimi (açılışta); `O1` sonunda plan onayı; FF; her push ayrı; cihaz eylemi; AGC tercihlerine yazma. Depoları kullanıcı siler (`DEC-30`). Kapanış ve yerel commit beklenmedik durum yoksa sorulmadan atılır (§0 adım 4).
+3. **Dilimi kuyruk belirler:** Audit §12 kuyruğu, Index sırasıyla (baş `Faz10.1`). Her dilim bir fazdır; küçük dilimler, toplam tahmin izin verirse, bir fazda birleşir (en çok dört; plan §9, W5F29).
+4. **Cihaz** (plan §3 Cihaz, §9): adb yalnız `platform-tools/adb.exe -s dc27e5d0`; betikler `ANDROID_SERIAL=dc27e5d0 MSYS_NO_PATHCONV=1` ile. Ajan yalnız salt-okunur komut çalıştırır. Kurulum, mod değiştirme, deklanşör, izin diyaloğu ve AGC tercihlerine yazma kullanıcıdadır ve onay ister. Her cihaz değişikliği `smoke.sh` ile önce ve sonra ölçülür; yalnız `BEGIN COMPARABLE`…`END COMPARABLE` karşılaştırılır. AOSPA A15 ölçümleri HyperOS 4'te varsayılmaz. `O1` cihaza dokunmaz.
+5. **Onay kapıları** (plan §0 adım 5, 9; kısa evet/hayır): `O1` plan onayı; FF; her push ayrı; cihaz eylemi; AGC tercihlerine yazma. Depoları kullanıcı siler (`DEC-30`). Kapanış ve yerel commit beklenmedik durum yoksa sorulmadan atılır (§0 adım 4).
 6. **Beklenmedik durum** (plan §0 adım 6): açılış ya da yayın §4 (a)-(c)'ye uymuyor; taban §7'den sapıyor; olgu planla ya da Ek A ile çelişiyor (silinmesi beklenen deponun 404'ü sayılmaz, kaydedilir); P0/P1 ya da güvenlik bulgusu; alt ajan sahiplik dışına taşıyor; planda olmayan eylem; aşamayı durduran araç arızası. Commit, FF ve push yok; kullanıcıya sade dille iki ya da üç seçenek ve önerin.
 7. **Plan dışı düzenleme yok:** alt plan, Index ve `Main-Planing.md` kullanıcıya sorulmadan düzenlenmez; gereken plan değişikliği sınırlı bir Step 2 düzeltmesine gider (Audit §14).
 8. **Planlı bölme** (beklenmedik durum değil): bağlam 300k'yı geçerse yeni görev yok; kalan iş §1'de `in_progress` yazılır, bu dosya devam için yeniden yazılır (plan §0 adım 7, 9).
@@ -23,46 +23,49 @@ Kullanıcıyla Türkçe, kısa ve sade konuş. Plan, PROJECT_LOG ve bu dosya Tü
 
 ## 1. Döngü ve bağlam bütçesi
 
-- **Eşik 400k** (plan §0 adım 9): Ek A.7 betiğiyle (`eval`) her alt ajan sonucundan sonra ve en geç her beş turda ölç; 250k'dan sonra her turda. 300k'dan sonra yeni görev yok; kapanış 400k'dan önce biter. Hedef 240k.
-- **`O0`+`O1` birleşimi** (plan §9; sınır 240k, §0 adım 9): ölçülen açılış okuma ve tabanla ≈ 80-115k (`4 · O4` 70,5k → taban sonrası 116k; `4 · O5` 80,9k); `O0` ≈ 12 × 6k ≈ 72k; `O1` ≈ 8 × 12k ≈ 96k; toplam ≈ 250-280k > 240k. Öneri, `4 · O1+O2` emsaliyle koşullu birleşim: `O0` kapanınca bağlam ≤ 140k ise `O1` aynı oturumda başlar, değilse `O1` ayrı oturumdur. Kullanıcı açılışta onaylar; `4 · O5` ölçümleri PROJECT_LOG §11'de.
-- **Sonrası** (plan §9): `O2`-`O4` birleşimi dilimin `O1` planında onaylanır; `O5` ayrı oturum. Aşama tablosu oturum başına tahmin taşır.
+- **Eşik 400k, hedef 240k** (plan §0 adım 9): Ek A.7 betiğiyle (`eval`) her alt ajan sonucundan sonra ve en geç her beş turda ölç; 250k'dan sonra her turda. 300k'dan sonra yeni görev yok; kapanış 400k'dan önce biter.
+- **Ölçülen açılışlar:** `4 · O5` 80,9k; `5 · O0` 66,9k (taban sonrası 90,3k). `5 · O0` sonunda bağlam 159,0k > 140k olduğu için `O1` ayrı oturum oldu (W5F04).
+- **`O1` tahmini:** ≈ 90k + 8 tur × 12k ≈ 190k. Uzun plan okumaları scout'la (dönüş ≤ 4 KB).
+- **Sonrası** (plan §9 varsayılanı): `O1` planı `O2`-`O4` birleşimini oturum başına tahminle önerir; `O5` ayrı oturum.
 
 ## 2. Okuma sırası
 
-Büyük dosyalar bütün okunmaz. Numaralar `4 · O5` kapanışınındır; içerikle doğrula.
+Büyük dosyalar bütün okunmaz. Numaralar `5 · O0` kapanışınındır; içerikle doğrula.
 
-1. Plan §0 (`:9`-`:44`), §1 (`:47`-`:77`), §3 (`:99`-`:125`; Geçitler `:111`-`:112`, Cihaz `:122`), §9 (`:918`-`:925`).
-2. Ek A.5 (`:1077`-`:1122`), A.7 (`:1150`-`:1171`).
-3. PROJECT_LOG §2.6 (`:228`-`:240`), §11'in son girdisi (`4 · O5`), §5.5 (kimlik değeri, tek cihaz penceresi).
+1. Plan §0 (`:9`-`:45`), §1 (`:46`-`:83`), §3 (`:102`-`:129`; Geçitler `:114`-`:116`, Cihaz `:126`), §9 (`:922`-`:930`), §9.1 (`:931`-`:967`).
+2. Ek A.5 (`:1119`-`:1164`), A.7 (`:1192`-`:1213`).
+3. PROJECT_LOG §2.6, §11'in son girdisi (`5 · O0`), §5.5 (kimlik değeri, tek cihaz penceresi).
 4. `C:/Users/ahmet/.claude/plugins/cache/claudeqb/claudeqb/0.2.1/skills/claudeqb/references/handoffs/run-step4.md` (Step 4 sözleşmesi, durma kapıları).
-5. `Planner-docs/Sub-Planing-Audit.md` §12 (`:409`-`:490`; yalnız `Faz10.x` satırları, kuyruk, insan kapıları) ve §14 (`:583`-`:623`; Step 4 istemi).
-6. Ledger §4 `:69`-`:115`; `Faz10.1`-`10.5` `:111`-`:115` (CRLF).
-7. Aday alt planlar (`Planner-docs/Faz-10-Plans/`): yalnız `O0`'ın seçtiği aralıklar; büyükse scout.
+5. `Planner-docs/Sub-Planing-Audit.md` §12 (`:409`-`:490`), §13 yalnız W5F10-W5F14'teki bulgular, §14 (`:583`-`:623`).
+6. Ledger `:111` (`Faz10.1`, CRLF).
+7. `Faz10.1` alt planı (`Planner-docs/Faz-10-Plans/`) yalnız hedefli aralıklar: görevler `:75`-`:105`, kabul `:124`-`:131`, §9 tablosu `:135`-`:148`, `:154`-`:166`; ya da scout.
+8. `Planner-docs/Project-Comprehension.md`'de `Faz10.1` ile ilgili satırlar.
 
 ## 3. Mevcut durum
 
-**Beklenen durum (`4 · O5` kapanışından sonra):**
-- **Git:** dal `integrate/impl-96`, ağaç temiz, 94 commit. Uç ve kapanış: `Window 4 O5: final review and closing for the twelfth audit` (`git log --grep '^Window 4 O5:'` tek commit = uç). Etiket yok, 356 izlenen dosya. Plan §1: `4 · O5` `done`, ilk `pending` `5+` (`:77`).
-- **Yayın:** iki geçerli durum (§4 b). FF, `RID`, push, `LSR` ve `DEL4` `C4`'ten sonraydı; sonuçlarını bu açılış kalıcı kaydeder.
-- **GitHub:** son ölçüm PROJECT_LOG §11 (`4 · O5`). Origin `ahmetxa/ishtar_cam_modes` (özel). Silinecek üç depo (`DEC-30`, plan Ek A `:1000`): `ahmetxa/ishtar` (özel), `ahmetxa/android_local_manifests`, `ahmetxa/android_device_xiaomi_ishtar` (açık).
-- **Audit** (`4 · O5` `FIX4` sonrası: 635 satır, 102.396 B, LF, NUL 0): `status: PASS_WITH_WARNINGS` (`:10`); §12 47 satır (34 COMPLETE, 7 SUPERSEDED, 1 DEFERRED `Faz4.6`, 5 READY_WITH_WARNINGS `Faz10.1`-`10.5`); kuyruk READY, baş `Faz10.1` (`F10.1-01`, `independent`); §13 P0 0, P1 0, P2 6, P3 49. `AUDIT12_FINDINGS.md` kanıttır: 509 satır, 111.618 B.
-- **Açık P2'ler** (Audit §14): `AUDIT-FIX-22`, `-69`, `-70`, `-78`, `-80`, `-86`; P3 45 `open`, kabul `-25`, `-33`, `-94`, `-95`. Uyarıdır, engel değil; aleyhlerine iş yapılmaz.
+**Beklenen durum (`5 · O0` kapanışından sonra):**
+- **Git:** dal `integrate/impl-96`, ağaç temiz, 95 commit. Uç ve kapanış: `Window 5 O0: discovery for the first Step 4 slice` (`git log --grep '^Window 5 O0:'` tek commit = uç). Etiket yok, 356 izlenen dosya. Plan §1: `5 · O0` `done`, ilk `pending` `5 · O1`.
+- **`5 · O0` sonuçları:** açılış, yayın ve taban tuttu (W5OPN, W5F01-W5F03); C4 push edilmişti (W5F01). `O0`+`O1` koşullu birleşimi formla onaylandı; `O0` sonunda 159,0k > 140k, `O1` ayrı oturum. Envanter plan §9.1; açık kararlar W5F30 (on madde).
+- **Yayın:** iki geçerli durum (§4 b).
+- **GitHub:** origin `ahmetxa/ishtar_cam_modes` (özel). Silinecek üç depo (`DEC-30`): `ahmetxa/ishtar` (özel), `ahmetxa/android_local_manifests`, `ahmetxa/android_device_xiaomi_ishtar` (açık); 19:08Z'de hâlâ 200 (W5F02).
+- **Audit** (değişmedi: 635 satır, 102.396 B, LF, NUL 0): `status: PASS_WITH_WARNINGS`; §12 47 satır (34 COMPLETE, 7 SUPERSEDED, 1 DEFERRED `Faz4.6`, 5 READY_WITH_WARNINGS `Faz10.1`-`10.5`); kuyruk READY, baş `Faz10.1` (`F10.1-01`, `independent`); §13 P0 0, P1 0, P2 6, P3 49. `AUDIT12_FINDINGS.md` kanıttır.
+- **Açık P2'ler** (Audit §14): `AUDIT-FIX-22`, `-69`, `-70`, `-78`, `-80`, `-86`; P3 45 `open`, kabul `-25`, `-33`, `-94`, `-95`. Uyarıdır, engel değil.
 - **Kuyruk** (Audit §12): `Faz10.1`; sonra `10.2`, `10.3`, `10.4` (`Faz10.1` notlarından sonra; `Faz10.4`'ün telefon yarısı `F10.2-04`'ten sonra); `Faz10.5` en son. Aynı anda tek cihaz penceresi (`-67`, `-71`).
-- **Snapshot:** `Main-Planing.md` sha256 `6790b6aed65fe6ae69eb6920e9187b4cc8484a0408838207c6c058f2117b7cc2`, 406 satır, CRLF; ledger 662 satır, CRLF, NUL 0 (`4 · O5` ölçümü). Snapshot değiştiyse dur (`run-step4.md`).
-- **Kapasite:** `reviewer` ve `security-reviewer` 1M (`4 · O5`'te görüldü); `security-reviewer` kabuksuz; `task` ajanı 100K: büyük okumalı taslak `reviewer`'a verilir (`4 · O5`).
-- **Açık gözlem (`4 · O5`, düzeltilmedi):** PROJECT_LOG'un `081790f`'ten önceki on satırında maskesiz `pref_48m_key` değeri (PROJECT_LOG §11, `4 · O5`); `AUDIT-FIX-81` sınıfı. Maskeleme ya da kural daraltması kullanıcı kararıdır.
-- **Sürüm:** v2.2 / versionCode 13 (`DEC-29`). Kimlikler `IMPL-97`'den devam eder (plan §9).
+- **Snapshot:** `Main-Planing.md` sha256 `6790b6aed65fe6ae69eb6920e9187b4cc8484a0408838207c6c058f2117b7cc2`, 406 satır, CRLF; ledger 662 satır, CRLF, NUL 0. Snapshot değiştiyse dur (`run-step4.md`).
+- **Kapasite:** `reviewer` ve `scout` 1M (`5 · O0`'da görüldü); `security-reviewer` kabuksuz; `task` ajanı 100K: büyük okumalı taslak `reviewer`'a verilir.
+- **Açık gözlem (düzeltilmedi, W5F24):** PROJECT_LOG'un `081790f`'ten önceki on satırında maskesiz `pref_48m_key` değeri; `AUDIT-FIX-81` sınıfı. Maskeleme ya da kural daraltması kullanıcı kararıdır.
+- **Sürüm:** v2.2 / versionCode 13 (`DEC-29`). Kimlikler `IMPL-97`'den devam eder (W5F23).
 
-## 4. Bu oturum: `5 · O0` (onaylanırsa `+ O1`)
+## 4. Bu oturum: `5 · O1`
 
-Yazılanlar: plan §1 (Pencere 5 satırları), keşif envanteri, onaylanırsa plan bölümü; PROJECT_LOG §2.6 ve §11; bu dosya. Taslaklar `local://`'da kalır, commit'e girmez.
+Yazılanlar: plan yeni `### 9.2` (§9.1'den sonra) ve §1 aşama satırları; PROJECT_LOG §2.6 ve §11; bu dosya. Taslaklar `local://`'da kalır, commit'e girmez.
 
-**(a) Açılış kontrolleri** (alt ajanlardan önce): `git status` (temiz); `git log --oneline -8`; `git branch -vv`; `git log -1 --format=%s` = `Window 4 O5: final review and closing for the twelfth audit`; `git log --grep '^Window 4 O5:'` tek commit = uç; `git rev-list --count HEAD` = 94; `git tag` boş; `git ls-files` = 356; plan §1'de `4 · O5` `done`, ilk `pending` `5+`.
+**(a) Açılış kontrolleri** (alt ajanlardan önce): `git status` (temiz); `git log --oneline -8`; `git branch -vv`; `git log -1 --format=%s` = `Window 5 O0: discovery for the first Step 4 slice`; `git log --grep '^Window 5 O0:'` tek commit = uç; `git rev-list --count HEAD` = 95; `git tag` boş; `git ls-files` = 356; plan §1'de `5 · O0` `done`, ilk `pending` `5 · O1`.
 
 **(b) Yayın** (iki durum da geçerli; hangisi olduğu kaydedilir):
-- **(a) Push edildi:** `main` = `origin/main` = `integrate/impl-96` = `HEAD`; `git rev-list --count origin/main..HEAD` = 0; `git ls-remote origin` üç ref = `HEAD`.
-- **(b) Push edilmedi:** `origin/main` = `081790f`; `origin/main..HEAD` = 7; `git ls-remote origin` üç ref = `081790f`; yerel `main` = `081790f` (FF reddedildi) ya da = `HEAD` (FF yapıldı, push reddedildi).
-- Başka her durum beklenmedik durumdur. Kalıcı kayıt: PROJECT_LOG §11 ve plan §1'deki yeni Pencere 5 satırı (plan §9). (b)'de FF ve push yalnız kullanıcı isterse, ayrı onaylarla.
+- **(a) Push edilmedi (beklenen):** `origin/main` = `77b5ded`; `git rev-list --count origin/main..HEAD` = 1; `git ls-remote origin` üç ref = `77b5ded`; yerel `main` = `77b5ded` (ya da FF yapılıp push reddedildiyse = `HEAD`).
+- **(b) Push edildi** (yalnız kullanıcı `5 · O0` sonunda istediyse): `main` = `origin/main` = `integrate/impl-96` = `HEAD`; `origin/main..HEAD` = 0; üç ref = `HEAD`.
+- Başka her durum beklenmedik durumdur. Kayıt: PROJECT_LOG §11 ve plan §1 `5 · O1` satırı.
 
 **(c) GitHub:** dört depo `gh api -i repos/ahmetxa/<ad>` (UTC; `gh` yolu §8). `ishtar_cam_modes` (özel) 200 olmalı; değilse beklenmedik durum. Silinecek üç depoda 404 = silinmiş: öngörülmüş değişiklik, kaydedilir (plan §0 adım 6); 200 de kaydedilir.
 
@@ -70,31 +73,28 @@ Yazılanlar: plan §1 (Pencere 5 satırları), keşif envanteri, onaylanırsa pl
 
 **(e) Taban** (§7): V1, `step2`, `step1`, `step3-preflight` `--strict`, `step3` (bayraksız ve `--strict`), V2, V3, kimlik taraması. Sapma beklenmedik durumdur.
 
-**(f) `O0` keşif** (salt-okur):
-- Audit §12/§14 ve ledger `:111`-`:115`: kuyruk, durumlar, ön koşullar, insan kapıları, ilgili P2/P3'ler.
-- Aday dilimin alt planı: §9 uygulama sözleşmesi tablosu (yazma yolları), kabul kriterleri, doğrulama komutları, cihaz adımları; büyükse scout.
-- Audit §14 destek eylemleri (ön koşul değil): Phase 10 metin bulguları için sınırlı Step 2 düzeltmesi, Main bulguları için Step 1 düzeltmesi, bir Index düzeltmesi. Kaydedilir; karar `O1`'de kullanıcının.
-- Envanter oturum bitmeden depoya yazılır (plan §0 adım 8); önceki fazlarda fazın plan bölümüydü (§7.1, §8.1). Olgu kimliği önerisi (plan dışı): `W5OPN`, `W5F01`…
+**(f) `O1` planı:**
+- **Dilim seçimi** kuyruktan: yalnız `Faz10.1` ya da W5F29'a göre bir grup (en çok dört dilim; `Faz10.5` asla `Faz10.1` ile aynı fazda değil).
+- **Aşama ve görev tablosu**, oturum başına tahminle (§0 adım 9); `O2`-`O4` birleşim önerisi (plan §9 varsayılanı).
+- **Sahiplik:** `Faz10.1` §9'un yeni dosyaları `scripts/hyperos4-probe.py` ve `docs/hyperos4-adaptation-notes.md`, her biri tek sahip. Sıcak noktalar yalnız orkestratörde: `snapshots/`, Ontology (`-22`/`-99`'a göre bayt koruyarak), Comprehension, ledger §4/§5, plan (W5F11, W5F16).
+- **Kabul:** alt planın kriterleri, plan §3 geçitleri; cihaz adımları yalnız onayla; öngörü ve karar kuralı ölçümden önce yazılır.
+- **W5F30'un on maddesi** kullanıcıyla kısa formlarla kapatılır, öneriler önceden seçili.
+- `Faz10.2` cihaz işinden önce `-69`, `-70`, `-78`; `Faz10.4`'ten önce `-80` (Audit §14). `VAL-101-MANUAL` sonraki cihaz aşamasının onayıdır, `O1` eylemi değil.
+- Görev kimliklerini ve faz kapanış commit'inin adını `O1` seçer.
+- Plan yeni `### 9.2` bölümüne (§9.1'den sonra), aşama satırları §1'e. Plan onayı onay kapısıdır.
 
-**(g) `O1` plan** (birleşim onaylıysa):
-- Dilim kuyruktan, Index sırasıyla; aşama ve görev tablosu oturum başına tahminle (§0 adım 9); `O2`-`O4` birleşimi önerisi.
-- Yazma yetkisi: alt planın §9 tablosundaki yollar, her biri tek sahip; ledger §4/§5 ve plan yalnız orkestratörde (plan §9).
-- Kabul: alt planın kriterleri, §3 geçitleri, cihaz değişikliğinde smoke bracket; öngörü ve karar kuralı ölçümden önce yazılır.
-- `Faz10.2` cihaz işinden önce kullanıcıyla kapatılır: `-69` (video başarısızlığı sonucu), `-70` (`F10.2-07` yalnız `setmode.sh` diff'i), `-78` (v2.2 kuruluyken kutucuk ve root izni yok); `Faz10.4` için `-80` (Audit §14).
-- Görev kimliklerini ve faz kapanış commit'inin adını `O1` seçer. Plan onayı onay kapısıdır.
-
-**(h) Kapanış** (plan §0 adım 4; beklenmedik durum yoksa sorulmadan):
-- Plan §1: Pencere 5 satırı ve `5 · O0` (ya da `5 · O0+O1`) `done`, commit başlığıyla; `4 · O5` yayın sonuçları (FF, `RID`, push, `LSR`, `DEL4`) bu satırda ve PROJECT_LOG §11'de.
+**(g) Kapanış** (plan §0 adım 4; beklenmedik durum yoksa sorulmadan):
+- Plan §1: `5 · O1` `done`, commit başlığıyla; yeni aşama satırları; yayın sonucu bu satırda ve PROJECT_LOG §11'de.
 - PROJECT_LOG §2.6 yeniden; §11'e girdi (bağlam dahil). Bu dosya sıradaki aşama için ≤ 20 KB.
 - Değişen dosyalarda bayt, boru, kimlik taraması (§7, Ek A.5).
-- Yerel commit `eval`'deki `commit` ad alanıyla; değişen dosyaları açıkça `take` et. Başlık önerisi (plan dışı): `Window 5 O0-O1: discovery and plan for the first Step 4 slice` (yalnız `O0`: `Window 5 O0: discovery for the first Step 4 slice`). Sonra `git log --grep` ile hash; kullanıcıya `git show --stat`.
-- FF ve push bu aşamada planlı değil; yalnız kullanıcı isterse, ayrı onaylarla.
+- Yerel commit `eval`'deki `commit` ad alanıyla; değişen dosyaları açıkça `take` et. Başlık önerisi (plan dışı): `Window 5 O1: plan for the first Step 4 slice`. Sonra `git log --grep` ile hash; kullanıcıya `git show --stat`.
+- FF ve push planlı değil; yalnız kullanıcı isterse, ayrı onaylarla.
 
-**Kabul:** açılış, yayın ve taban tuttu ya da kaydedildi; envanter depoda; `O1` yürüdüyse plan "onay"lı; §1, PROJECT_LOG ve bu dosya güncel; commit yerel.
+**Kabul:** açılış, yayın ve taban tuttu ya da kaydedildi; plan §9.2 "onay"lı; §1, PROJECT_LOG ve bu dosya güncel; commit yerel.
 
 ## 5. Kullanıcı kararları
 
-Kaynak: plan §2, §7-§8.3, ledger §8.
+Kaynak: plan §2, §7-§9.1, ledger §8.
 
 | Karar | Durum | Kayıt |
 |---|---|---|
@@ -105,13 +105,11 @@ Kaynak: plan §2, §7-§8.3, ledger §8.
 | K9 50MP HAL | Hayır, şimdilik | `DEC-33` |
 | `4 · O1+O2` | "evet" (2026-11-17); `O2` ayrı oturum | plan §8.2 |
 | `4 · O1` planı | "onay" (2026-11-17); seçenek C, sekiz karar | plan §8.2 |
-| `4 · O2` | Sorusuz kapandı (kontrat onay kapısı değil) | plan §1, §8.3 |
-| `4 · O3a` | sec-a `partial`: (b) `reviewer` ile yeniden (2026-11-17) | plan §1, PROJECT_LOG §11 |
-| `4 · O3b` | Sorusuz kapandı; P0 0, P1 0, P3 20 (2026-11-17) | plan §1, PROJECT_LOG §11 |
-| `4 · O4` | Sorusuz kapandı; P0 0, P1 0, P2 6, P3 49 (2026-11-19) | plan §1, PROJECT_LOG §11 |
-| `4 · O5` | Sorusuz kapandı; REV-5, SEC-D ve GATE4 sonuçları PROJECT_LOG §11 | plan §1, PROJECT_LOG §11 |
-| Yayın | C3 push edildi (2026-11-16); C4 sonrası FF ve push sonucu PROJECT_LOG §11 (`4 · O5`); kaydı bu açılış yapar | plan §8.2, PROJECT_LOG §11 |
-| `5 · O0+O1` | Açılışta sorulur (§1) | plan §0 adım 9, §9 |
+| `4 · O2`-`4 · O5` | Sorusuz kapandı; P0 0, P1 0, P2 6, P3 49 | plan §1, PROJECT_LOG §11 |
+| Yayın | C3 push edildi (2026-11-16); C4 push edildi (2026-11-19, W5F01) | plan §9.1, PROJECT_LOG §11 |
+| `5 · O0+O1` | Koşullu birleşim (2026-11-19, form); `O0` sonu 159,0k, `O1` ayrı | plan §1, W5F04 |
+| `5 · O0` | Sorusuz kapandı | plan §1, PROJECT_LOG §11 |
+| `5 · O1` | Plan onayı sonda sorulur | plan §9.2 |
 
 ## 6. Değişmezler: asla yapma
 
@@ -154,7 +152,7 @@ py -3 $V --root . --mode step4 --strict
 py -3 scripts/build-release.py --self-test
 ```
 
-| Kontrol | Taban (`4 · O5` `GATE4`, PROJECT_LOG §11; plan §3 Geçitler) |
+| Kontrol | Taban (plan §3 Geçitler; `5 · O0` W5F03'te tuttu) |
 |---|---|
 | `step2`, `step1`, `step3-preflight` `--strict` | Bulgu yok, çıkış 0 |
 | V1 `--mode all` | Çıkış 0; yalnız `warning=step4_has_nonblocking_warnings=P2:6,P3:49`; `audit_status=PASS_WITH_WARNINGS`; `p0_findings=0`, `p1_findings=0`; `subplan_count=47`, `index_reference_count=47`, `phase_folder_count=10`; `secret_findings=0` |
@@ -169,7 +167,11 @@ py -3 scripts/build-release.py --self-test
 
 ## 8. Bilinen tuzaklar
 
-- **omp:** Ek A.7 betiği JS'tir (`eval`); eval'in Python arka ucu yok. `bash` politikası `grep`'i engelledi: arama `grep` aracıyla ya da `awk` ile.
+- **omp:** Ek A.7 betiği JS'tir (`eval`); eval'in Python arka ucu yok. `bash` politikası `grep`, `cat`, `head`, `tail`'i engeller: arama `grep` aracıyla ya da `awk` ile, okuma `read` aracıyla.
+- **`local://` → gerçek yol:** `realpath local://AD` yerel dosyayı `py -3`'e verilecek gerçek yola çevirir.
+- **Betikle dosya düzenleme yasak:** harness sed/perl/python ile düzenlemeyi engeller. Bütün taslak `cp` ile konur, bölüm `edit` ile eklenir (`5 · O0` §9.1'i betikle ekledi; bir dahaki sefere `edit`).
+- **Önceki oturum dökümü:** JS `eval`'de `archive` önceki oturum dosyasını okuyabilir (W5F01 böyle kurtarıldı).
+- **Scout satır numaraları bir kayabilir:** W5F28'de iki tane (`service.sh:32`, `action.sh:30`); alıntılanan satırı güvenmeden önce `grep` ile doğrula.
 - **Scout'lar kabuksuz (`4 · O4`):** `wc`/`awk` çalıştıramadılar; sayım okuma aracıyla. Sayım isteyen görev bunu baştan belirtir.
 - **`reviewer`** `bash`'te `grep` kullanamaz, `grep` aracını kullanır. **`security-reviewer`** kabuksuz: girdi `local://` dosyasıyla verilir ya da `reviewer` kullanımı kullanıcıya sorulur.
 - **Okuma aracı:** 768 karakteri aşan satırları keser, büyük dosyada blok atlar. Tek satır için `:raw:N-N`.
@@ -178,9 +180,9 @@ py -3 scripts/build-release.py --self-test
 - **Boru sayımı:** ham `|` (kaçışlı dahil) sayılır; plan `:183`, `:1019` ve ledger satırları boru dışıdır.
 - **AGC değerleri:** ajanlar tercih değerini kopyalayabilir: `[value withheld]` ile maskele; `pref_*=` taramasında maskesiz eşleşme `0` olmalı.
 - **`smoke.sh`:** `-s` seçeneği yok, seri `ANDROID_SERIAL` ile; `-o` yalnız ad alır (`-o snapshots/NAME` dosya yazmaz; Ek A.6 `SMK-O`).
-- **`local://` oturumlar arasında kaybolur** (§0 adım 8): envanter oturum bitmeden depoya.
+- **`local://` oturumlar arasında kaybolur** (§0 adım 8): plan oturum bitmeden depoya.
 - **`gh`** PATH'te yok: `C:/Users/ahmet/AppData/Local/Microsoft/WinGet/Packages/GitHub.cli_Microsoft.Winget.Source_8wekyb3d8bbwe/bin/gh.exe`.
-- **`--grep` satır başına bağlanır** (`'^Window 4 O5:'`) ve gövde satırlarını da eşler.
+- **`--grep` satır başına bağlanır** (`'^Window 5 O0:'`) ve gövde satırlarını da eşler.
 - **Commit:** `eval`'deki `commit` ad alanıyla (`draft`, `take`, `commit`); `git add`/`git commit` yok. `cp` ile konanlar dahil değişen dosyaları açıkça `take` et.
 - **`.gitattributes`:** `* -text` bayt korur, `*.md` için `eol=lf` yok: LF baytla doğrulanır.
 
@@ -189,7 +191,8 @@ py -3 scripts/build-release.py --self-test
 1. §2'deki bölümleri oku.
 2. Açılış (§4 a), yayın durumu (§4 b; (a) mı (b) mi) ve dört depo (§4 c).
 3. Bağlam (§4 d) ve taban (§4 e).
-4. Kısa Türkçe "hazırım" özeti (ölçülenler, yayın, depolar) ve tek soru: `O0`+`O1` birleşimi, tahminiyle (§1).
-5. §4 (f) `O0` keşfi; birleşim onaylıysa (g) `O1` planı ve plan onayı; sonra (h) kapanış.
+4. Kısa Türkçe "hazırım" özeti (ölçülenler, yayın, depolar).
+5. §4 (f) `O1` planı: uzun okumalar scout'la, karar formları (W5F30), plan tablosu; "onay" için dur.
+6. Onaydan sonra §4 (g) kapanış.
 
 ---
