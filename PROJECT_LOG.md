@@ -225,19 +225,19 @@ Aşağıdaki her şey (2026-09-20 ölçümü, kanonik yapılandırma, son ölç�
 1. DEV §4 (2026-09-20): Kullanıcıya göre MIUI ve AOSPA'nın kerneli "has been upstreamed by third parties". K3 ile 2026-11-13'te düştü: telefon artık 5.15.215 kernelli HyperOS 4'te (§2.3).
 2. **Çelişki (giderildi):** DEV §7 "An Android 16 build ships a different binary, so the table does not carry over" diyordu; oysa IMPL-92 (L:102, L:521) pinlenmiş A16 HAL'inin md5'ini stok korumayla eşit ölçmüştü. Cümle yerinde bırakıldı; 2026-11-13'te DEV §10'a düzeltme notu eklendi (`03b0898`). Android 16 derlemesi bırakıldığı için konu kapandı.
 
-### 2.6 Bu oturumun durumu (Pencere 5 · O1, 2026-11-19)
+### 2.6 Bu oturumun durumu (Pencere 5 · O2, 2026-11-20)
 
-- **Genel durum:** Pencere 5 · O1 (ilk Step 4 diliminin planı; plan §9.2) bitti. Kapanış `Window 5 O1: plan for the first Step 4 slice` (§11). Dilim: yalnız `Faz10.1`; beş oturum (`5 · O2`–`5 · O5`). Plan formla "onay"landı. Cihaza komut gönderilmedi.
-- **Açılış (2026-11-19T19:38Z–19:46Z):** kontrollerin hepsi tuttu: ağaç temiz, 96 commit, uç `Window 5 O0 follow-up:` (tek eşleşme), `HEAD~1` `Window 5 O0:` (tek eşleşme); etiket yok; 356 dosya. Yayın durum (a), push edilmedi: `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 2, `ls-remote` üç ref = `77b5ded`. Depolar (19:38:59Z–19:39:02Z): `ishtar_cam_modes` 200 (özel); silinecek üç depo hâlâ 200.
-- **Taban (19:39Z–19:40Z):** plan §3 Geçitleri'ndeki değerler; V3 PASS; kimlik taraması PASS (`prose_mentions=30`). Snapshot (19:46:17Z, danışman notu üzerine): `Main-Planing.md` sha256, ledger ve Audit değişmedi.
-- **Keşif tamamlaması:** iki salt-okur scout (S4: `Faz10.1` alt planı, ledger `:111`, Comprehension, Ontology; S5: Audit §12–§14, Index); bulgular plan §9.2 "Yeni olgular".
-- **Kararlar (iki form, onunda da öneri):** yalnız `Faz10.1`; Ontology'de yalnız F10.1-06 (`-22`, `-99` açık); `-74`: başka yöneticide PRB3'ten önce dur, kullanıcı bitirir ya da kayıtlı atlar; `-86` dosya modu bu dilimde; ikinci `DEC-33` yok; destek eylemleri ve `-69`, `-70`, `-78`, `-80` Pencere 6'da; `W5F24`'ün on satırındaki `pref_48m_key` değeri maskelendi; ledger ekleri `5 · O4`'te; cihaz onayı `5 · O3b` başında.
-- **Plan:** oturumlar `5 · O2` kontrat (≈ 200k), `5 · O3a` host işi (≈ 175k), `5 · O3b` cihaz ve notlar (≈ 185k), `5 · O4` sıcak noktalar ve geçitler (≈ 170k), `5 · O5` son inceleme ve yayın (≈ 210k); görevler ve sahiplik plan §9.2; F10.1-08 snapshot'ı canlı koşudan hemen sonra (tek sapma).
-- **Maskeleme (karar 8):** `W5F24`'ün on satırındaki `pref_48m_key` değeri `[value withheld]` oldu (`:14`, `:119`, `:129`, `:131`, `:261`, `:341`, `:346`, `:820`, `:822`, `:953`); `:127` "değer maskeli" der, `:131` ve `:953` değer için `docs/agc-12mp-configuration.md`'ye gönderir; geçmiş yeniden yazılmadı. Kapsam dışı, değişmedi: geçiş gösterimli `:364`, `:367`, `:622`, `:365` ve öteki tercih anahtarları.
-- **Bağlam:** açılış 86,2k; scout'lardan sonra 152,3k; onayda 191,5k; kapanış §11'de.
-- **Değişen dosyalar:** `ORCHESTRATION_PLAN.md` (§1, §3 adlandırma, §9.2), `PROJECT_LOG.md` (maskeleme, §2.6, §11), `NEXT_PROMPT.md` (`5 · O2` için).
-- **Yayın:** kapanış commit'i yerel; FF ve push bu aşamada planlı değil, yalnız kullanıcı isterse ayrı onaylarla.
-- **Bekleyen işler ve devam:** Pencere 5 · `O2` (yeni oturum, `NEXT_PROMPT.md`; plan §9.2): `Faz10.1` kontratı (`CT5`, §9.3).
+- **Genel durum:** Pencere 5 · O2 (`Faz10.1` kontratı, `CT5`; plan §9.3 ve Ek A.9) bitti. Kapanış `Window 5 O2: contract for Faz10.1` (§11). Kontrat onay kapısı değildi; sorusuz kapandı. Cihaza komut gönderilmedi.
+- **Açılış (2026-11-20T06:29Z–06:32Z):** ağaç temiz, 97 commit, uç `Window 5 O1:` (tek eşleşme), `HEAD~1` `Window 5 O0 follow-up:`; etiket yok; 356 dosya. Yayın durum (a), push edilmedi: `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 3, `ls-remote` üç ref = `77b5ded`. Depolar (06:30:28Z–06:30:31Z): dördü 200; silinecek üç depo duruyor.
+- **Snapshot ve taban:** bayt betiğiyle `Main-Planing.md` sha256, ledger, Audit ve Ontology değişmedi; plan §3 Geçitleri tuttu; V3 PASS; kimlik taraması PASS (`prose_mentions=30`).
+- **Keşif:** üç salt-okur scout: S6 (PRB1–PRB8 öngörüleri; IMPL96 snapshot'ları ve `W3P01`–`W3P04`), S7 (notların tüketicileri ve başlıkları), S8 (host betik gelenekleri).
+- **Kontrat (plan §9.3):** prob arayüzü (beş mod: `--self-test`, `--scan-file`, `--live services`, `--live manager [--skip-prb3]`, `--assemble`), altı çıkış kodu, PRB tablosunun sha256'sı (`515d426d…`), üç kimlik sınıfı ve kaynak kuralı, karar kuralları (`-74`, kök diyaloğu, telefon yok), dokuz başlıklı not iskeleti, sıcak nokta kuralları (Ontology, Comprehension, ledger, snapshot), VAL komutları.
+- **Öngörüler (ölçümden önce):** `HV5` için `--self-test` PASS ve IMPL96 iki snapshot'ında `--scan-file` 0; `DEV5` için PRB1–PRB8 tablosu plan §9.3'te (ör. `com.sukisu.ultra` 41140, üç çalışan kamera hizmeti, `vendor_file` etiketleri).
+- **Görev metinleri (Ek A.9, İngilizce):** ortak metin A.9.1; `PRB-W`, `PRB-R`, `PRB-S`, `PRB-F`, `NTS-W`.
+- **Bağlam:** ilk ölçüm 97,5k; scout'lardan sonra 180,7k; §9.3'ten sonra 225,8k; kapanış §11'de.
+- **Değişen dosyalar:** `ORCHESTRATION_PLAN.md` (§1, §3 adlandırma, §9.3, Ek A.9), `PROJECT_LOG.md` (§2.6, §11), `NEXT_PROMPT.md` (`5 · O3a` için).
+- **Yayın:** kapanış commit'i yerel; FF ve push planlı değil, yalnız kullanıcı isterse ayrı onaylarla.
+- **Bekleyen işler ve devam:** Pencere 5 · `O3a` (yeni oturum, `NEXT_PROMPT.md`; plan §9.2, §9.3, Ek A.9): host işi, telefon yok (`PRB-W` → `PRB-R` ∥ `PRB-S` → `PRB-F` → `HV5`).
 
 ## 3. Kronoloji
 
@@ -1377,3 +1377,15 @@ Ek not: `docs/pre-rental-plan.md`'deki "Step 1–4" o planın kendi sırasıdır
 - **Doğrulama:** değişen üç dosyada LF, NUL 0; boru dışı yalnız plan `:193`, `:1128` (`53257b1`'de `:187`, `:1061`); kimlik taraması PASS; `git diff --stat` yalnız `ORCHESTRATION_PLAN.md`, `PROJECT_LOG.md`, `NEXT_PROMPT.md`.
 - **Bağlam (Ek A.7):** açılış 86,2k; scout'lardan sonra 152,3k; onayda 191,5k; maskeleme düzeltmesinden sonra 293,0k (2026-11-19 20:52Z); aradan sonra 2026-11-20 06:15Z'de 191,6k (tutarsız ölçüm, [ÇIKARIM] önbellek), taslaktan sonra 251,0k, okumadan sonra 262,0k; bu girdi yazılırken ≈ 265k (tahmin ≈ 190k; fark: §9.2'nin uzun yazımı ve maskeleme düzeltmesi). 300k aşılmadı.
 - **Kapanış:** `Window 5 O1: plan for the first Step 4 slice` (yerel commit). FF ve push planlı değil. Sonraki oturum: Pencere 5 · O2 (`NEXT_PROMPT.md`; plan §9.2).
+
+**2026-11-20: Pencere 5 · O2 (omp, yirmi altıncı pencere).** Kapsam: `ORCHESTRATION_PLAN.md` §9.3 ve Ek A.9, `Faz10.1` kontratı (`CT5`). Bu girdi bir IMPL satırı değildir; ledger'a yazılmadı. `Planner-docs/`'a, `docs/`'a, `scripts/`'e ve cihaza dokunulmadı.
+
+- **Açılış (2026-11-20T06:29Z–06:32Z, salt-okur):** ağaç temiz; 97 commit, uç `Window 5 O1:` (tek eşleşme), `HEAD~1` `Window 5 O0 follow-up:`; etiket yok; 356 dosya; yayın durum (a), push edilmedi: `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` 3, `ls-remote` üç ref = `77b5ded`; dört depo 200 (06:30:28Z–06:30:31Z).
+- **Snapshot ve taban:** bayt betiği (06:31Z): `Main-Planing.md` sha256, ledger, Audit ve Ontology (NUL 2) değişmedi; IMPL96 iki snapshot'ının sha256'sı kabul 10 için plan §9.3'e sabitlendi. Geçitler (06:32Z) tabanda; V3 PASS; kimlik taraması PASS (`prose_mentions=30`).
+- **Orkestrasyon şablonu:** komut Faz 0–5'i ve plan tablosunda durmayı istiyordu; plan kazandı (§0, §9.2): yalnız `O2` yürüdü, yeni dal yok; kontrat onay kapısı değil.
+- **Keşif:** üç salt-okur scout: `S6Predict` (PRB1–PRB8 öngörüleri), `S7Notes` (notların tüketicileri), `S8HostConv` (host betik gelenekleri). Yeni olgular: PRB1'in `ishtar` deseni aygıt katmanı `com.xiaomi.android.overlay.ishtar`'ı da tutar (yönetici değil); F10.2-01 2026-11-15 hizmet setinden her farkta durur, bu yüzden notlar olgu başına `matches` ya da `differs` taşır; `.gitignore` yeni dosyaları dışlamaz.
+- **Kontrat:** plan §9.3: beş modlu prob arayüzü, çıkış kodları 0–5, PRB tablosunun sha256'sı (`515d426d…`, 1.439 B), üç kimlik sınıfı, kaynak kuralı (betikte 15 haneli literal ya da kimlik anahtarı ardından değer Ek A.5'i düşürür), öngörüler, karar kuralları, not iskeleti, sıcak nokta kuralları, VAL komutları. Ek A.9: İngilizce görev metinleri (`PRB-W`, `PRB-R`, `PRB-S`, `PRB-F`, `NTS-W`). §1 ve §3 adlandırma satırı aynı satır sayısıyla güncellendi.
+- **`NEXT_PROMPT.md`:** `NP5O3aDraft` (`reviewer`) yazdı; betikle denetlendi (19.726 B, LF, NUL 0, en uzun satır 494 B; §6 ve komut bloğu eskisiyle aynı; zorunlu olgular var, bayat olgu yok; kimlik ve tercih değeri yok), `cp` ile kondu.
+- **Doğrulama (06:56Z):** değişen üç dosyada LF, NUL 0; boru dışı yalnız plan `:193`, `:1200` (§9.3 eklenmeden önce `:1128`); eklenen 216 satırda tercih değeri, kimlik anahtar-değeri ve 15 haneli dizi yok; kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=31`); `git diff --stat` yalnız `ORCHESTRATION_PLAN.md`, `PROJECT_LOG.md`, `NEXT_PROMPT.md`.
+- **Bağlam (Ek A.7):** ilk ölçüm 97,5k (açılış okumalarından sonra); scout'lardan sonra 180,7k; §9.3'ten sonra 225,8k; Ek A.9 ve §1'den sonra 249,7k; taslaktan sonra 262,9k; bu girdi yazılırken ≈ 266k (tahmin ≈ 200k; fark: yazımdan önceki uzun tasarım düşüncesi). 300k aşılmadı.
+- **Kapanış:** `Window 5 O2: contract for Faz10.1` (yerel commit). FF ve push planlı değil. Sonraki oturum: Pencere 5 · O3a (`NEXT_PROMPT.md`; plan §9.2, §9.3, Ek A.9).
