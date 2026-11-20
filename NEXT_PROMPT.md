@@ -42,7 +42,7 @@ Büyük dosyalar bütün okunmaz. Numaralar `5 · O2` kapanışınındır; içer
 ## 3. Mevcut durum
 
 **Beklenen durum (`5 · O2` kapanışından sonra):**
-- **Git:** dal `integrate/impl-96`, ağaç temiz, 98 commit. Uç `Window 5 O2: contract for Faz10.1`; `HEAD~1` `Window 5 O1: plan for the first Step 4 slice`. Etiket yok, 356 izlenen dosya.
+- **Git:** dal `integrate/impl-96`, ağaç temiz, 99 commit. Uç `Window 5 O2 follow-up: pinned adb error and manager parsing in Ek A.9.2`; `HEAD~1` `Window 5 O2: contract for Faz10.1`. Etiket yok, 356 izlenen dosya.
 - **GitHub:** origin `ahmetxa/ishtar_cam_modes` (özel); silinecek üç depo (`DEC-30`): `ahmetxa/ishtar` (özel), `ahmetxa/android_local_manifests`, `ahmetxa/android_device_xiaomi_ishtar` (açık). `5 · O2`'de (2026-11-20T06:30:28Z-06:30:31Z) dördü 200; silinecek üçü duruyordu.
 - **Audit:** §12 47 satır; kuyruk READY, baş `Faz10.1`; §13 P0 0, P1 0, P2 6, P3 49. Açık P2'ler `AUDIT-FIX-22`, `-69`, `-70`, `-78`, `-80`, `-86` (dağılım plan §9.2 kararlar 2, 4, 7); engel değil.
 - **Kapasite:** `reviewer`, `scout` 1M; `security-reviewer` kabuksuz; `task` 100K.
@@ -53,10 +53,10 @@ Büyük dosyalar bütün okunmaz. Numaralar `5 · O2` kapanışınındır; içer
 
 Yazılanlar: `scripts/hyperos4-probe.py` (yeni; yalnız `PRB-W`, gerekirse `PRB-F` yazar), plan §1 `5 · O3a` satırı; PROJECT_LOG §2.6 ve §11; bu dosya. İnceleme raporları `local://`'da, oturumda tüketilir.
 
-**(a) Açılış kontrolleri** (alt ajanlardan önce): `git status` (temiz); `git log --oneline -8`; `git branch -vv`; uç ve `HEAD~1` başlıkları §3'teki gibi (`git log -1 --format=%s`; `git log --grep '^Window 5 O2:'` tek commit = uç); `git rev-list --count HEAD` = 98; `git tag` boş; `git ls-files` = 356; plan §1 §0 madde 1'deki gibi.
+**(a) Açılış kontrolleri** (alt ajanlardan önce): `git status` (temiz); `git log --oneline -8`; `git branch -vv`; uç ve `HEAD~1` başlıkları §3'teki gibi (`git log -1 --format=%s`; `git log --grep '^Window 5 O2 follow-up:'` tek commit = uç, `--grep '^Window 5 O2:'` tek commit = `HEAD~1`); `git rev-list --count HEAD` = 99; `git tag` boş; `git ls-files` = 356; plan §1 §0 madde 1'deki gibi.
 
 **(b) Yayın** (iki durum da geçerli; hangisi olduğu kaydedilir):
-- **(a) Push edilmedi (beklenen):** `origin/main` = yerel `main` = `77b5ded`; `git rev-list --count origin/main..HEAD` = 4; `git ls-remote origin` üç ref = `77b5ded`.
+- **(a) Push edilmedi (beklenen):** `origin/main` = yerel `main` = `77b5ded`; `git rev-list --count origin/main..HEAD` = 5; `git ls-remote origin` üç ref = `77b5ded`.
 - **(b) Push edildi** (yalnız kullanıcı `5 · O2` sonunda istediyse): `main` = `origin/main` = `integrate/impl-96` = `HEAD`; `origin/main..HEAD` = 0; üç ref = `HEAD`.
 - Başka durum beklenmedik; kayıt PROJECT_LOG §11 ve §1 `5 · O3a` satırı.
 
