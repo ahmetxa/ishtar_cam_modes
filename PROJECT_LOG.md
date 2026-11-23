@@ -225,19 +225,19 @@ Aşağıdaki her şey (2026-09-20 ölçümü, kanonik yapılandırma, son ölç�
 1. DEV §4 (2026-09-20): Kullanıcıya göre MIUI ve AOSPA'nın kerneli "has been upstreamed by third parties". K3 ile 2026-11-13'te düştü: telefon artık 5.15.215 kernelli HyperOS 4'te (§2.3).
 2. **Çelişki (giderildi):** DEV §7 "An Android 16 build ships a different binary, so the table does not carry over" diyordu; oysa IMPL-92 (L:102, L:521) pinlenmiş A16 HAL'inin md5'ini stok korumayla eşit ölçmüştü. Cümle yerinde bırakıldı; 2026-11-13'te DEV §10'a düzeltme notu eklendi (`03b0898`). Android 16 derlemesi bırakıldığı için konu kapandı.
 
-### 2.6 Bu oturumun durumu (Pencere 5 · O3b, 2026-11-23)
+### 2.6 Bu oturumun durumu (Pencere 5 · O4, 2026-11-23)
 
-- **Genel durum:** Pencere 5 · O3b (`Faz10.1` cihaz penceresi ve notlar) bitti. Kapanış `Window 5 O3b: device probe and notes for Faz10.1` (§11). Cihaza yazım yok. `O4` başlamadı.
-- **Açılış (2026-11-23T15:53Z):** dal `integrate/impl-96`, ağaç temiz, 100 commit, uç `0855b4f` (`Window 5 O3a:`), `HEAD~1` `Window 5 O2 follow-up:`; etiket yok; 357 izlenen dosya. Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 6, `ls-remote` üç ref = `77b5ded`.
-- **Depolar (2026-11-23T15:53:36Z):** dördü 200. `ishtar_cam_modes` ve `ishtar` özel. Silinecek ikisi duruyor: `android_local_manifests` ve `android_device_xiaomi_ishtar` açık. Silme yok.
-- **Snapshot ve taban:** `Main-Planing.md` sha256 `6790b6ae…` aynı. İki IMPL96 snapshot'ı aynı. Geçitler tabanda. V3 PASS. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`).
-- **Canlı koşu:** `VAL-101-MANUAL` evet. `--live services` 16:29:41Z çıkış 0. `--live manager` 16:30:17Z çıkış 0. PRB5 ve PRB6 aygıt çıkışı 1, grup çıkışı 0. Kök penceresine dokunulmadı.
-- **Öngörü kayıtları (duruş değil):** sürüm 41150 ve `v4.3.0-r2`; etkinlik `jeksggvxarxActivity`; `data/app` 16. Dosya boyutu ve etiketi, `u:r:ksu:s0`, allowlist sayısı 0, metamodule yok, KSU sayısı 0 tuttu. `com.ishtar.*` yok. `odm/` ve `vendor/` mount yok.
-- **Notlar:** `docs/hyperos4-adaptation-notes.md`, dokuz başlık sırasıyla. Snapshot `snapshots/20261123-1629__Faz10.1__probe.txt`. İkisinde `--scan-file` çıkış 0. `%TEMP%`'te `ishtar-faz101-*` kalmadı.
+- **Genel durum:** Pencere 5 · O4 (`Faz10.1` sıcak noktaları ve geçitler) bitti. Kapanış `Window 5 O4: hot spots and gates for Faz10.1` (§11). Cihaza yazım yok. `O5` başlamadı.
+- **Açılış:** dal `integrate/impl-96`, 101 commit, uç `43f6210` (`Window 5 O3b:`). Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 7. Dört depo 2026-11-23T17:04:19Z'de 200. Etiket yok. 359 dosya.
+- **Sıcak noktalar:** Ontology 455 satır, LF, NUL 2; 7 kontrol baytı aynı sırada (`:315`–`:320`). Comprehension 180 satır; `EV-46`–`EV-49`; `EV-12` ve `ARC-12` aynı. Ledger 663 satır, hepsi CRLF. `:111` `verified`, `IMPL-97`. `:112`–`:115` yalnız ek. İkinci `DEC-33` yok.
+- **GATE5:** `step1`, `step2`, `step3-preflight` `--strict` çıkış 0. `all` çıkış 0, yalnız `P2:6,P3:49`; P0 0, P1 0; 47/47/10. `step3` 0, `--strict` 1. `step4 --strict` 1, `READY`, baş `Faz10.1`. V3 PASS, sha256 `407fb9be…`.
+- **Kimlik ve kabul 10:** Ek A.5 PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`, commit öncesi). İki IMPL96 snapshot ve `Main-Planing.md` sha256 aynı. Yeni snapshot ve notlarda `--scan-file` çıkış 0. Cihaza yazım yok.
+- **Audit:** §12 hâlâ `:111` için `planned` diyor ve baş `Faz10.1`. Audit bu aşamada yazma kümesinde değil. Doğrulayıcı yeni uyarı vermedi.
+- **Notlar:** `docs/hyperos4-adaptation-notes.md` ve `snapshots/20261123-1629__Faz10.1__probe.txt` değişmedi. Prob betiği değişmedi. `-22` ve `-99` açık.
 - **Bağlam:** Ek A.7 omp `eval` betiğidir; bu kapanış Grok oturumunda yürüdü, omp sayacı yok. Aşama bölünmedi.
-- **Değişen dosyalar:** yeni snapshot, yeni notlar, `ORCHESTRATION_PLAN.md` (§1 `5 · O3b`), `PROJECT_LOG.md` (§2.6, §11), `NEXT_PROMPT.md` (`5 · O4` için). Prob betiği değişmedi.
-- **Yayın:** kapanış commit'i yerel. FF ve push planlı değil, yalnız kullanıcı isterse ayrı onaylarla.
-- **Bekleyen işler ve devam:** Pencere 5 · `O4` (yeni oturum, `NEXT_PROMPT.md`): Ontology, Comprehension, ledger `IMPL-97`, geçitler. Cihaz penceresi yok.
+- **Değişen dosyalar:** Ontology, Comprehension, ledger, `ORCHESTRATION_PLAN.md` (§1 `5 · O4`), `PROJECT_LOG.md` (§2.6, §11), `NEXT_PROMPT.md` (`5 · O5` için).
+- **Yayın:** kapanış commit'i yerel. FF ve push yalnız `5 · O5`'te, ayrı onaylarla.
+- **Bekleyen işler ve devam:** Pencere 5 · `O5` (yeni oturum, `NEXT_PROMPT.md`): `REV-6`, `SEC-E`, düzeltme, geçit, kapanış, onaylı FF ve push. Cihaz penceresi yok.
 
 ## 3. Kronoloji
 
@@ -1410,3 +1410,14 @@ Ek not: `docs/pre-rental-plan.md`'deki "Step 1–4" o planın kendi sırasıdır
 - **NTS-W:** notlar dokuz H2 başlığını sırayla taşıyor. Her olguda `2026-` tarihi var. Üç çıkarım `[INFERENCE]`. `--scan-file` çıkış 0. Bir yanlış kaynak cümlesi orkestratörce düzeltildi: tarama satırı kimlik anahtarlarını saymıyor, yalnız sıfır sayıyor.
 - **Bağlam:** omp sayacı yoktu. Aşama tek parça kapandı.
 - **Kapanış:** `Window 5 O3b: device probe and notes for Faz10.1` (yerel). FF ve push yok. Sonraki oturum: Pencere 5 · O4.
+
+**2026-11-23: Pencere 5 · O4 (Grok).** Kapsam: `Faz10.1` sıcak noktaları ve `GATE5`. Ledger kaydı `IMPL-97`. Alt plan, Index, Audit, `Main-Planing.md`, notlar, snapshot ve cihaz durdu.
+
+- **Açılış:** dal `integrate/impl-96`, 101 commit, uç `43f6210` (`Window 5 O3b:`), etiket yok, 359 dosya. Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` 7. Dört depo 2026-11-23T17:04:19Z'de 200. Taban ve iki IMPL96 sha256'sı tuttu.
+- **ONT5:** madde 3 tek satır. AOSPA ve `IMPL-13` cümleleri duruyor. HyperOS 4 adları ve iki yarı eklendi. §5 listesinden sonra bir işaret paragrafı. 455 satır, LF, NUL 2. Yedi kontrol baytı aynı sırada, `:315`–`:320`. `-22` ve `-99` açık.
+- **CMP5:** `EV-46`–`EV-49`. Her satır 7 boru, `behavioral`, `runtime`, `confirmed`. Yönetici 41150 / `v4.3.0-r2`. Mount 16 `data/app`, 1 `system/lib64`, 1 `system/priv-app`, KSU 0. `EV-12` ve `ARC-12` aynı. 180 satır, LF.
+- **LDG5:** `:111` `verified`, Run ID `IMPL-97`. Yol, snapshot kimliği ve Superseded By aynı. 10 boru. `:112`–`:115` Blocker ekleri yalnız ekleme. `IMPL-97`, `IMPL-96` satırının hemen ardından, 7 boru. İkinci `DEC-33` yok. 663 satır, 663 CRLF.
+- **GATE5:** geçitler tabanda. `all` yalnız `P2:6,P3:49`. `step4 --strict` çıkış 1, `READY`, baş `Faz10.1`. V3 `SELF-TEST: PASS`, sha256 `407fb9be…`. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`, commit öncesi). `--scan-file` iki dosyada çıkış 0.
+- **Audit:** §12 metni `:111` için hâlâ `planned` diyor ve kuyruk başını `Faz10.1` sayıyor. Audit yazma kümesinde değil. Doğrulayıcıya yeni uyarı düşmedi.
+- **Bağlam:** omp sayacı yoktu. Aşama bölünmedi.
+- **Kapanış:** `Window 5 O4: hot spots and gates for Faz10.1` (yerel). FF ve push yok. Sonraki oturum: Pencere 5 · O5.
