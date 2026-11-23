@@ -82,9 +82,14 @@ Durum sözlüğü: `pending`, `in_progress`, `done`, `blocked`.
 | 5 · O3b | Cihaz ve kanıt | `VAL-101-MANUAL` (onay) → `DEV5` → `NTS-W`: F10.1-03, -04, -08, -05; tahmin ≈ 185k | 5 · O3a | done | `Window 5 O3b: device probe and notes for Faz10.1` (`git log --grep '^Window 5 O3b:'`); açılış tuttu (yayın durum (a): push edilmedi, `origin/main..HEAD` 6); dört depo 200 (2026-11-23T15:53:36Z); `VAL-101-MANUAL` evet; iki canlı grup çıkış 0; snapshot `20261123-1629`; notlar dokuz başlık; kayıt: sürüm 41150, etkinlik adı, `data/app` 16; duruş yok; bağlam PROJECT_LOG §11 |
 | 5 · O4 | Sıcak noktalar ve geçitler | `ONT5` → `CMP5` → `LDG5` → `GATE5`: F10.1-06, -07, ledger `IMPL-97`; tahmin ≈ 170k | 5 · O3b | done | `Window 5 O4: hot spots and gates for Faz10.1` (`git log --grep '^Window 5 O4:'`); Ontology 455 satır, LF, NUL 2, 7 kontrol baytı aynı sırada (`:315`–`:320`); `EV-46`–`EV-49`; ledger 663 satır, hepsi CRLF, `:111` `verified`, `IMPL-97`; `GATE5` tabanda (`READY`, baş `Faz10.1`); iki IMPL96 snapshot bayt-aynı; bağlam PROJECT_LOG §11 |
 | 5 · O5 | Son inceleme ve kapanış | `REV-6` ∥ `SEC-E` → `FIX5` → `GATE5` → `C5` → FF (onay) → `RID` → push (onay) → `LSR`, `DEL5`; tahmin ≈ 210k | 5 · O4 | done | `Window 5 O5: final review and closing for Faz10.1` (`git log --grep '^Window 5 O5:'`); `REV-6` P0 0, P1 0, P2 0, P3 2; `SEC-E` P0 0, P1 0, P2 1, P3 0; `FIX5` notlarda iki yer ve günlükte altı maske; `GATE5` tabanda; FF ve push bu commit'ten sonra |
-| 6+ | K7 = (a) Step 4 dilimleri | 12. denetimin kalan kuyruğu; Pencere 6 `Faz10.2`–`10.4`'ü `Faz10.1` notlarıyla birlikte planlar (§9.2 kararlar 1, 6, 7); dilimler ve oturumlar bütçeyle (§9) | Pencere 5 | pending | |
+| 6 | Sonraki Step 4 dilimleri | `Faz10.2`–`Faz10.4` notlarla; dilimi `6 · O1` seçer (§9.2 karar 1, 6, 7); `Faz10.5` en son | Pencere 5 | in_progress | `6 · O0` bitti; envanter §9.4; sıradaki iş `6 · O1` |
+| 6 · O0 | Keşif | Açılış, yayın (a), dört depo, taban; notlar, ledger `:111`–`:115`, Index, `Faz10.2`–`Faz10.4` kabul ve cihaz adımları; envanter §9.4 | Pencere 5 | done | `Window 6 O0: discovery for the next Step 4 slices` (`git log --grep '^Window 6 O0:'`); yayın (a), `origin/main..HEAD` 9; dört depo 200; taban tuttu; birleşim hayır |
+| 6 · O1 | Plan | Dilim, aşama tablosu, karar 6 ve 7, 41140 duruşu; kullanıcı onayı. Plan metni bu satırda yok | 6 · O0 | pending | Girdi §9.4 `W6F16`. `O0` plan yazmadı |
+| 6+ | K7 = (a) Step 4 dilimleri | `6 · O1` planından sonraki kuyruk; `Faz10.5` en son (§9.2 karar 1) | Pencere 6 | pending | İlk `pending` bu satır değil; `6 · O1` |
 
 Her faz §0'daki aşamalarla yürür; bir fazın aşama satırları o fazın `O1` planında eklenir. Pencere 3'ün `O0` ve `O1` satırları 2026-11-15'te bütçe kuralıyla, `O2a`–`O5` satırları aynı gün `3 · O1` planıyla (§7.2) eklendi (§0 adım 9). Pencere 5'in `5`, `5 · O0` ve `5 · O1` satırları 2026-11-19'da `5 · O0` kapanışında eklendi; `5+` satırı `6+` oldu. `5 · O2`–`5 · O5` satırları aynı gün `5 · O1` planıyla (§9.2) eklendi.
+
+Pencere 6'nın `6`, `6 · O0` ve `6 · O1` satırları 2026-11-24'te `6 · O0` kapanışında eklendi. `6 · O1` yalnız sıradaki `pending` işaretidir; planı yoktur. `6+` durur.
 
 ## 2. Kararlar (2026-11-13)
 
@@ -1104,6 +1109,30 @@ Kapsam: 32 S3 maddesinin hepsi; eski §13 tablosunun 13 kimliği (açık P2 1, a
 - `VAL-101-MANUAL` (`5 · O3b` başı, karar 10): tek evet/hayır formu: bağlı telefon `dc27e5d0` mı; önce PRB7–PRB8, sonra PRB1–PRB6 salt-okur koşusu onayı; kök diyaloğunda ya da başka yöneticide durulacağı. `adb devices` koşulmaz (başka cihazın serisi basılmasın).
 
 **Ek notlar:** `README.md:152` yeni betiği listelemez; `Faz10.1` yazma yollarında değil, dokunulmaz (`REV-6` değerlendirir). `smoke.sh`'in modülsüz HyperOS 4'te `sensor.*` ve `hal.*` alanlarını boş girdiyle okuması bilinir (Ek A D4; PROJECT_LOG `:99`); `Faz10.1` braket kullanmaz. Kök diyaloğu öngörülmez: `W3P02`'de `su` diyalogsuz çalıştı [ÇIKARIM: izin kalıcı].
+
+### 9.4 Pencere 6 keşif envanteri (`6 · O0`, 2026-11-24, ağaç `f7d32f8`)
+
+`6 · O1`'in girdisi. Salt okur: notlar, ledger `:111`–`:115`, Index sırası, `Faz10.2`–`Faz10.4` kabul ve cihaz adımları. Alt plan, Index, Audit ve `Main-Planing.md` yazılmadı. Satır numaraları `f7d32f8` ağacına aittir. Kimlikler `W6OPN`, `W6F01`–`W6F16`.
+
+| Kimlik | Konu | Olgu | Kaynak ve tarih |
+|---|---|---|---|
+| W6OPN | Açılış | Dal `integrate/impl-96`, ağaç temiz, 103 commit. Uç `Window 5 O5: final review and closing for Faz10.1`. Etiket yok. 359 dosya. İlk `pending` `6+` idi. | git; 2026-11-23T21:31Z |
+| W6F01 | Yayın (a) | `origin/main` = `main` = `77b5ded`. `origin/main..HEAD` = 9. `ls-remote` üç ref = `77b5ded`. FF ve push yok. Dört depo HTTP 200 (21:31:47Z–21:31:51Z). Görünürlük aynı: iki özel, iki açık (21:34:30Z–21:34:32Z). Silme yok. | git, `gh api`; 2026-11-23 |
+| W6F02 | Snapshot | `Main-Planing.md` `6790b6ae…`, 406 satır, 77.019 B, CRLF. Ledger 663 satır, hepsi CRLF. Audit 635 satır, LF, 102.396 B. Ontology 455, LF, NUL 2. Comprehension 180, LF. IMPL96 `1ac46226…` ve `dbbf5b4f…`. `Faz10.1` probe `bbf29b22…`, 81 satır. | betik; 2026-11-23 |
+| W6F03 | Taban | `step1`, `step2`, `step3-preflight` `--strict` çıkış 0. `all` çıkış 0, yalnız `P2:6,P3:49`; P0 0, P1 0; 47/47/10. `step3` 0, `--strict` 1. `step4 --strict` 1, `READY`. V3 PASS, `407fb9be…`. Kimlik PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). | V, Ek A.5; 21:35:22Z–21:35:29Z |
+| W6F04 | Birleşim | Yanıt hayır: yalnız `O0`. `O1` başlamadı. Adb yok. | açılış talimatı; 2026-11-24 |
+| W6F05 | Audit farkı | §12 kuyruk `READY`, baş `Faz10.1`, `:111` metni `planned`. Ledger `:111` `verified`, `IMPL-97`. Bilinen fark. Audit yazılmadı. | `Audit:469`, `:477`; `Ledger:111` |
+| W6F06 | Ledger `:112`–`:115` | Dördü `planned`, Run ID `-`, Updated At 2026-11-16. 2026-11-23 ekleri: 12. denetim beklemesi bayat; not yolu yazıldı. `:115` 10.2–10.4 çıkışını bekler. | `Ledger:112-115` |
+| W6F07 | Notlar | Dokuz H2 başlık sözleşmedeki sırada. Karşılaştırma 26 madde: 18 uyum, 8 fark. Farklar: 41150 / `v4.3.0-r2`, `su` ve `ksud` aynı sürüm, etkinlik `jeksggvxarxActivity`, `data/app` 16, iki kamera süreci. | notlar `:1-9`, `:93-122` |
+| W6F08 | F10.2-01 | UVC çalışıyor, ext çalışmıyor, iki dosya `vendor_file`. Üçü de 2026-11-15 ile aynı, bu yüzden F10.2-01 durmaz. HAL 27305440 B, sensör 1062250 B. | notlar `:50-90`, `:117-121`; `Faz10.2:75-78` |
+| W6F09 | `setmode.sh` | Betik hâlâ ext'i durdurup başlatıyor. UVC ve `virtual_camera` adları yok. İstemci önce durur, HAL önce başlar. Değişiklik `Faz10.2`'nin işi. | notlar `:69-78` |
+| W6F10 | F10.4-01 | Alt plan, yönetici `v4.3.0-r1` / 41140 değilse komut listesini durdurur. Ölçüm 41150 / `v4.3.0-r2`. Etkinlik sınıfı değişti; F10.4-05 sınıfı çalışma anında çözer. Metamodule dizini yok; soru açık. `O0` karar vermez. | `Faz10.4:90-92`, `:214`; notlar `:97-102`, `:129` |
+| W6F11 | `Faz10.3` | Notlar AGC sahibi, etiket ve QS kutucuğu söylemez. F10.3-01 canlı üçlüyü W3P04 ile karşılaştırır; farkta durur. Hizmet adları ve kök kanalı notlarda var. | notlar `:31-37`, `:50-68`, `:130`; `Faz10.3:77-78` |
+| W6F12 | Index sırası | `:165` "in any order", `:192` "side by side". 4e tek pencere ve `Faz10.4` telefon yarısını `F10.2-04` sonrasına bağlar. Karar 6 düzeltmeyi `O1`'e bırakır. Index yazılmadı. | `Index:165`, `:192`, `:287`; §9.2 karar 6 |
+| W6F13 | `Faz10.2` cihaz | Kabul: değişmemiş v2.2, HAL kapalı çıkış, UVC başlar, ext başlamaz, `50mp` reddi, dokuz mod, mod başına iki video. Cihaz: iki kurulum, reboot, dokuz geçiş ve bir `50mp`; hepsi kullanıcıda. | `Faz10.2:100-116`, `:166` |
+| W6F14 | `Faz10.3` cihaz | Kabul: yedek, doğrulanmış yazım ya da geri yükleme; resim boyutu, `sed -i` ve `.agc` yok. Cihaz: tek onay ve kullanıcının yeniden açması. Kurulum yok. §10'da tek pencere cümlesi yok (`-71`). | `Faz10.3:101-117`, `:163` |
+| W6F15 | `Faz10.4` cihaz | Kabul: `50mp` yüzeyden gider, üç tile, aynı imza, uzun basış. Telefon yarısı `F10.2-04` sonrası. Dört host yazımı onayda yok (`-80`). Test paketi bütün ağaçtan derlenir (`-70`). | `Faz10.4:133-151`, `:206-214` |
+| W6F16 | `O1` açıkları | (1) dilim 10.2–10.4, 10.5 en son. (2) karar 6, Index `:165` ve `:192`. (3) karar 7: `-69`, `-70`, `-78`, `-80`, `W5F22`. (4) 41140 duruşu. (5) F10.3-01 canlı üçlü. (6) oturumlar ve onay. (7) Audit yazılmaz. | W6F05–W6F15; §9.2 karar 1, 6, 7 |
 
 ## 10. Kapsam dışı, bildirilen bulgular (dokunulmadı)
 
