@@ -11,7 +11,7 @@ Bu proje, kullanıcının kendi Xiaomi 13 Ultra'sının kamerasını root modül
 **Teslimatlar:**
 - `ishtar-cam-modes` **v2.2 / versionCode 13**. İki katmanı var: sensör modu katmanı (`stock`, DCG/LN varyantları) ve HAL katmanı `50mp`; ikincisi 8192x6144'ü standart Camera2 listesine ekler. Ayrıca 4 QS kutucuğu, WebUI ve Action düğmesi içerir (`ishtar-cam-modes/module.prop:3-4`; CL).
 - `ishtar-aon-fix` **v1.1 / versionCode 2**: `aon_front.pb`'yi `/vendor/lib64/camera` üzerine bind-mount eder. Ayrı modül olarak kalır (`DEC-04`).
-- Yapılandırılmış AGC (yamalı AGC 8.4.300 V9.6, `ce65f862c990e2acc02be356f75a7122`): `pref_48m_key=[value withheld]` + `pref_camera_resolution=full` ile `50mp` altında 12.58 MP'de sabittir. Aynı HAL durumunda Open Camera 50.33 MP çeker (CFG; L:647).
+- Yapılandırılmış AGC (yamalı AGC 8.4.300 V9.6, `ce65f862c990e2acc02be356f75a7122`): `pref_48m_key=[value withheld]` + `pref_camera_resolution=[value withheld]` ile `50mp` altında 12.58 MP'de sabittir. Aynı HAL durumunda Open Camera 50.33 MP çeker (CFG; L:647).
 - Android 16 girdi depoları: `ahmetxa/android_local_manifests` (`22283d8`) ve `ahmetxa/android_device_xiaomi_ishtar` (`beryl` `d48816f`). İkisi de herkese açık; hiç derlenmedi (L:99, L:520). Derleme 2026-11-13'te bırakıldı (`DEC-28`); iki depo silinecek (`DEC-30`) ve 2026-11-14T13:45:22Z ölçümünde ikisi de hâlâ duruyor.
 
 **Yöntem: disassemble + offset tablosu + bind-mount.**
@@ -116,7 +116,7 @@ Aşağıdaki her şey (2026-09-20 ölçümü, kanonik yapılandırma, son ölç�
 
 **Kanonik yapılandırma** (IMPL-87 bracket-A, 2026-09-08; bracket-C 2026-09-09'da 161/161 satır aynı; L:516-517):
 - Modül v2.2/13, mod `50mp`, stok sensör, fullres HAL. İki bağlama sayısı da 1, `prefs.trap.armed=0`.
-- AGC: `ce65f862…`, `pref_48m_key=[value withheld]`, `pref_camera_resolution=full`; türetilen arka boyut `4096x3072`.
+- AGC: `ce65f862…`, `pref_48m_key=[value withheld]`, `pref_camera_resolution=[value withheld]`; türetilen arka boyut `4096x3072`.
 
 **Son ölçümler:**
 - Open Camera 50.33 MP: siyah oranı 0.000008 (IMPL-85) ve 0.000009 (IMPL-87).
@@ -126,9 +126,9 @@ Aşağıdaki her şey (2026-09-20 ölçümü, kanonik yapılandırma, son ölç�
 
 **Kanonik iddia `F3.11-09`** (aynen, yalnız `pref_48m_key` değeri maskeli; kanonik kopyası CFG §10'da, ledger'da L:647):
 
-> On a Xiaomi 13 Ultra running the `50mp` module mode with the shipped `fullres` HAL `fe0245a4720fb07b01d96deef47f5569` and the stock sensor `9e4d0fe1a8bf2eb4146c9917a0ac2c4c`, Google Camera `ce65f862c990e2acc02be356f75a7122` configured with `pref_48m_key=[value withheld]` and `pref_camera_resolution=full` captures a clean 12.58 MP photograph — black fraction below `0.01` by the `IMPL-40` method — and that configuration survived AGC cold start, camera-stack restart, QuickSettings mode switch and device reboot with zero field changes (`IMPL-61`, four axes, no failures).
+> On a Xiaomi 13 Ultra running the `50mp` module mode with the shipped `fullres` HAL `fe0245a4720fb07b01d96deef47f5569` and the stock sensor `9e4d0fe1a8bf2eb4146c9917a0ac2c4c`, Google Camera `ce65f862c990e2acc02be356f75a7122` configured with `pref_48m_key=[value withheld]` and `pref_camera_resolution=[value withheld]` captures a clean 12.58 MP photograph — black fraction below `0.01` by the `IMPL-40` method — and that configuration survived AGC cold start, camera-stack restart, QuickSettings mode switch and device reboot with zero field changes (`IMPL-61`, four axes, no failures).
 
-- **Kanıtlama:** `scripts/smoke.sh -o <snapshot>` şu alanları vermeli: `agc.pref_48m=[value withheld]` (değer `docs/agc-12mp-configuration.md`'de), `agc.pref_resolution=full`, `agc.photo_size.back.derived=4096x3072`. Ardından siyah oranı < 0.01 olan bir çekim gerekir (L:649).
+- **Kanıtlama:** `scripts/smoke.sh -o <snapshot>` şu alanları vermeli: `agc.pref_48m=[value withheld]` (değer `docs/agc-12mp-configuration.md`'de), `agc.pref_resolution=[value withheld]`, `agc.photo_size.back.derived=4096x3072`. Ardından siyah oranı < 0.01 olan bir çekim gerekir (L:649).
 - **Kapsam:** yalnız arka kamera, tek cihaz, yalnız 12.58 MP (L:651).
 - **Açık cihaz konuları (§5):**
   - FIND-3.10-02: tuzak anahtarlarını yeniden kuran yol hâlâ bilinmiyor.
@@ -225,19 +225,17 @@ Aşağıdaki her şey (2026-09-20 ölçümü, kanonik yapılandırma, son ölç�
 1. DEV §4 (2026-09-20): Kullanıcıya göre MIUI ve AOSPA'nın kerneli "has been upstreamed by third parties". K3 ile 2026-11-13'te düştü: telefon artık 5.15.215 kernelli HyperOS 4'te (§2.3).
 2. **Çelişki (giderildi):** DEV §7 "An Android 16 build ships a different binary, so the table does not carry over" diyordu; oysa IMPL-92 (L:102, L:521) pinlenmiş A16 HAL'inin md5'ini stok korumayla eşit ölçmüştü. Cümle yerinde bırakıldı; 2026-11-13'te DEV §10'a düzeltme notu eklendi (`03b0898`). Android 16 derlemesi bırakıldığı için konu kapandı.
 
-### 2.6 Bu oturumun durumu (Pencere 5 · O4, 2026-11-23)
+### 2.6 Bu oturumun durumu (Pencere 5 · O5, 2026-11-23)
 
-- **Genel durum:** Pencere 5 · O4 (`Faz10.1` sıcak noktaları ve geçitler) bitti. Kapanış `Window 5 O4: hot spots and gates for Faz10.1` (§11). Cihaza yazım yok. `O5` başlamadı.
-- **Açılış:** dal `integrate/impl-96`, 101 commit, uç `43f6210` (`Window 5 O3b:`). Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 7. Dört depo 2026-11-23T17:04:19Z'de 200. Etiket yok. 359 dosya.
-- **Sıcak noktalar:** Ontology 455 satır, LF, NUL 2; 7 kontrol baytı aynı sırada (`:315`–`:320`). Comprehension 180 satır; `EV-46`–`EV-49`; `EV-12` ve `ARC-12` aynı. Ledger 663 satır, hepsi CRLF. `:111` `verified`, `IMPL-97`. `:112`–`:115` yalnız ek. İkinci `DEC-33` yok.
-- **GATE5:** `step1`, `step2`, `step3-preflight` `--strict` çıkış 0. `all` çıkış 0, yalnız `P2:6,P3:49`; P0 0, P1 0; 47/47/10. `step3` 0, `--strict` 1. `step4 --strict` 1, `READY`, baş `Faz10.1`. V3 PASS, sha256 `407fb9be…`.
-- **Kimlik ve kabul 10:** Ek A.5 PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`, commit öncesi). İki IMPL96 snapshot ve `Main-Planing.md` sha256 aynı. Yeni snapshot ve notlarda `--scan-file` çıkış 0. Cihaza yazım yok.
-- **Audit:** §12 hâlâ `:111` için `planned` diyor ve baş `Faz10.1`. Audit bu aşamada yazma kümesinde değil. Doğrulayıcı yeni uyarı vermedi.
-- **Notlar:** `docs/hyperos4-adaptation-notes.md` ve `snapshots/20261123-1629__Faz10.1__probe.txt` değişmedi. Prob betiği değişmedi. `-22` ve `-99` açık.
-- **Bağlam:** Ek A.7 omp `eval` betiğidir; bu kapanış Grok oturumunda yürüdü, omp sayacı yok. Aşama bölünmedi.
-- **Değişen dosyalar:** Ontology, Comprehension, ledger, `ORCHESTRATION_PLAN.md` (§1 `5 · O4`), `PROJECT_LOG.md` (§2.6, §11), `NEXT_PROMPT.md` (`5 · O5` için).
-- **Yayın:** kapanış commit'i yerel. FF ve push yalnız `5 · O5`'te, ayrı onaylarla.
-- **Bekleyen işler ve devam:** Pencere 5 · `O5` (yeni oturum, `NEXT_PROMPT.md`): `REV-6`, `SEC-E`, düzeltme, geçit, kapanış, onaylı FF ve push. Cihaz penceresi yok.
+- **Genel durum:** Pencere 5 · O5 (`Faz10.1` son inceleme ve kapanış) bitti. Kapanış `Window 5 O5: final review and closing for Faz10.1` (§11). Cihaza yazım yok. Pencere 6 başlamadı.
+- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 102 commit, uç `Window 5 O4: hot spots and gates for Faz10.1`. Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 8. `ls-remote` üç ref = `77b5ded`. Dört depo 2026-11-23T20:56:41Z–20:56:44Z'de 200. Etiket yok. 359 dosya.
+- **İnceleme:** `REV-6` P0 0, P1 0, P2 0, P3 2. `SEC-E` P0 0, P1 0, P2 1, P3 0. Dosya yazılmadı. Doğrulayıcı ve adb yok.
+- **FIX5:** notlarda ölçüm tarihi ve `metamodule=` alıntısı `snapshot:37-48`. Günlükte altı satırda `pref_camera_resolution` ve `pref_resolution` `[value withheld]`. Değer yazılmadı. Geçmiş durdu. Karar 8'in öteki satırları durdu.
+- **Sıcak noktalar:** Ontology 455 satır, LF, NUL 2. Comprehension 180 satır. Ledger 663 satır, hepsi CRLF. `:111` `verified`, `IMPL-97`. İkinci `DEC-33` yok. `-22` ve `-99` açık.
+- **GATE5:** `5 · O4` tabanı. Ayrıntı §11.
+- **Audit:** §12 hâlâ `:111` için `planned` diyor ve kuyruk başı `Faz10.1`. Bilinen fark. Audit yazılmadı.
+- **Yayın:** kapanış commit'i yerel. FF ve push bu commit'ten sonra, ayrı onaylarla. `LSR` ve `DEL5` o yanıttan sonra ölçülür.
+- **Bekleyen işler ve devam:** FF ve push, kullanıcının yanıtı kadar. Sonraki oturum Pencere 6 · O0 (`NEXT_PROMPT.md`). Uygulama yok.
 
 ## 3. Kronoloji
 
@@ -258,7 +256,7 @@ Durumlar ledger §4'ten, hedef ve sonuçlar MP §6'dan alındı (MP:131-241; AUD
 - `Faz2.3` ten-mode-regression-pass — verified (IMPL-13).
 - `Faz2.4` tiles-hide-disposition — verified (IMPL-71, 75): `DEC-02` ile seçenek korundu, metinler düzeltildi.
 
-**Faz 3 — 50 MP altında AGC 12.6 MP'de sabit.** Özgün hedef "AGC'de uçtan uca 50 MP" idi. `DEC-14` ile 2026-09-03'te emekliye ayrıldı ve yerine Faz3.7–3.11 yazıldı. Hedef: 50 MP katmanı açıkken AGC temiz ve tekrarlanabilir şekilde 12.58 MP çeksin; Open Camera 8192x6144 çekmeye devam etsin. Sonuç: `pref_48m_key=[value withheld]` + `pref_camera_resolution=full` ayarı ve kanonik iddia `F3.11-09` (§2.3). Durum: 11/11 verified; faz 2026-09-05'te kapandı, `DEC-21` 2026-09-10'da verildi.
+**Faz 3 — 50 MP altında AGC 12.6 MP'de sabit.** Özgün hedef "AGC'de uçtan uca 50 MP" idi. `DEC-14` ile 2026-09-03'te emekliye ayrıldı ve yerine Faz3.7–3.11 yazıldı. Hedef: 50 MP katmanı açıkken AGC temiz ve tekrarlanabilir şekilde 12.58 MP çeksin; Open Camera 8192x6144 çekmeye devam etsin. Sonuç: `pref_48m_key=[value withheld]` + `pref_camera_resolution=[value withheld]` ayarı ve kanonik iddia `F3.11-09` (§2.3). Durum: 11/11 verified; faz 2026-09-05'te kapandı, `DEC-21` 2026-09-10'da verildi.
 - `Faz3.1` preference-trap-clearance — verified (IMPL-16): giriş kapısı; bütçe 15 site / 2 oturum.
 - `Faz3.2` pixel-array-write-site-search — verified (IMPL-18): yazım sitesi 15 adaydan 3.'sünde bulundu.
 - `Faz3.3` single-word-patch-and-metadata-proof — verified (IMPL-20): tek kelimelik yama, ilk denemede tuttu.
@@ -950,7 +948,7 @@ Ek not: `docs/pre-rental-plan.md`'deki "Step 1–4" o planın kendi sırasıdır
 16. **Tile:** Birbirini dışlayan dört QuickSettings karosundan biri.
 17. **Katman dışlaması:** `50mp` ile DCG/LN birlikte kullanılamaz (Kararlar #1); bilerek korunuyor.
 18. **Tercih tuzağı:** `pref_raw_key*` / `pref_fix_resolution_key*` (12 anahtar) değerle denetlenir; kök `.agc` dosyaları import edilmez.
-19. **Pin:** `pref_48m_key=[value withheld]` + `pref_camera_resolution=full` (değer `docs/agc-12mp-configuration.md`'de) → `4096x3072`, ardından iki soğuk başlatma.
+19. **Pin:** `pref_48m_key=[value withheld]` + `pref_camera_resolution=[value withheld]` (değer `docs/agc-12mp-configuration.md`'de) → `4096x3072`, ardından iki soğuk başlatma.
 20. **Black fraction:** IMPL-40 yöntemi; < 0.01 temiz, ~0.75 katlanmış.
 21. **Smoke bracket:** Her cihaz değişikliğinden önce ve sonra `scripts/smoke.sh -o`; karşılaştırılabilir bölge byte-özdeş olmalı.
 22. **barista:** AOSPA'nın proje karıştırıcısı; `lunch` çıkış durumunu yok sayar. *(2026-11-14 notu: Faz 7 işi; `DEC-28` ile 2026-11-13'ten beri tarihsel.)*
@@ -1421,3 +1419,14 @@ Ek not: `docs/pre-rental-plan.md`'deki "Step 1–4" o planın kendi sırasıdır
 - **Audit:** §12 metni `:111` için hâlâ `planned` diyor ve kuyruk başını `Faz10.1` sayıyor. Audit yazma kümesinde değil. Doğrulayıcıya yeni uyarı düşmedi.
 - **Bağlam:** omp sayacı yoktu. Aşama bölünmedi.
 - **Kapanış:** `Window 5 O4: hot spots and gates for Faz10.1` (yerel). FF ve push yok. Sonraki oturum: Pencere 5 · O5.
+
+**2026-11-23: Pencere 5 · O5 (Grok).** Kapsam: `Faz10.1` son inceleme, düzeltme, geçit ve kapanış. Alt plan, Index, Audit, `Main-Planing.md`, sıcak nokta baytları, iki IMPL96 snapshot'ı ve cihaz durdu.
+
+- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 102 commit, uç `Window 5 O4:`. `HEAD~1` `Window 5 O3b:`. Etiket yok. 359 dosya. Yayın durum (a): `main` = `origin/main` = `77b5ded`, `origin/main..HEAD` = 8. `ls-remote` üç ref = `77b5ded`. Dört depo 2026-11-23T20:56:41Z–20:56:44Z'de 200. Görünürlük aynı: iki özel, iki açık.
+- **REV-6:** P0 0, P1 0, P2 0, P3 2. Notlarda seri cümlesinde tarih yoktu. `metamodule=` alıntısı komut satırını da sayıyordu. Kabul 1–10 karşılandı. `README.md:152` betiği listelemiyor; yanlış iddia yok, dosya durdu.
+- **SEC-E:** P0 0, P1 0, P2 1, P3 0. Günlükte altı satır `pref_camera_resolution` veya `pref_resolution` ataması taşıyordu. 15 hane, kimlik değeri ve başka seri yok.
+- **FIX5:** not satırları `snapshot:37-48` ve 2026-11-23. Altı atama `[value withheld]`. Değer buraya yazılmadı. Geçmiş yeniden yazılmadı. Karar 8'in kapsam dışı bıraktığı öteki satırlar durdu.
+- **GATE5:** `step1`, `step2`, `step3-preflight` `--strict` çıkış 0. `all` çıkış 0, yalnız `P2:6,P3:49`; P0 0, P1 0; 47/47/10. `step3` 0, `--strict` 1. `step4 --strict` 1, `READY`. V3 PASS, sha256 `407fb9be…`. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). `--scan-file` notlarda ve snapshot'ta çıkış 0. İki IMPL96 sha256 aynı.
+- **Audit:** §12 metni `:111` için hâlâ `planned`. Ledger `:111` `verified`. Doğrulayıcıya yeni uyarı düşmedi.
+- **Bağlam:** omp sayacı yoktu. Aşama bölünmedi.
+- **Kapanış:** `Window 5 O5: final review and closing for Faz10.1` (yerel). FF ve push bu commit'ten sonra, ayrı onaylarla. `LSR` ve `DEL5` o yanıttan sonra. Sonraki oturum: Pencere 6 · O0.

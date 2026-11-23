@@ -5,7 +5,7 @@
 The snapshot is `snapshots/20261123-1629__Faz10.1__probe.txt`, and the facts below were read from it on 2026-11-23.
 The manager group was taken at 2026-11-23T16:30:17Z (snapshot:2).
 The services group was taken at 2026-11-23T16:29:41Z (snapshot:3).
-The serial named for this run is dc27e5d0 (snapshot:4).
+The serial named for this run on 2026-11-23 is dc27e5d0 (snapshot:4).
 The identity scan result on 2026-11-23 is PASS (snapshot:5).
 This note does not record identity-property values. The 2026-11-23 scan line reports only zero counts (snapshot:5).
 The 2026-11-23 snapshot has no stop line and no skip line, and PRB1 through PRB8 all ran (snapshot:6-81).
@@ -42,7 +42,7 @@ On 2026-11-23T16:30:17Z, `/data/adb/ksu` contained `.allowlist`, `.feature_confi
 The allowlist is recorded only as a count. On 2026-11-23T16:30:17Z the count of `com.ishtar.cammodes` was 0 (snapshot:48).
 This note does not copy allowlist contents. The count above is the 2026-11-23 record (snapshot:48).
 On 2026-11-23T16:30:17Z, `ls` printed `ls: /data/adb/metamodule: No such file or directory` (snapshot:47).
-No output line on 2026-11-23 contained `metamodule=` (snapshot:36-48).
+No output line on 2026-11-23 contained `metamodule=` (snapshot:37-48). The command on snapshot:36 is not an output line.
 The mount summary on 2026-11-23T16:30:17Z was 16 `data/app`, 1 `system/lib64` and 1 `system/priv-app` (snapshot:52-54).
 The KSU-sourced mount count on 2026-11-23T16:30:17Z was 0 (snapshot:55).
 That 2026-11-23 summary has no `odm/` line, no `vendor/` line and no ishtar module directory (snapshot:52-54).
@@ -109,7 +109,7 @@ Each line below scores one W3P01, W3P02 or W3P03 fact against the 2026-11-23 run
 - W3P02 dialog-free `su` matches on 2026-11-23: exit 0, no timeout, and the host did not touch a dialog (snapshot:33-34; W3P02).
 - W3P02 allowlist count 0 for `com.ishtar.cammodes` matches on 2026-11-23 (snapshot:48; W3P02).
 - W3P02 absent `/data/adb/metamodule` matches on 2026-11-23 (snapshot:47; W3P02).
-- W3P02 absence of a `metamodule=` module line matches on 2026-11-23 (snapshot:36-48; W3P02).
+- W3P02 absence of a `metamodule=` module line matches on 2026-11-23 (snapshot:37-48; W3P02).
 - W3P02 `data/app` count 4 differs on 2026-11-23, which measured 16 (snapshot:52; W3P02).
 - W3P02 `system/lib64` count 1 matches on 2026-11-23 (snapshot:53; W3P02).
 - W3P02 `system/priv-app` count 1 matches on 2026-11-23 (snapshot:54; W3P02).
