@@ -1,0 +1,81 @@
+# Faz10.1 HyperOS 4 probe (IMPL-97)
+# taken   : 2026-11-23T16:30:17Z (manager group)
+# taken   : 2026-11-23T16:29:41Z (services group)
+# serial  : dc27e5d0
+# identity scan: PASS (luhn15=0 keyvalue=0 serial=0)
+### PRB1
+$ pm list packages --show-versioncode | grep -iE 'sukisu|ksu|kernelsu|rifsxd|weishu|apatch|magisk|ishtar'
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+package:com.xiaomi.android.overlay.ishtar versionCode:33
+package:com.sukisu.ultra versionCode:41150
+# exit: 0
+### PRB2
+$ cmd package query-activities --brief -a android.intent.action.VIEW -d ksu://webui
+1 activities found:
+  Activity #0:
+    priority=0 preferredOrder=0 match=0x308000 specificIndex=-1 isDefault=true
+    com.sukisu.ultra/.ui.jeksggvxarxActivity
+# exit: 0
+### PRB3
+$ dumpsys package com.sukisu.ultra | grep -m3 -E 'versionName=|versionCode=|lastUpdateTime='; cmd package resolve-activity --brief -n com.sukisu.ultra/.ui.webui.WebUIActivity
+    versionCode=41150 minSdk=24 targetSdk=37
+    versionName=v4.3.0-r2
+    lastUpdateTime=2026-11-15 16:39:33
+[writeDump] write ERROR: Broken pipe
+No activity found
+# exit: 0
+### PRB4
+$ su -v; su -V; timeout 20 su -c '/data/adb/ksud -V; id -Z'
+4.3.0-r2:KernelSU
+41150
+ksud 4.3.0-r2 (uapi: 6)
+u:r:ksu:s0
+# exit: 0
+### PRB5
+$ timeout 20 su -c 'ls -la /data/adb/ksu; ls -ld /data/adb/metamodule; grep -il metamodule= /data/adb/modules/*/module.prop; grep -ac com.ishtar.cammodes /data/adb/ksu/.allowlist'
+total 34
+drwx------ 6 root root 3452 1970-08-04 05:56 .
+drwx------ 8 root root 3452 2026-11-20 11:44 ..
+-rw-r--r-- 1 root root 8632 2026-11-20 11:45 .allowlist
+-rw------- 1 root root   84 1970-08-04 05:56 .feature_config
+drwx------ 2 root root 3452 2026-11-20 11:44 bin
+drwx------ 2 root root 3452 2026-11-20 11:44 lib
+drwxrwxrwx 2 root root 3452 1970-08-04 05:56 log
+-rw-rw-rw- 1 root root    0 1970-08-04 05:56 preinit_status
+drwx------ 2 root root 3452 2026-11-20 11:45 temporary-root
+ls: /data/adb/metamodule: No such file or directory
+0
+# exit: 1
+### PRB6
+$ su -c 'cat /proc/1/mountinfo' | grep -E '^[0-9]+ [0-9]+ [0-9]+:[0-9]+ /adb/modules/' | cut -d' ' -f5 | cut -d/ -f2-3 | sort | uniq -c; su -c 'cat /proc/1/mountinfo' | grep -cE ' - [^ ]+ KSU '
+     16 data/app
+      1 system/lib64
+      1 system/priv-app
+0
+# exit: 1
+### PRB7
+$ getprop | grep -E '^\[init\.svc\.[^]]*camera'; grep -rhoE '^service [^ ]*camera[^ ]* [^ ]+' /system/etc/init /vendor/etc/init /odm/etc/init 2>/dev/null | sort -u; ps -A -o LABEL,NAME | grep -i camera
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+[init.svc.cameraserver]: [running]
+[init.svc.vendor.camera-provider]: [running]
+[init.svc.vendor.camera-provider-2-7-ext-uvc]: [running]
+service cameraserver /system/bin/cameraserver
+service vendor.camera-provider /odm/bin/hw/vendor.qti.camera.provider-service_64
+service vendor.camera-provider-2-7-ext /vendor/bin/hw/android.hardware.camera.provider@2.7-virtual-camera-service
+service vendor.camera-provider-2-7-ext-uvc /vendor/bin/hw/android.hardware.camera.provider@2.7-external-service
+service virtual_camera /system/bin/virtual_camera
+u:r:hal_camera_default:s0      android.hardware.camera.provider@2.7-external-service
+u:r:hal_camera_default:s0      vendor.qti.camera.provider-service_64
+u:r:cameraserver:s0            cameraserver
+u:r:platform_app_36:s0:c512,c768 com.xiaomi.vtcamera
+u:r:platform_app_36:s0:c512,c768 com.android.camera
+# exit: 0
+### PRB8
+$ ls -lZ /odm/lib64/hw/camera.qcom.so /odm/lib64/camera/com.qti.sensormodule.ishtar_semco_imx989_wide.bin; ls -ldZ /odm/lib64/hw /odm/lib64/camera
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0   1062250 2009-01-01 02:00 /odm/lib64/camera/com.qti.sensormodule.ishtar_semco_imx989_wide.bin
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0  27305440 2009-01-01 02:00 /odm/lib64/hw/camera.qcom.so
+drwxr-xr-x 4 root root u:object_r:vendor_file:s0      1991 2009-01-01 02:00 /odm/lib64/camera
+drwxr-xr-x 2 root root u:object_r:vendor_hal_file:s0   368 2009-01-01 02:00 /odm/lib64/hw
+# exit: 0

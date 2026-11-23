@@ -225,19 +225,19 @@ Aşağıdaki her şey (2026-09-20 ölçümü, kanonik yapılandırma, son ölç�
 1. DEV §4 (2026-09-20): Kullanıcıya göre MIUI ve AOSPA'nın kerneli "has been upstreamed by third parties". K3 ile 2026-11-13'te düştü: telefon artık 5.15.215 kernelli HyperOS 4'te (§2.3).
 2. **Çelişki (giderildi):** DEV §7 "An Android 16 build ships a different binary, so the table does not carry over" diyordu; oysa IMPL-92 (L:102, L:521) pinlenmiş A16 HAL'inin md5'ini stok korumayla eşit ölçmüştü. Cümle yerinde bırakıldı; 2026-11-13'te DEV §10'a düzeltme notu eklendi (`03b0898`). Android 16 derlemesi bırakıldığı için konu kapandı.
 
-### 2.6 Bu oturumun durumu (Pencere 5 · O3a, 2026-11-23)
+### 2.6 Bu oturumun durumu (Pencere 5 · O3b, 2026-11-23)
 
-- **Genel durum:** Pencere 5 · O3a (`Faz10.1` host probu) bitti. Kapanış `Window 5 O3a: host probe for Faz10.1` (§11). Telefona komut gönderilmedi. `O3b` başlamadı.
-- **Açılış (2026-11-23T12:52Z):** dal `integrate/impl-96`, 99 commit, uç `0a404da` (`Window 5 O2 follow-up:`), `HEAD~1` `Window 5 O2:`; etiket yok; 356 izlenen dosya. Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 5, `ls-remote` üç ref = `77b5ded`. Ağaçta yalnız izlenmeyen `scripts/hyperos4-probe.py` vardı; 20 Kasım oturumunun yarım ürünü, kullanıcı bu kapanışı onayladı.
-- **Depolar (2026-11-23T12:52:27Z):** dördü 200. `ishtar_cam_modes` özel. Silinecek üçü duruyor: `ishtar` özel, `android_local_manifests` ve `android_device_xiaomi_ishtar` açık.
-- **Snapshot ve taban:** `Main-Planing.md` sha256 `6790b6ae…` aynı, 406 satır, 77.019 B, CRLF, NUL 0; ledger 662 satır, 657.403 B; Audit 635 satır, 102.396 B; Ontology NUL 2. Geçitler tabanda. V3 PASS. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`).
-- **İnceleme:** `PRB-R` ve `PRB-S` onay turu bu oturumda. İkisi de P0 0, P1 0, P2 0, P3 0. `PRB-F` gerekmedi. Betik 20 Kasım'da yazılmıştı; bu oturum betiği değiştirmedi.
-- **Öngörüler (ölçümden önce):** `--self-test` çıkış 0 ve `SELF-TEST: PASS`; iki IMPL96 snapshot'ında `--scan-file` çıkış 0 ve sınıf sayıları 0; sentetik isabet çıkış 1, dosya silinir.
-- **HV5:** öngörüler tuttu (15:16Z). PRB sha256 satırı `515d426d…`. Betik 25.869 B, LF, NUL 0. `%TEMP%`'te `ishtar-faz101-*` kalmadı. `--live` ve `--assemble` koşulmadı.
+- **Genel durum:** Pencere 5 · O3b (`Faz10.1` cihaz penceresi ve notlar) bitti. Kapanış `Window 5 O3b: device probe and notes for Faz10.1` (§11). Cihaza yazım yok. `O4` başlamadı.
+- **Açılış (2026-11-23T15:53Z):** dal `integrate/impl-96`, ağaç temiz, 100 commit, uç `0855b4f` (`Window 5 O3a:`), `HEAD~1` `Window 5 O2 follow-up:`; etiket yok; 357 izlenen dosya. Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 6, `ls-remote` üç ref = `77b5ded`.
+- **Depolar (2026-11-23T15:53:36Z):** dördü 200. `ishtar_cam_modes` ve `ishtar` özel. Silinecek ikisi duruyor: `android_local_manifests` ve `android_device_xiaomi_ishtar` açık. Silme yok.
+- **Snapshot ve taban:** `Main-Planing.md` sha256 `6790b6ae…` aynı. İki IMPL96 snapshot'ı aynı. Geçitler tabanda. V3 PASS. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`).
+- **Canlı koşu:** `VAL-101-MANUAL` evet. `--live services` 16:29:41Z çıkış 0. `--live manager` 16:30:17Z çıkış 0. PRB5 ve PRB6 aygıt çıkışı 1, grup çıkışı 0. Kök penceresine dokunulmadı.
+- **Öngörü kayıtları (duruş değil):** sürüm 41150 ve `v4.3.0-r2`; etkinlik `jeksggvxarxActivity`; `data/app` 16. Dosya boyutu ve etiketi, `u:r:ksu:s0`, allowlist sayısı 0, metamodule yok, KSU sayısı 0 tuttu. `com.ishtar.*` yok. `odm/` ve `vendor/` mount yok.
+- **Notlar:** `docs/hyperos4-adaptation-notes.md`, dokuz başlık sırasıyla. Snapshot `snapshots/20261123-1629__Faz10.1__probe.txt`. İkisinde `--scan-file` çıkış 0. `%TEMP%`'te `ishtar-faz101-*` kalmadı.
 - **Bağlam:** Ek A.7 omp `eval` betiğidir; bu kapanış Grok oturumunda yürüdü, omp sayacı yok. Aşama bölünmedi.
-- **Değişen dosyalar:** `scripts/hyperos4-probe.py` (yeni), `ORCHESTRATION_PLAN.md` (§1 `5 · O3a`), `PROJECT_LOG.md` (§2.6, §11), `NEXT_PROMPT.md` (`5 · O3b` için).
+- **Değişen dosyalar:** yeni snapshot, yeni notlar, `ORCHESTRATION_PLAN.md` (§1 `5 · O3b`), `PROJECT_LOG.md` (§2.6, §11), `NEXT_PROMPT.md` (`5 · O4` için). Prob betiği değişmedi.
 - **Yayın:** kapanış commit'i yerel. FF ve push planlı değil, yalnız kullanıcı isterse ayrı onaylarla.
-- **Bekleyen işler ve devam:** Pencere 5 · `O3b` (yeni oturum, `NEXT_PROMPT.md`): başta `VAL-101-MANUAL`, sonra salt-okur cihaz penceresi ve notlar. `O4` başlamaz.
+- **Bekleyen işler ve devam:** Pencere 5 · `O4` (yeni oturum, `NEXT_PROMPT.md`): Ontology, Comprehension, ledger `IMPL-97`, geçitler. Cihaz penceresi yok.
 
 ## 3. Kronoloji
 
@@ -1400,3 +1400,13 @@ Ek not: `docs/pre-rental-plan.md`'deki "Step 1–4" o planın kendi sırasıdır
 - **HV5:** öngörü ölçümden önce yazıldı. Sonuç 15:16Z: `--self-test` çıkış 0, son satır `SELF-TEST: PASS`, sha satırı `515d426d…`. İki IMPL96 dosyasında `--scan-file` çıkış 0, üç sınıf 0. Sentetik isabet çıkış 1, dosya silindi. Geçici artık 0. `--live` ve `--assemble` yok.
 - **Bağlam:** Ek A.7 omp `eval` betiği bu oturumda yoktu. Aşama tek parça kapandı.
 - **Kapanış:** `Window 5 O3a: host probe for Faz10.1` (yerel). FF ve push yok. Sonraki oturum: Pencere 5 · O3b.
+
+**2026-11-23: Pencere 5 · O3b (Grok).** Kapsam: salt-okur cihaz penceresi ve `docs/hyperos4-adaptation-notes.md`. Bu girdi bir IMPL satırı değildir; ledger'a yazılmadı. Ontology, Comprehension ve alt planlara dokunulmadı.
+
+- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 100 commit, uç `0855b4f`, etiket yok, 357 izlenen dosya. Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` 6, `ls-remote` üç ref aynı. Dört depo 15:53:36Z'de 200. Taban ve iki IMPL96 sha256'sı tuttu. Kimlik taraması PASS (`prose_mentions=32`).
+- **VAL-101-MANUAL:** kullanıcı bağlı telefonun `dc27e5d0` olduğunu onayladı. `adb devices` koşulmadı.
+- **DEV5:** `--live services` 2026-11-23T16:29:41Z çıkış 0. `--live manager` 2026-11-23T16:30:17Z çıkış 0. `--assemble` snapshot `snapshots/20261123-1629__Faz10.1__probe.txt` (sha256 `bbf29b22…`, LF, CR 0, NUL 0). `--scan-file` çıkış 0. Geçici döküm silindi. IMPL96 sha256'ları değişmedi. PRB9 ve PRB10 yok. Cihaza yazım yok.
+- **Öngörü sapması (kayıt):** yönetici 41150 / `v4.3.0-r2` (W3P01 41140 / `v4.3.0-r1`); WebUI sınıfı `jeksggvxarxActivity` (W3P01 `hdhrsdynpwdActivity`); `data/app` bağlama sayısı 16 (W3P02 4). rc satırı sağlayıcı yolunu bastı (`snapshot:65`); yol W3P03 ile aynı ve tarihi 2026-11-23. Süreç listesinde `com.android.camera` ve `com.xiaomi.vtcamera` var; W3P03 onları yazmamıştı. Duruş satırları tuttu: dosya boyutu ve etiketi, kök bağlamı, allowlist 0, metamodule yok, KSU sayısı 0, `com.ishtar.*` yok, `odm/` ve `vendor/` mount yok.
+- **NTS-W:** notlar dokuz H2 başlığını sırayla taşıyor. Her olguda `2026-` tarihi var. Üç çıkarım `[INFERENCE]`. `--scan-file` çıkış 0. Bir yanlış kaynak cümlesi orkestratörce düzeltildi: tarama satırı kimlik anahtarlarını saymıyor, yalnız sıfır sayıyor.
+- **Bağlam:** omp sayacı yoktu. Aşama tek parça kapandı.
+- **Kapanış:** `Window 5 O3b: device probe and notes for Faz10.1` (yerel). FF ve push yok. Sonraki oturum: Pencere 5 · O4.
