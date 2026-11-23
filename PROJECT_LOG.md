@@ -225,19 +225,19 @@ Aşağıdaki her şey (2026-09-20 ölçümü, kanonik yapılandırma, son ölç�
 1. DEV §4 (2026-09-20): Kullanıcıya göre MIUI ve AOSPA'nın kerneli "has been upstreamed by third parties". K3 ile 2026-11-13'te düştü: telefon artık 5.15.215 kernelli HyperOS 4'te (§2.3).
 2. **Çelişki (giderildi):** DEV §7 "An Android 16 build ships a different binary, so the table does not carry over" diyordu; oysa IMPL-92 (L:102, L:521) pinlenmiş A16 HAL'inin md5'ini stok korumayla eşit ölçmüştü. Cümle yerinde bırakıldı; 2026-11-13'te DEV §10'a düzeltme notu eklendi (`03b0898`). Android 16 derlemesi bırakıldığı için konu kapandı.
 
-### 2.6 Bu oturumun durumu (Pencere 5 · O2, 2026-11-20)
+### 2.6 Bu oturumun durumu (Pencere 5 · O3a, 2026-11-23)
 
-- **Genel durum:** Pencere 5 · O2 (`Faz10.1` kontratı, `CT5`; plan §9.3 ve Ek A.9) bitti. Kapanış `Window 5 O2: contract for Faz10.1`, ardından onaylı takip commit'i `Window 5 O2 follow-up: pinned adb error and manager parsing in Ek A.9.2` (§11). Kontrat onay kapısı değildi; sorusuz kapandı. Cihaza komut gönderilmedi.
-- **Açılış (2026-11-20T06:29Z–06:32Z):** ağaç temiz, 97 commit, uç `Window 5 O1:` (tek eşleşme), `HEAD~1` `Window 5 O0 follow-up:`; etiket yok; 356 dosya. Yayın durum (a), push edilmedi: `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 3, `ls-remote` üç ref = `77b5ded`. Depolar (06:30:28Z–06:30:31Z): dördü 200; silinecek üç depo duruyor.
-- **Snapshot ve taban:** bayt betiğiyle `Main-Planing.md` sha256, ledger, Audit ve Ontology değişmedi; plan §3 Geçitleri tuttu; V3 PASS; kimlik taraması PASS (`prose_mentions=30`).
-- **Keşif:** üç salt-okur scout: S6 (PRB1–PRB8 öngörüleri; IMPL96 snapshot'ları ve `W3P01`–`W3P04`), S7 (notların tüketicileri ve başlıkları), S8 (host betik gelenekleri).
-- **Kontrat (plan §9.3):** prob arayüzü (beş mod: `--self-test`, `--scan-file`, `--live services`, `--live manager [--skip-prb3]`, `--assemble`), altı çıkış kodu, PRB tablosunun sha256'sı (`515d426d…`), üç kimlik sınıfı ve kaynak kuralı, karar kuralları (`-74`, kök diyaloğu, telefon yok), dokuz başlıklı not iskeleti, sıcak nokta kuralları (Ontology, Comprehension, ledger, snapshot), VAL komutları.
-- **Öngörüler (ölçümden önce):** `HV5` için `--self-test` PASS ve IMPL96 iki snapshot'ında `--scan-file` 0; `DEV5` için PRB1–PRB8 tablosu plan §9.3'te (ör. `com.sukisu.ultra` 41140, üç çalışan kamera hizmeti, `vendor_file` etiketleri).
-- **Görev metinleri (Ek A.9, İngilizce):** ortak metin A.9.1; `PRB-W`, `PRB-R`, `PRB-S`, `PRB-F`, `NTS-W`.
-- **Bağlam:** ilk ölçüm 97,5k; scout'lardan sonra 180,7k; §9.3'ten sonra 225,8k; kapanış §11'de.
-- **Değişen dosyalar:** `ORCHESTRATION_PLAN.md` (§1, §3 adlandırma, §9.3, Ek A.9), `PROJECT_LOG.md` (§2.6, §11), `NEXT_PROMPT.md` (`5 · O3a` için).
-- **Yayın:** kapanış commit'i yerel; FF ve push planlı değil, yalnız kullanıcı isterse ayrı onaylarla.
-- **Bekleyen işler ve devam:** Pencere 5 · `O3a` (yeni oturum, `NEXT_PROMPT.md`; plan §9.2, §9.3, Ek A.9): host işi, telefon yok (`PRB-W` → `PRB-R` ∥ `PRB-S` → `PRB-F` → `HV5`).
+- **Genel durum:** Pencere 5 · O3a (`Faz10.1` host probu) bitti. Kapanış `Window 5 O3a: host probe for Faz10.1` (§11). Telefona komut gönderilmedi. `O3b` başlamadı.
+- **Açılış (2026-11-23T12:52Z):** dal `integrate/impl-96`, 99 commit, uç `0a404da` (`Window 5 O2 follow-up:`), `HEAD~1` `Window 5 O2:`; etiket yok; 356 izlenen dosya. Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 5, `ls-remote` üç ref = `77b5ded`. Ağaçta yalnız izlenmeyen `scripts/hyperos4-probe.py` vardı; 20 Kasım oturumunun yarım ürünü, kullanıcı bu kapanışı onayladı.
+- **Depolar (2026-11-23T12:52:27Z):** dördü 200. `ishtar_cam_modes` özel. Silinecek üçü duruyor: `ishtar` özel, `android_local_manifests` ve `android_device_xiaomi_ishtar` açık.
+- **Snapshot ve taban:** `Main-Planing.md` sha256 `6790b6ae…` aynı, 406 satır, 77.019 B, CRLF, NUL 0; ledger 662 satır, 657.403 B; Audit 635 satır, 102.396 B; Ontology NUL 2. Geçitler tabanda. V3 PASS. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`).
+- **İnceleme:** `PRB-R` ve `PRB-S` onay turu bu oturumda. İkisi de P0 0, P1 0, P2 0, P3 0. `PRB-F` gerekmedi. Betik 20 Kasım'da yazılmıştı; bu oturum betiği değiştirmedi.
+- **Öngörüler (ölçümden önce):** `--self-test` çıkış 0 ve `SELF-TEST: PASS`; iki IMPL96 snapshot'ında `--scan-file` çıkış 0 ve sınıf sayıları 0; sentetik isabet çıkış 1, dosya silinir.
+- **HV5:** öngörüler tuttu (15:16Z). PRB sha256 satırı `515d426d…`. Betik 25.869 B, LF, NUL 0. `%TEMP%`'te `ishtar-faz101-*` kalmadı. `--live` ve `--assemble` koşulmadı.
+- **Bağlam:** Ek A.7 omp `eval` betiğidir; bu kapanış Grok oturumunda yürüdü, omp sayacı yok. Aşama bölünmedi.
+- **Değişen dosyalar:** `scripts/hyperos4-probe.py` (yeni), `ORCHESTRATION_PLAN.md` (§1 `5 · O3a`), `PROJECT_LOG.md` (§2.6, §11), `NEXT_PROMPT.md` (`5 · O3b` için).
+- **Yayın:** kapanış commit'i yerel. FF ve push planlı değil, yalnız kullanıcı isterse ayrı onaylarla.
+- **Bekleyen işler ve devam:** Pencere 5 · `O3b` (yeni oturum, `NEXT_PROMPT.md`): başta `VAL-101-MANUAL`, sonra salt-okur cihaz penceresi ve notlar. `O4` başlamaz.
 
 ## 3. Kronoloji
 
@@ -1390,3 +1390,13 @@ Ek not: `docs/pre-rental-plan.md`'deki "Step 1–4" o planın kendi sırasıdır
 - **Bağlam (Ek A.7):** ilk ölçüm 97,5k (açılış okumalarından sonra); scout'lardan sonra 180,7k; §9.3'ten sonra 225,8k; Ek A.9 ve §1'den sonra 249,7k; taslaktan sonra 262,9k; bu girdi yazılırken ≈ 266k (tahmin ≈ 200k; fark: yazımdan önceki uzun tasarım düşüncesi). 300k aşılmadı.
 - **Kapanış:** `Window 5 O2: contract for Faz10.1` (yerel commit). FF ve push planlı değil. Sonraki oturum: Pencere 5 · O3a (`NEXT_PROMPT.md`; plan §9.2, §9.3, Ek A.9).
 - **Takip (kullanıcı onaylı, form):** kapanıştan sonra dış inceleme notları Ek A.9.2'de iki açık buldu. (1) Madde 5 bağlantı hatasını çıktıda `not found` gibi sözcüklerle tanıyordu: telefonun kendi `su: not found` çıktısı bağlantı hatası sayılıp döküm silinebilirdi; artık yalnız adb'nin `error: device …` satırları. (2) Madde 6 PRB1/PRB2 ayrıştırmasını belirtmiyordu: PRB2 `--brief` başlık satırı normal durumda çıkış 4'e yol açabilirdi; artık `^package:(\S+)` ve `^\s*(\S+)/\S+$`. Madde 7 PRB4 segmentine bağlandı, madde 12'ye öz-test örnekleri eklendi. `--assemble`'ı kaldırma önerisi reddedildi: tarama sonrası yazımı ve PRB sırasını mekanik sağlar; alt plan §9 snapshot'ı `generated` sayar. Satır sayıları değişmedi; `NEXT_PROMPT.md` beklenen durumu güncellendi (99 commit, `origin/main..HEAD` 5). Commit `Window 5 O2 follow-up: pinned adb error and manager parsing in Ek A.9.2`.
+
+**2026-11-23: Pencere 5 · O3a (Grok).** Kapsam: `scripts/hyperos4-probe.py` host yarısı. Bu girdi bir IMPL satırı değildir; ledger'a yazılmadı. `Planner-docs/`'a, `docs/`'a ve cihaza dokunulmadı.
+
+- **Açılış (2026-11-23T12:52Z):** dal `integrate/impl-96`, 99 commit, uç `0a404da`, `HEAD~1` `6ff0be6`, etiket yok, 356 izlenen dosya. Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` 5, `ls-remote` üç ref aynı. Ağaç temiz değildi: yalnız izlenmeyen prob. Kullanıcı, 20 Kasım omp oturumunun limit yüzünden commit'siz kaldığını gördükten sonra bu dosyayla kapanışı onayladı.
+- **Depolar:** `gh api` 12:52:27Z, dördü 200. Silinecek üç depo duruyor.
+- **Snapshot ve taban:** `Main-Planing.md`, ledger, Audit, Ontology ve iki IMPL96 snapshot'ı §7 tabanında. `step1`, `step2`, `step3-preflight` `--strict` çıkış 0. `all` çıkış 0, yalnız `P2:6,P3:49`. `step3` 0, `--strict` 1. `step4 --strict` 1, `READY`, baş `Faz10.1`. V3 `SELF-TEST: PASS`, sha256 `407fb9be…`. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). `index_reference_count=47`, `phase_folder_count=10`.
+- **İnceleme:** `PRB-R` ve `PRB-S` salt-okur onay turu, ikisi de complete. P0 0, P1 0, P2 0, P3 0. `PRB-F` yok. Betik bu oturumda değiştirilmedi (25.869 B, 20 Kasım 11:27).
+- **HV5:** öngörü ölçümden önce yazıldı. Sonuç 15:16Z: `--self-test` çıkış 0, son satır `SELF-TEST: PASS`, sha satırı `515d426d…`. İki IMPL96 dosyasında `--scan-file` çıkış 0, üç sınıf 0. Sentetik isabet çıkış 1, dosya silindi. Geçici artık 0. `--live` ve `--assemble` yok.
+- **Bağlam:** Ek A.7 omp `eval` betiği bu oturumda yoktu. Aşama tek parça kapandı.
+- **Kapanış:** `Window 5 O3a: host probe for Faz10.1` (yerel). FF ve push yok. Sonraki oturum: Pencere 5 · O3b.
