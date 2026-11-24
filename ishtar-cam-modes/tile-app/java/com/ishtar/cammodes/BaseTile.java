@@ -42,7 +42,7 @@ public abstract class BaseTile extends TileService {
     /** Tum kutucuklar. Kardes uyandirma ve "hepsi bagli mi" esigi buradan
      *  turetilir; yeni bir kutucuk eklenince tek yer degisir. */
     static final Class<?>[] TILES = {
-            FullResTile.class, DcgTile.class, Ln4Tile.class, Ln2Tile.class
+            DcgTile.class, Ln4Tile.class, Ln2Tile.class
     };
 
     /** Mod degisiminin kabaca surdugu sure (setmode.sh ile uyumlu). */
@@ -231,9 +231,6 @@ public abstract class BaseTile extends TileService {
 
     /** Blob adini bildirimde gosterilecek BUYUK HARFLI ada cevirir. */
     private static String pretty(String m) {
-        if ("50mp".equals(m)) {
-            return "50MP";
-        }
         if ("dcgB".equals(m) || "dcgA".equals(m)) {
             return "DCG";
         }
@@ -319,7 +316,6 @@ public abstract class BaseTile extends TileService {
          *   LN4  "...dort"  -> son unlu o (on)      -> 'e
          *   LN2  "...iki"   -> unluyle biter        -> 'ye
          *   STOK "stok"     -> son unlu o (arka)    -> 'a
-         *   50MP "...em-pe" -> unluyle biter        -> 'ye
          */
         private static String dative(String mode) {
             if ("LN4".equals(mode)) {

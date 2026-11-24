@@ -18,7 +18,7 @@
 #   action.sh lang           -> arayuz dili: en | tr   (varsayilan en)
 #   action.sh lang <en|tr>   -> dili ayarla
 #   action.sh tiles install  -> kutucuk uygulamasini kur/guncelle
-#   action.sh tiles order    -> dort kutucugu WebUI sirasina diz
+#   action.sh tiles order    -> uc kutucugu WebUI sirasina diz
 #   action.sh tiles status   -> apk / takma ad / kok / kutucuk ozeti
 #
 # Cikis kodu: 0 basarili, 1 hata.
@@ -27,20 +27,20 @@ MODDIR=${0%/*}
 [ -d "$MODDIR" ] || MODDIR=/data/adb/modules/ishtar_cam_modes
 BIN=com.qti.sensormodule.ishtar_semco_imx989_wide.bin
 TGT=/odm/lib64/camera/$BIN
-MODES="stock 50mp ln2 ln4 ln2s ln4s ln2f ln4f dcgA dcgB"
+MODES="stock ln2 ln4 ln2s ln4s ln2f ln4f dcgA dcgB"
 SENSOR_MODES="stock ln2 ln4 ln2s ln4s ln2f ln4f dcgA dcgB"
 DEFAULT_OFF=stock
 PKG=com.ishtar.cammodes
 
-# 50MP HAL katmani (hal_state / hal_mounted)
+# HAL durum yardimcilari (hal_state / hal_mounted)
 [ -f "$MODDIR/halpatch.sh" ] && . "$MODDIR/halpatch.sh"
 
 md5of() { md5sum "$1" 2>/dev/null | cut -d' ' -f1; }
 
 # Kutucuklarin Hizli Ayarlar'a EKLENME sirasi. "cmd statusbar add-tile"
 # listenin BASINA ekliyor (cihazda olculdu), bu yuzden liste istenen siranin
-# TERSIDIR; sonuc 50MP - DCG - LN4 - LN2 olur, yani WebUI'deki sirayla ayni.
-TILE_ADD_ORDER="Ln2Tile Ln4Tile DcgTile FullResTile"
+# TERSIDIR; sonuc DCG - LN4 - LN2 olur, yani WebUI'deki sirayla ayni.
+TILE_ADD_ORDER="Ln2Tile Ln4Tile DcgTile"
 
 tiles_add()   { for t in $TILE_ADD_ORDER; do cmd statusbar add-tile "$PKG/.$t" >/dev/null 2>&1; done; }
 tiles_order() { for t in $TILE_ADD_ORDER; do cmd statusbar remove-tile "$PKG/.$t" >/dev/null 2>&1; done; tiles_add; }
@@ -113,13 +113,7 @@ valid() {
 
 apply() {
   valid "$1" || { echo "gecersiz mod: $1" >&2; return 1; }
-  if [ "$1" = 50mp ]; then
-    # 50MP'nin sensor blob'u yok; HAL yama listesiyle calisir.
-    [ -f "$MODDIR/blobs/hal-fullres.patch" ] || {
-      echo "HAL yama listesi yok" >&2; return 1; }
-  else
-    [ -f "$MODDIR/blobs/$1.bin" ] || { echo "blob yok: $1" >&2; return 1; }
-  fi
+  [ -f "$MODDIR/blobs/$1.bin" ] || { echo "blob yok: $1" >&2; return 1; }
 
   # Isi KOPARILMIS olarak yurut: cagiran (kutucuk servisi ya da WebUI) is
   # bitmeden oldurulurse yeniden baslatma yarida kalmasin.
@@ -150,8 +144,7 @@ case "$1" in
     case "$CUR" in
       stock) NEXT=dcgB ;;
       dcgB)  NEXT=ln4f ;;
-      ln4f)  NEXT=50mp ;;
-      50mp)  NEXT=stock ;;
+      ln4f)  NEXT=stock ;;
       *)     NEXT=stock ;;
     esac
     echo "IMX989 kamera modu"
@@ -160,8 +153,8 @@ case "$1" in
     echo
     NEW=$(apply "$NEXT") || exit 1
     echo "-> etkin mod: $NEW"
-    [ "$NEW" = stock ] && echo "   (stok surucu; video ve 50MP calisir)" \
-                       || echo "   (fotograf modlari yamali; VIDEO ve 50MP icin stock'a donun)"
+    [ "$NEW" = stock ] && echo "   (stok surucu; video calisir)" \
+                       || echo "   (fotograf modlari yamali; VIDEO icin stock'a donun)"
     echo "   kamera uygulamasini yeniden acin."
     exit 0 ;;
 esac
@@ -211,6 +204,12 @@ case "$1" in
         if [ "$(apk_installed_md5)" = "$(md5of "$APK")" ]; then
           R=guncel
         else
+          # Guncelleme: paket dururken ve md5 farkliyken yalnizca bu eski
+          # panel girdisi kaldirilir. Taze kurulum atlar.
+          # Komut tek girdiyi siler; girdi yoksa da zararsizdir.
+          if [ "$FRESH" = 0 ]; then
+            cmd statusbar remove-tile com.ishtar.cammodes/.FullResTile >/dev/null 2>&1
+          fi
           pm install -r "$APK" >/dev/null 2>&1 || { echo "kurulamadi" >&2; exit 1; }
           if [ "$FRESH" = 1 ]; then R=kuruldu; else R=guncellendi; fi
         fi
@@ -227,17 +226,17 @@ case "$1" in
         printf '%s, baslatici=%s
 ' "$R" "$(launcher_sync)" ;;
       order)
-        # Dort kutucugu WebUI sirasina dizer. Kullanicinin duzenini BILEREK
+        # Uc kutucugu WebUI sirasina dizer. Kullanicinin duzenini BILEREK
         # bozar; bu yuzden yalnizca elle cagrilir.
         tiles_order
-        echo "kutucuk sirasi: 50MP DCG LN4 LN2" ;;
+        echo "kutucuk sirasi: DCG LN4 LN2" ;;
       sync)
         # Baslatici gorunurlugunu kurala gore tazeler (service.sh kullanir).
         launcher_sync ;;
       show)
         rm -f "$MODDIR/hide_launcher"
         launcher_sync >/dev/null
-        echo "baslatici acildi -- KernelSU > Superuser'dan kok yetkisi verin" ;;
+        echo "baslatici acildi -- SukiSU-Ultra > Superuser'dan kok yetkisi verin" ;;
       hide)
         : > "$MODDIR/hide_launcher"
         launcher_sync >/dev/null

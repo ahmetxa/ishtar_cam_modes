@@ -6,7 +6,6 @@
 -->
 <resources>
     <string name="app_name">IMX989 Camera Modes</string>
-    <string name="tile_50mp">50MP</string>
     <string name="tile_dcg">DCG</string>
     <string name="tile_ln4">LN4</string>
     <string name="tile_ln2">LN2</string>

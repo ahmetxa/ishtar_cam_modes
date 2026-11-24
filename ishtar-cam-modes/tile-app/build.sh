@@ -12,6 +12,16 @@
 # Cikti: out/ishtar-cam-tiles.apk  (zipalign'li, v1+v2+v3 imzali)
 set -euo pipefail
 
+# Zip-step interpreter, chosen once. The Store stub is not used.
+if command -v py >/dev/null 2>&1; then
+  PYTHON=(py -3)
+elif command -v python3 >/dev/null 2>&1; then
+  PYTHON=(python3)
+else
+  echo "error: neither py -3 nor python3 is on PATH" >&2
+  exit 1
+fi
+
 SDK=${1:?kullanim: build.sh <SDK_KOKU>}
 HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=$HERE/out
@@ -78,7 +88,7 @@ find "$OUT/classes" -name '*.class' -print0 |
 
 echo "[5/6] apk paketleniyor + zipalign"
 cp "$OUT/base.apk" "$OUT/unsigned.apk"
-python - "$(w "$OUT/unsigned.apk")" "$(w "$OUT/dex/classes.dex")" <<'PY'
+"${PYTHON[@]}" - "$(w "$OUT/unsigned.apk")" "$(w "$OUT/dex/classes.dex")" <<'PY'
 import sys, zipfile, shutil, os
 apk, dex = sys.argv[1], sys.argv[2]
 tmp = apk + '.tmp'

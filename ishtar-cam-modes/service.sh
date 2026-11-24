@@ -39,6 +39,6 @@ fi
 
 case "$OUT" in
   kuruldu*)
-    log -t $TAG "4 kutucuk Hizli Ayarlar'a eklendi (50MP DCG LN4 LN2)"
-    log -t $TAG "KOK YETKISI GEREKLI: KernelSU > Superuser > IMX989 Camera Modes" ;;
+    log -t $TAG "3 kutucuk Hizli Ayarlar'a eklendi (DCG LN4 LN2)"
+    log -t $TAG "KOK YETKISI GEREKLI: SukiSU-Ultra > Superuser > IMX989 Camera Modes" ;;
 esac

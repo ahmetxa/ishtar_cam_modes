@@ -225,19 +225,20 @@ Aşağıdaki her şey (2026-09-20 ölçümü, kanonik yapılandırma, son ölç�
 1. DEV §4 (2026-09-20): Kullanıcıya göre MIUI ve AOSPA'nın kerneli "has been upstreamed by third parties". K3 ile 2026-11-13'te düştü: telefon artık 5.15.215 kernelli HyperOS 4'te (§2.3).
 2. **Çelişki (giderildi):** DEV §7 "An Android 16 build ships a different binary, so the table does not carry over" diyordu; oysa IMPL-92 (L:102, L:521) pinlenmiş A16 HAL'inin md5'ini stok korumayla eşit ölçmüştü. Cümle yerinde bırakıldı; 2026-11-13'te DEV §10'a düzeltme notu eklendi (`03b0898`). Android 16 derlemesi bırakıldığı için konu kapandı.
 
-### 2.6 Bu oturumun durumu (Pencere 6 · O3g, 2026-11-24)
+### 2.6 Bu oturumun durumu (Pencere 6 · O3h, 2026-11-24)
 
-- **Genel durum:** Pencere 6 · O3g (`DEV3`) bitti. Kapanış `Window 6 O3g: AGC cleanup bracket for Faz10.3` (§11). Üçlü W3P04 ile aynıydı. Yazım geçti. Relaunch sonrası `prefs.trap.armed` 0 kaldı. `Faz10.3` cihaz penceresi kapandı. `O3h` başlamadı.
-- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 113 commit, uç `Window 6 O3e:`. Etiket yok. 364 dosya. Yayın durum (a): `main` = `origin/main` = `77b5ded`, `origin/main..HEAD` = 19. `ls-remote` üç ref = `77b5ded`.
-- **Depolar:** HTTP 200, 2026-11-24T17:59:56Z–17:59:58Z. `ishtar_cam_modes` açık (`updated_at` 08:09:56Z). `ishtar` özel. `android_device_xiaomi_ishtar` ve `android_local_manifests` açık. Silme yok. Görünürlük değişmedi.
-- **Telefon:** seri `dc27e5d0`. Sahip `u0_a478`, kip `-rw-rw----`, etiket kategorileri `c222,c257,c512,c768`. Yazım aynı üçlüyü korudu. Mod dosyası `dcgB` kaldı. Ayrıntı §11.
-- **Diff:** `pre-clean` ile `post-clean` arasında dört satır. `post-relaunch` ile `post-clean` aynı. İki pin ve türetilmiş arka boyut durdu. Değerler yazılmadı.
+- **Genel durum:** Pencere 6 · O3h (`H4`) bitti. Kapanış `Window 6 O3h: tile and WebUI sources for Faz10.4` (§11). Kağıt yolları yazıldı. `H4-R` P0 0, P1 0, P2 0. F10.4-09 geçici paketi depo dışındadır. Telefon yok. `O4` başlamadı.
+- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 114 commit, uç `Window 6 O3g:`. Etiket yok. 367 dosya. Yayın durum (a): `main` = `origin/main` = `77b5ded`, `origin/main..HEAD` = 20. `ls-remote` üç ref = `77b5ded`.
+- **Depolar:** HTTP 200, 2026-11-24T18:32:29Z–18:32:32Z. `ishtar_cam_modes` açık (`updated_at` 08:09:56Z). `ishtar` özel. `android_device_xiaomi_ishtar` ve `android_local_manifests` açık. Silme yok. Görünürlük değişmedi.
+- **Telefon:** bu oturum okumadı ve yazmadı. `adb` yok. Son kayıt `6 · O3g` §11'dedir.
+- **Kağıt:** F10.4-02..08 ve F10.4-13. `FullResTile.java` silindi. `*)` kolu `exit 1`. `enableEdgeToEdge(true)` duruyor. `setmode.sh` bayt-aynı, md5 `ffcd267ee87227e560cc35245671547b`.
+- **Derleme:** sertifika SHA-256 `51d1eb54b3b6f45c1ea0b7d3e009fbe5aeb184759fcbab6ef9778df02e69063f`, eski APK ile aynı. Anahtar yolu `ishtar-cam-modes/tile-app/debug.keystore`. Parola yazılmadı. Yeni anahtar yok. Geçici zip md5 `c76bb5aa8733f1ce05b6fe749ac98ee4`. `dist/` ve `docs/release-manifest.md` durdu. `git status` apk, zip ya da anahtar göstermedi.
 - **Taban:** açılış tabanı tuttu. `all` yalnız `P2:6,P3:49`. `step4 --strict` çıkış 1, `READY`, baş `Faz10.1`. V3 PASS, sha256 `05e2f570…`. Ayrıntı §11.
-- **Ledger:** `:113` `planned`. Satır yazılmadı. `:111` `verified`. `:112` ve `:114`–`:115` `planned`.
-- **Sıcak noktalar:** Ontology 455 satır, LF, NUL 2. Comprehension 180 satır, LF. Ledger 663 satır, hepsi CRLF. Index 443 satır, LF. `:165` 703 bayt. İki IMPL96 sha256 aynı. `Main-Planing.md` `6790b6ae…`.
+- **Ledger:** `:113` ve `:114` `planned`. Satır yazılmadı. `:111` `verified`. `:112` ve `:115` `planned`.
+- **Sıcak noktalar:** Ontology 455 satır, LF, NUL 2. Comprehension 180 satır, LF. Ledger 663 satır, hepsi CRLF. Index 443 satır, LF. `:165` 703 bayt. İki IMPL96 sha256 aynı. `Main-Planing.md` `6790b6ae…`. Bu oturum onları yazmadı.
 - **Audit:** açılmadı. `step4` `READY`. Bilinen bayat baş `Faz10.1` sapma değildir.
-- **Yayın:** kapanış commit'i yerel. FF ve push yok. Durum (a) duruyor. `origin/main..HEAD` = 20.
-- **Bekleyen işler ve devam:** Sonraki oturum Pencere 6 · O3h (`NEXT_PROMPT.md`). `H4`: fayans ve WebUI kağıdı. Bu oturum onu yazmadı ve koşmadı.
+- **Yayın:** kapanış commit'i yerel. FF ve push yok. Durum (a) duruyor. `origin/main..HEAD` = 21.
+- **Bekleyen işler ve devam:** Sonraki oturum Pencere 6 · O4 (`NEXT_PROMPT.md`). `LDG6` ve `GATE6`. Bu oturum ledger satırı yazmadı. `O3i` ve `O5` başlamadı.
 
 ## 3. Kronoloji
 
@@ -1582,3 +1583,18 @@ Ek not: `docs/pre-rental-plan.md`'deki "Step 1–4" o planın kendi sırasıdır
 - **Bağlam:** omp sayacı yoktu. Aşama bölünmedi.
 - **Doğrulama:** `setmode.sh` ve `halpatch.sh` farkı boş. Kapanış kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). Ledger satırı yazılmadı.
 - **Kapanış:** `Window 6 O3g: AGC cleanup bracket for Faz10.3` (yerel). FF yok. Push yok. Sonraki oturum: Pencere 6 · O3h.
+
+**2026-11-24: Pencere 6 · O3h (Grok).** Kapsam: `H4`, F10.4-02..09 ve F10.4-13. Bu girdi bir IMPL satırı değildir; ledger'a yazılmadı. Alt plan, Index, Audit, `Main-Planing.md`, sıcak noktalar, `setmode.sh` ve `halpatch.sh` durdu.
+
+- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 114 commit, uç `Window 6 O3g:`. Etiket yok. 367 dosya. Yayın durum (a): `main` = `origin/main` = `77b5ded`, `origin/main..HEAD` = 20. `ls-remote` üç ref = `77b5ded`.
+- **Depolar:** HTTP 200, 2026-11-24T18:32:29Z–18:32:32Z. `ishtar_cam_modes` açık (`updated_at` 08:09:56Z). `ishtar` özel. `android_device_xiaomi_ishtar` ve `android_local_manifests` açık. Silme yok. Görünürlük değişmedi.
+- **Taban:** `step1`, `step2`, `step3-preflight` `--strict` çıkış 0. `all` çıkış 0, yalnız `P2:6,P3:49`; P0 0, P1 0; 47/47/10. `step3` 0, `--strict` 1, yalnız `strict_warning`. `step4 --strict` 1, `READY`, baş `Faz10.1`. V3 PASS, sha256 `05e2f570…`. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). İki IMPL96 sha256 aynı. `Main-Planing.md` `6790b6ae…`. Ledger 663, hepsi CRLF. Index 443, LF. `:165` 703 bayt. `:113` ve `:114` `planned`. Satır yazılmadı.
+- **Alt plan:** F10.4-02 `:93`, F10.4-03 `:96`, F10.4-04 `:99`, F10.4-05 `:102`, F10.4-06 `:105`, F10.4-07 `:108`, F10.4-08 `:111`, F10.4-13 `:126`. F10.4-09 `:114`, orkestratör. Metin yazılmadı. F10.4-01 ve F10.4-10..12 koşmadı.
+- **H4:** yazılan yollar `action.sh`, `service.sh`, `webroot/index.html`, `tile-app/AndroidManifest.xml`, `tile-app/res/values/strings.xml`, `tile-app/build.sh`, `WebUiActivity.java`, `BaseTile.java`, silinen `FullResTile.java` ve yeni `docs/hyperos4-tile-webui-notes.md`. `setmode.sh` md5 `ffcd267ee87227e560cc35245671547b`, 10679 bayt.
+- **H4-R:** P0 0, P1 0, P2 0. `*)` kolu `exit 1`. `enableEdgeToEdge(true)` duruyor. Telefon komutu yok.
+- **F10.4-09:** anahtar duruyordu. Yeni anahtar yok. Parola yazılmadı. `classes.dex eklendi (16284 bayt)`. Sertifika SHA-256 `51d1eb54b3b6f45c1ea0b7d3e009fbe5aeb184759fcbab6ef9778df02e69063f`, eski APK ile aynı. aapt2 dökümü üç hizmet: `DcgTile`, `Ln4Tile`, `Ln2Tile`. `tile-app.apk` md5 `d07adc43d4ed994c47bc647eca5940a3`, 25507 bayt. Anahtar yolu `ishtar-cam-modes/tile-app/debug.keystore`.
+- **Geçici paket:** `%TEMP%/ishtar-cam-modes-faz104.zip`, 1008651 bayt, 42 girdi, md5 `c76bb5aa8733f1ce05b6fe749ac98ee4`, sha256 `7571b4bc112d0a6c3be1aca3bec2c653898eb61a75656432b7a6db5e7ef261e5`. Paket içi `setmode.sh` `ffcd267ee87227e560cc35245671547b`. Paket içi `post-fs-data.sh` `7235687314cf06639afc95210e877682`. Paket içi `tile-app.apk` host kopyasıyla aynı. `FullResTile.java` ve anahtar yok. `dist/` md5 `e95789572311cc95266d3ab4045cdcba` durdu. `docs/release-manifest.md` durdu. `Faz10.2` zip yeniden derlenmedi.
+- **Telefon:** yok. Fayansa basılmadı. Kök izni verilmedi. `adb` yok.
+- **Bağlam:** omp sayacı yoktu. Aşama bölünmedi.
+- **Doğrulama:** `setmode.sh` ve `halpatch.sh` farkı boş. Kapanış kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). Ledger satırı yazılmadı.
+- **Kapanış:** `Window 6 O3h: tile and WebUI sources for Faz10.4` (yerel). FF yok. Push yok. Sonraki oturum: Pencere 6 · O4.

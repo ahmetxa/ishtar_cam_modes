@@ -135,10 +135,8 @@ const I18N = {
     unknown: 'unknown',
     switching: 'switching…',
     noRoot: 'no root access',
-    note: '<b>50MP and the 12-bit modes exclude each other.</b> DCG/LN patch photo ' +
-          'modes only — switch back to <b>Stock</b> before recording video. 50MP leaves ' +
-          'video untouched (1080p60 / 4K60 verified) but needs a third-party app: ' +
-          'measured 50.3 MP in OpenCamera. Google Camera runs at its pinned 12.58 MP working resolution: getOutputSizes() drops any size whose minimum frame duration exceeds 1/20 s, and 8192×6144 measures 66,666,666 ns, so it never reaches the standard list.',
+    note: '<b>DCG/LN patch photo modes only.</b> Switch back to <b>Stock</b> ' +
+          'before recording video.',
     ready: n => n + ' ready',
     wait: n => 'Switching to ' + n,
     remaining: s => s + 's',
@@ -146,7 +144,6 @@ const I18N = {
     mount: 'bind mount',
     md5: 'active file md5',
     modes: {
-      '50mp': ['50MP', 'Full resolution 8192×6144 for third-party apps. Video unaffected. Turns DCG/LN off.'],
       dcgB: ['DCG', '12-bit + dual conversion gain — recommended. Shutter speed unchanged.'],
       ln4f: ['LN4', '12-bit + low noise 4. Same quality, but 1/20 instead of 1/25.'],
       ln2f: ['LN2', '12-bit + low noise 2. Lengthens exposure the most.']
@@ -163,10 +160,8 @@ const I18N = {
     unknown: 'bilinmiyor',
     switching: 'değiştiriliyor…',
     noRoot: 'kök erişimi yok',
-    note: '<b>50MP ile 12-bit modları birbirini dışlar.</b> DCG/LN yalnızca fotoğraf ' +
-          'modlarını yamalar — video çekmeden önce <b>Stok</b>\'a dönün. 50MP videoyu ' +
-          'etkilemez (1080p60 / 4K60 doğrulandı) ama üçüncü parti uygulama gerektirir: ' +
-          'OpenCamera\'da 50,3 MP ölçüldü. Google Camera sabitlenmiş 12,58 MP çalışma çözünürlüğünde çalışır: getOutputSizes() minimum kare süresi 1/20 sn\'yi aşan boyutları eler ve 8192×6144 = 66.666.666 ns olduğu için standart listeye girmez.',
+    note: '<b>DCG/LN yalnızca fotoğraf modlarını yamalar.</b> Video çekmeden ' +
+          'önce <b>Stok</b>\'a dönün.',
     ready: n => n + ' hazır',
     wait: n => n + dative(n) + ' geçiliyor',
     remaining: s => s + 'sn',
@@ -174,7 +169,6 @@ const I18N = {
     mount: 'bind mount',
     md5: 'etkin dosya md5',
     modes: {
-      '50mp': ['50MP', 'Üçüncü parti uygulamalar için tam çözünürlük 8192×6144. Videoyu etkilemez. DCG/LN kapanır.'],
       dcgB: ['DCG', '12-bit + dual conversion gain — önerilen. Deklanşör hızı değişmez.'],
       ln4f: ['LN4', '12-bit + düşük gürültü 4. Aynı kalite, poz 1/25 yerine 1/20.'],
       ln2f: ['LN2', '12-bit + düşük gürültü 2. Pozu en çok uzatan seçenek.']
@@ -184,7 +178,7 @@ const I18N = {
   }
 };
 
-const MAIN_MODES = ['50mp', 'dcgB', 'ln4f', 'ln2f'];
+const MAIN_MODES = ['dcgB', 'ln4f', 'ln2f'];
 const EXTRA = ['stock', 'dcgA', 'ln2s', 'ln4s', 'ln2', 'ln4'];
 
 let lang = 'en', current = null, busy = false;
@@ -210,8 +204,7 @@ function toast(m){ try{ ksu.toast(m); }catch(e){} }
 
 /* Turkce yonelme eki: kisaltmalar okundugu gibi ek alir.
    DCG  "de-ce-ge"   -> unluyle biter -> 'ye | LN4 "...dort" -> 'e
-   LN2  "...iki"     -> unluyle biter -> 'ye | STOK "stok"   -> 'a
-   50MP "elli-em-pe" -> unluyle biter -> 'ye                          */
+   LN2  "...iki"     -> unluyle biter -> 'ye | STOK "stok"   -> 'a */
 function dative(mode){
   if (mode === 'LN4')  return "'e";
   if (mode === 'STOK') return "'a";
@@ -220,7 +213,6 @@ function dative(mode){
 
 /* Bildirimlerde mod adi BUYUK HARFLE gosterilir. */
 function prettyName(m){
-  if (m === '50mp') return '50MP';
   if (m === 'dcgB' || m === 'dcgA') return 'DCG';
   if (m && m.indexOf('ln4') === 0) return 'LN4';
   if (m && m.indexOf('ln2') === 0) return 'LN2';
@@ -334,7 +326,7 @@ function build(){
   });
 }
 
-try { ksu.enableEdgeToEdge(); } catch(e){}
+try { ksu.enableEdgeToEdge(true); } catch(e){}
 build();
 applyLanguage();
 refresh();
