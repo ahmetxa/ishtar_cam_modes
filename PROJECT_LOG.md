@@ -225,18 +225,20 @@ Aşağıdaki her şey (2026-09-20 ölçümü, kanonik yapılandırma, son ölç�
 1. DEV §4 (2026-09-20): Kullanıcıya göre MIUI ve AOSPA'nın kerneli "has been upstreamed by third parties". K3 ile 2026-11-13'te düştü: telefon artık 5.15.215 kernelli HyperOS 4'te (§2.3).
 2. **Çelişki (giderildi):** DEV §7 "An Android 16 build ships a different binary, so the table does not carry over" diyordu; oysa IMPL-92 (L:102, L:521) pinlenmiş A16 HAL'inin md5'ini stok korumayla eşit ölçmüştü. Cümle yerinde bırakıldı; 2026-11-13'te DEV §10'a düzeltme notu eklendi (`03b0898`). Android 16 derlemesi bırakıldığı için konu kapandı.
 
-### 2.6 Bu oturumun durumu (Pencere 6 · O3a, 2026-11-24)
+### 2.6 Bu oturumun durumu (Pencere 6 · O3b, 2026-11-24)
 
-- **Genel durum:** Pencere 6 · O3a (Index sırası) bitti. Kapanış `Window 6 O3a: Index order for the device window` (§11). Uygulama yok. Cihaza yazım yok. `O3b` başlamadı.
-- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 107 commit, uç `Window 6 O2b: contract for Faz10.3 and Faz10.4`. Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 13. `ls-remote` üç ref = `77b5ded`. Etiket yok. 359 dosya.
-- **Depolar:** HTTP 200, 2026-11-24T08:36:10Z–08:36:13Z. `ishtar_cam_modes` açık (`updated_at` 08:09:56Z; `6 · O2b` 08:08:53Z ölçümünde özeldi). Kullanıcı: açık kalsın, kaydet, devam. `DEC-27` metni değişmedi. `ishtar` özel. `android_device_xiaomi_ishtar` ve `android_local_manifests` açık. Silme yok.
-- **Index:** `:165` cümlesinde "in any order" duruyor; aynı cümlede tek cihaz penceresi ve `Faz10.4` telefon yarısı. `:192` cümlesinde "side by side" kalktı; aynı iki koşul yazıldı. `:287` değişmedi. 443 satır, LF. `:165` 703 bayt; satır bölünmedi.
-- **Taban:** `6 · O2b` tabanı. `all` yalnız `P2:6,P3:49`. `step4 --strict` çıkış 1, `READY`, baş `Faz10.1`. V3 PASS, sha256 `407fb9be…`. Kimlik taraması PASS. Ayrıntı §11.
-- **Ledger:** `:113` ve `:114` durum hücresi `planned`. Satır yazılmadı. `:111` `verified`.
-- **Sıcak noktalar:** Ontology 455 satır, LF, NUL 2. Comprehension 180 satır, LF. Ledger 663 satır, hepsi CRLF. İki IMPL96 sha256 aynı. `Main-Planing.md` `6790b6ae…`.
+- **Genel durum:** Pencere 6 · O3b (`H2`) bitti. Kapanış `Window 6 O3b: setmode retarget for Faz10.2` (§11). Telefon yok. `O3f` başlamadı.
+- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 108 commit, uç `Window 6 O3a: Index order for the device window`. Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 14. `ls-remote` üç ref = `77b5ded`. Etiket yok. 359 dosya.
+- **Depolar:** HTTP 200, 2026-11-24T12:08:02Z–12:08:07Z. `ishtar_cam_modes` açık (`updated_at` 08:09:56Z). `ishtar` özel. `android_device_xiaomi_ishtar` ve `android_local_manifests` açık. Silme yok. Görünürlük değişmedi.
+- **H2:** yalnız `ishtar-cam-modes/setmode.sh`. İstemci sağlayıcılardan önce durur. Başlatılanlar `vendor.camera-provider` ve `vendor.camera-provider-2-7-ext-uvc`. Ext durur, başlamaz. `50mp` uyuşmazlığı mod dosyasından ve `lock_acquire`'dan önce çıkar. İki HAL md5 sabiti durur. `halpatch.sh` bayt-aynı.
+- **İnceleme:** `H2-R` P0 0, P1 0, P2 0, P3 0. Orkestratör farkı okudu. Açık P0 ya da P1 yok.
+- **F10.2-01:** Telefon yeniden ölçülmedi. UVC çalışıyor, ext çalışmıyor, iki dosya `vendor_file`, üçü de 2026-11-15 ile aynı. `Faz10.1` kaydı bu üçlüden ayrılmıyor.
+- **Taban:** açılış tabanı tuttu. `all` yalnız `P2:6,P3:49`. `step4 --strict` çıkış 1, `READY`, baş `Faz10.1`. V3 PASS. Kapanış sha256 `05e2f570…`. Ayrıntı §11.
+- **Ledger:** `:112` `planned`. Satır yazılmadı. `:111` `verified`. `:113`–`:115` `planned`.
+- **Sıcak noktalar:** Ontology 455 satır, LF, NUL 2. Comprehension 180 satır, LF. Ledger 663 satır, hepsi CRLF. Index 443 satır, LF. İki IMPL96 sha256 aynı. `Main-Planing.md` `6790b6ae…`.
 - **Audit:** açılmadı. `step4` `READY`. Bilinen bayat baş `Faz10.1` sapma değildir.
-- **Yayın:** kapanış commit'i yerel. FF ve push yok. Durum (a) duruyor.
-- **Bekleyen işler ve devam:** Sonraki oturum Pencere 6 · O3b (`NEXT_PROMPT.md`). `H2`: yalnız `setmode.sh`. Telefon yok.
+- **Yayın:** kapanış commit'i yerel. FF ve push yok. Durum (a) duruyor. `origin/main..HEAD` = 15.
+- **Bekleyen işler ve devam:** Sonraki oturum Pencere 6 · O3f (`NEXT_PROMPT.md`). `H3`: temizlik betiği ve iki belge. Telefon yok.
 
 ## 3. Kronoloji
 
@@ -1486,3 +1488,17 @@ Ek not: `docs/pre-rental-plan.md`'deki "Step 1–4" o planın kendi sırasıdır
 - **Bağlam:** omp sayacı yoktu. Aşama bölünmedi.
 - **Doğrulama:** dört dosya LF, CR 0, NUL 0. `git diff --stat` yalnız Index, plan, PROJECT_LOG ve `NEXT_PROMPT.md`. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). Başka planner belgesi değişmedi.
 - **Kapanış:** `Window 6 O3a: Index order for the device window` (yerel). FF yok. Push yok. Sonraki oturum: Pencere 6 · O3b.
+
+**2026-11-24: Pencere 6 · O3b (Grok).** Kapsam: `H2`, `ishtar-cam-modes/setmode.sh` içinde F10.2-05 ve F10.2-06. Bu girdi bir IMPL satırı değildir; ledger'a yazılmadı. Alt plan, Index, Audit, `Main-Planing.md`, sıcak noktalar, `halpatch.sh` ve cihaz durdu.
+
+- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 108 commit, uç `Window 6 O3a:`. Etiket yok. 359 dosya. Yayın durum (a): `main` = `origin/main` = `77b5ded`, `origin/main..HEAD` = 14. `ls-remote` üç ref = `77b5ded`.
+- **Depolar:** HTTP 200, 2026-11-24T12:08:02Z–12:08:07Z. `ishtar_cam_modes` açık (`updated_at` 08:09:56Z). `ishtar` özel. `android_device_xiaomi_ishtar` ve `android_local_manifests` açık. Silme yok. Görünürlük değişmedi.
+- **Taban:** `step1`, `step2`, `step3-preflight` `--strict` çıkış 0. `all` çıkış 0, yalnız `P2:6,P3:49`; P0 0, P1 0; 47/47/10. `step3` 0, `--strict` 1. `step4 --strict` 1, `READY`, baş `Faz10.1`. V3 PASS, sha256 `407fb9be…`. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). İki IMPL96 sha256 aynı. `Main-Planing.md` `6790b6ae…`.
+- **Ledger:** `:112` durum hücresi `planned`. Satır yazılmadı. `:111` `verified`. `:113`–`:115` `planned`.
+- **F10.2-01:** Telefon yeniden ölçülmedi. UVC çalışıyor, ext çalışmıyor, iki dosya `vendor_file`, üçü de 2026-11-15 ile aynı. `Faz10.1` kaydı (`docs/hyperos4-adaptation-notes.md`) bu üçlüden ayrılmıyor.
+- **H2:** `restart_camera` istemciyi sağlayıcılardan önce durdurur. Başlatılanlar `vendor.camera-provider` ve `vendor.camera-provider-2-7-ext-uvc`. Ext durur, başlamaz. Çalışır bekleme üç addadır. UVC için durmuş bekleme kanıt değildir. `50mp` uyuşmazlığı mod dosyasından ve `lock_acquire`'dan önce çıkar. Eşleşen iki sabitte eski kol durur. Yeni md5 yazılmadı. `halpatch.sh` bayt-aynı.
+- **İnceleme:** `H2-R` P0 0, P1 0, P2 0, P3 0.
+- **Bağlam:** omp sayacı yoktu. Aşama bölünmedi.
+- **Doğrulama:** dört dosya LF, CR 0, NUL 0. `git diff --stat` yalnız `setmode.sh`, plan, PROJECT_LOG ve `NEXT_PROMPT.md`. `halpatch.sh` farkı boş. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). Ledger satırı yazılmadı.
+- **Paket:** `--self-test` kapanışta PASS. İki kurulum aynı. sha256 `05e2f57024a11faad28d4d818e507ae5cdbdbb553c8eae721bfbb682c5d55524`. Açılış ağacı `407fb9be…` idi. `setmode.sh` paketin içindedir.
+- **Kapanış:** `Window 6 O3b: setmode retarget for Faz10.2` (yerel). FF yok. Push yok. Sonraki oturum: Pencere 6 · O3f.

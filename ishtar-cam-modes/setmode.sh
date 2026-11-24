@@ -52,9 +52,12 @@ restart_camera() {
   stop cameraserver 2>/dev/null
   wait_svc cameraserver stopped 8
 
-  # 2) Provider'lar
+  # 2) Provider'lar. cameraserver is already stopped.
+  #    vendor.camera-provider-2-7-ext may be stopped. It is never started.
+  #    The running UVC provider is stopped here. A stopped wait is not proof.
   stop vendor.camera-provider 2>/dev/null
   stop vendor.camera-provider-2-7-ext 2>/dev/null
+  stop vendor.camera-provider-2-7-ext-uvc 2>/dev/null
   wait_svc vendor.camera-provider stopped 8
 
   # 3) Artik hicbir oturum yok; uygulamalari kapat ki yeni surucuyle acilsinlar
@@ -76,10 +79,13 @@ restart_camera() {
   fi
 
   # 4) Geri baslat ve gercekten ayaga kalktigini dogrula
+  #    vendor.camera-provider-2-7-ext is never started.
+  #    vendor.camera-provider-2-7-ext-uvc is the ext provider that is started.
   start vendor.camera-provider 2>/dev/null
-  start vendor.camera-provider-2-7-ext 2>/dev/null
+  start vendor.camera-provider-2-7-ext-uvc 2>/dev/null
   start cameraserver 2>/dev/null
   wait_svc vendor.camera-provider running 10
+  wait_svc vendor.camera-provider-2-7-ext-uvc running 10
   wait_svc cameraserver running 10
 
   # Servisler "running" olur olmaz kamera KULLANILABILIR olmuyor: provider
@@ -195,6 +201,27 @@ esac
 SRC=$MODDIR/blobs/$SENSOR_MODE.bin
 [ -f "$SRC" ] || { echo "HATA: blob yok: $SRC"; exit 1; }
 [ "$(stat -c %s "$SRC")" = "$EXPECT_SIZE" ] || { echo "HATA: blob boyutu bozuk"; exit 1; }
+
+# HyperOS mismatch gate. The 50mp arm above still runs when the live
+# checksum equals either constant sourced from halpatch.sh.
+if [ "$MODE" = 50mp ]; then
+  if ! command -v hal_md5 >/dev/null 2>&1; then
+    echo "HATA: 50mp refused; hal_md5 is not available"
+    exit 1
+  fi
+  HAL_LIVE=$(hal_md5 "$HAL_TGT")
+  hal_ok=0
+  if [ -n "$HAL_LIVE" ] && [ "$HAL_LIVE" = "$HAL_STOCK_MD5" ]; then
+    hal_ok=1
+  fi
+  if [ -n "$HAL_LIVE" ] && [ "$HAL_LIVE" = "$HAL_FULLRES_MD5" ]; then
+    hal_ok=1
+  fi
+  if [ "$hal_ok" != 1 ]; then
+    echo "HATA: 50mp refused; live HAL matches neither locked checksum"
+    exit 1
+  fi
+fi
 
 if ! lock_acquire; then
   echo "HATA: baska bir mod degisimi suruyor"
