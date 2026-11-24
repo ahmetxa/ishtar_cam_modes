@@ -70,6 +70,8 @@ state is measured harmless. Only a non-zero value is a fault.
 
 ### The clearance procedure, for when it is needed
 
+**AOSPA Android 15 evidence, corrected 2026-11-24.** The clearance below, including the attribute table and the redirect that writes the temp file onto the live path, is AOSPA Android 15 evidence. It is not the HyperOS 4 route. The launcher command in this block is part of that same evidence. On HyperOS 4 use `scripts/agc-trap-clean.sh`.
+
 **CORRECTED 2026-09-05 by `Faz3.11` under `FIND-3.7-01`, on the evidence of
 `IMPL-52` and `IMPL-61`.** The procedure recorded here previously used
 **`sed -i`**, which is wrong for this file and was never executed. `sed -i` does
@@ -117,6 +119,8 @@ configuration change — so a moved checksum proves nothing either way.
 A one-shot clearance is not sufficient on its own — run 3 exists because a
 preference rewritten on startup would defeat it. Deleting the whole preferences
 file also works and is what `EV-13` did, at the cost of every other AGC setting.
+
+**AOSPA Android 15 evidence, corrected 2026-11-24.** The attribute table, the redirect onto the live path, and the launcher command above are historical AOSPA Android 15 evidence. They are not the HyperOS 4 clearance. The HyperOS 4 route is `scripts/agc-trap-clean.sh`.
 
 ### The `.agc` files re-arm the trap
 

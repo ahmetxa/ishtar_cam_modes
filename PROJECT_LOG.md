@@ -225,20 +225,19 @@ Aşağıdaki her şey (2026-09-20 ölçümü, kanonik yapılandırma, son ölç�
 1. DEV §4 (2026-09-20): Kullanıcıya göre MIUI ve AOSPA'nın kerneli "has been upstreamed by third parties". K3 ile 2026-11-13'te düştü: telefon artık 5.15.215 kernelli HyperOS 4'te (§2.3).
 2. **Çelişki (giderildi):** DEV §7 "An Android 16 build ships a different binary, so the table does not carry over" diyordu; oysa IMPL-92 (L:102, L:521) pinlenmiş A16 HAL'inin md5'ini stok korumayla eşit ölçmüştü. Cümle yerinde bırakıldı; 2026-11-13'te DEV §10'a düzeltme notu eklendi (`03b0898`). Android 16 derlemesi bırakıldığı için konu kapandı.
 
-### 2.6 Bu oturumun durumu (Pencere 6 · O3b, 2026-11-24)
+### 2.6 Bu oturumun durumu (Pencere 6 · O3f, 2026-11-24)
 
-- **Genel durum:** Pencere 6 · O3b (`H2`) bitti. Kapanış `Window 6 O3b: setmode retarget for Faz10.2` (§11). Telefon yok. `O3f` başlamadı.
-- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 108 commit, uç `Window 6 O3a: Index order for the device window`. Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 14. `ls-remote` üç ref = `77b5ded`. Etiket yok. 359 dosya.
-- **Depolar:** HTTP 200, 2026-11-24T12:08:02Z–12:08:07Z. `ishtar_cam_modes` açık (`updated_at` 08:09:56Z). `ishtar` özel. `android_device_xiaomi_ishtar` ve `android_local_manifests` açık. Silme yok. Görünürlük değişmedi.
-- **H2:** yalnız `ishtar-cam-modes/setmode.sh`. İstemci sağlayıcılardan önce durur. Başlatılanlar `vendor.camera-provider` ve `vendor.camera-provider-2-7-ext-uvc`. Ext durur, başlamaz. `50mp` uyuşmazlığı mod dosyasından ve `lock_acquire`'dan önce çıkar. İki HAL md5 sabiti durur. `halpatch.sh` bayt-aynı.
-- **İnceleme:** `H2-R` P0 0, P1 0, P2 0, P3 0. Orkestratör farkı okudu. Açık P0 ya da P1 yok.
-- **F10.2-01:** Telefon yeniden ölçülmedi. UVC çalışıyor, ext çalışmıyor, iki dosya `vendor_file`, üçü de 2026-11-15 ile aynı. `Faz10.1` kaydı bu üçlüden ayrılmıyor.
-- **Taban:** açılış tabanı tuttu. `all` yalnız `P2:6,P3:49`. `step4 --strict` çıkış 1, `READY`, baş `Faz10.1`. V3 PASS. Kapanış sha256 `05e2f570…`. Ayrıntı §11.
-- **Ledger:** `:112` `planned`. Satır yazılmadı. `:111` `verified`. `:113`–`:115` `planned`.
-- **Sıcak noktalar:** Ontology 455 satır, LF, NUL 2. Comprehension 180 satır, LF. Ledger 663 satır, hepsi CRLF. Index 443 satır, LF. İki IMPL96 sha256 aynı. `Main-Planing.md` `6790b6ae…`.
+- **Genel durum:** Pencere 6 · O3f (`H3`) bitti. Kapanış `Window 6 O3f: host cleanup script for Faz10.3` (§11). Telefon yok. `O3c` başlamadı.
+- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 109 commit, uç `Window 6 O3b: setmode retarget for Faz10.2`. Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 15. `ls-remote` üç ref = `77b5ded`. Etiket yok. 359 dosya.
+- **Depolar:** HTTP 200, 2026-11-24T12:36:15Z. `ishtar_cam_modes` açık (`updated_at` 08:09:56Z). `ishtar` özel. `android_device_xiaomi_ishtar` ve `android_local_manifests` açık. Silme yok. Görünürlük değişmedi.
+- **H3:** `scripts/agc-trap-clean.sh`, `docs/phase3-preconditions.md`, `docs/agc-12mp-configuration.md`. `--fixture` çıkış 0, altı sonuç, adb yok. `setmode.sh` ve `halpatch.sh` bayt-aynı.
+- **İnceleme:** `H3-R` P0 0, P1 0, P2 0, P3 0. Orkestratör farkı okudu. Açık P0 ya da P1 yok.
+- **Taban:** açılış tabanı tuttu. `all` yalnız `P2:6,P3:49`. `step4 --strict` çıkış 1, `READY`, baş `Faz10.1`. V3 PASS, sha256 `05e2f570…`. Ayrıntı §11.
+- **Ledger:** `:112` ve `:113` `planned`. Satır yazılmadı. `:111` `verified`. `:114` ve `:115` `planned`.
+- **Sıcak noktalar:** Ontology 455 satır, LF, NUL 2. Comprehension 180 satır, LF. Ledger 663 satır, hepsi CRLF. Index 443 satır, LF. `:165` 703 bayt. İki IMPL96 sha256 aynı. `Main-Planing.md` `6790b6ae…`.
 - **Audit:** açılmadı. `step4` `READY`. Bilinen bayat baş `Faz10.1` sapma değildir.
-- **Yayın:** kapanış commit'i yerel. FF ve push yok. Durum (a) duruyor. `origin/main..HEAD` = 15.
-- **Bekleyen işler ve devam:** Sonraki oturum Pencere 6 · O3f (`NEXT_PROMPT.md`). `H3`: temizlik betiği ve iki belge. Telefon yok.
+- **Yayın:** kapanış commit'i yerel. FF ve push yok. Durum (a) duruyor. `origin/main..HEAD` = 16.
+- **Bekleyen işler ve devam:** Sonraki oturum Pencere 6 · O3c (`NEXT_PROMPT.md`). `DEV2A`: değişmemiş v2.2, ilk cihaz penceresi. Kurulum ve reboot kullanıcıda.
 
 ## 3. Kronoloji
 
@@ -1502,3 +1501,15 @@ Ek not: `docs/pre-rental-plan.md`'deki "Step 1–4" o planın kendi sırasıdır
 - **Doğrulama:** dört dosya LF, CR 0, NUL 0. `git diff --stat` yalnız `setmode.sh`, plan, PROJECT_LOG ve `NEXT_PROMPT.md`. `halpatch.sh` farkı boş. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). Ledger satırı yazılmadı.
 - **Paket:** `--self-test` kapanışta PASS. İki kurulum aynı. sha256 `05e2f57024a11faad28d4d818e507ae5cdbdbb553c8eae721bfbb682c5d55524`. Açılış ağacı `407fb9be…` idi. `setmode.sh` paketin içindedir.
 - **Kapanış:** `Window 6 O3b: setmode retarget for Faz10.2` (yerel). FF yok. Push yok. Sonraki oturum: Pencere 6 · O3f.
+
+**2026-11-24: Pencere 6 · O3f (Grok).** Kapsam: `H3`, F10.3-02..06. Yeni `scripts/agc-trap-clean.sh` ve iki belge. Bu girdi bir IMPL satırı değildir; ledger'a yazılmadı. Alt plan, Index, Audit, `Main-Planing.md`, sıcak noktalar, `setmode.sh`, `halpatch.sh` ve cihaz durdu.
+
+- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 109 commit, uç `Window 6 O3b:`. Etiket yok. 359 dosya. Yayın durum (a): `main` = `origin/main` = `77b5ded`, `origin/main..HEAD` = 15. `ls-remote` üç ref = `77b5ded`.
+- **Depolar:** HTTP 200, 2026-11-24T12:36:15Z. `ishtar_cam_modes` açık (`updated_at` 08:09:56Z). `ishtar` özel. `android_device_xiaomi_ishtar` ve `android_local_manifests` açık. Silme yok. Görünürlük değişmedi.
+- **Taban:** `step1`, `step2`, `step3-preflight` `--strict` çıkış 0. `all` çıkış 0, yalnız `P2:6,P3:49`; P0 0, P1 0; 47/47/10. `step3` 0, `--strict` 1. `step4 --strict` 1, `READY`, baş `Faz10.1`. V3 PASS, sha256 `05e2f570…`. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). İki IMPL96 sha256 aynı. `Main-Planing.md` `6790b6ae…`. Ledger 663, hepsi CRLF. Index 443, LF. `:165` 703 bayt. `:112` ve `:113` `planned`. Satır yazılmadı.
+- **H3:** Betik yedekler, hostta süzer, aynı inode'a yazar, uyuşmazlıkta yedeği doğrulayarak geri koyar. `sed -i` yok. `.agc` içe aktarma yok. Resim boyutu ve pin girişi yazılmaz. Kamera hizmeti durmaz ve başlamaz. `--fixture` çıkış 0: dört red, bir kısa yazım geri yüklemesi, bir izinli tuzak satırı. Adb satırı yok. Ek argüman çıkış 1.
+- **Belgeler:** AOSPA temizliği ve pin şablonunun sahip ve etiketi tarihli Android 15 kanıtı olarak kaldı. HyperOS 4 yolu `scripts/agc-trap-clean.sh`. `prefs.trap.armed` kapıdır. Bölüm 6'daki yalnız-varlık cümlesi kapı değildir. Tarih 2026-11-24.
+- **İnceleme:** `H3-R` P0 0, P1 0, P2 0, P3 0. Alt plan ile A.11.2 ayrımında A.11.2 uygulandı: kayma varsa geri yükleme yok; sonek tek rakamdır.
+- **Bağlam:** omp sayacı yoktu. Aşama bölünmedi.
+- **Doğrulama:** üç dosya LF, CR 0, NUL 0. `git diff --stat` yalnız betik, iki belge, plan, PROJECT_LOG ve `NEXT_PROMPT.md`. `setmode.sh` ve `halpatch.sh` farkı boş. `ishtar-cam-modes/` farkta yok. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). Ledger satırı yazılmadı.
+- **Kapanış:** `Window 6 O3f: host cleanup script for Faz10.3` (yerel). FF yok. Push yok. Sonraki oturum: Pencere 6 · O3c.

@@ -72,6 +72,8 @@ The preferences file is at:
 owner `u0_a450`, mode `0660`, SELinux label
 `u:object_r:app_data_file:s0:c194,c257,c512,c768`.
 
+**Correction 2026-11-24.** The owner and label in the pin template above are the same AOSPA Android 15 constants, not a HyperOS 4 measurement. Trap cleanup is not an import. `prefs.trap.armed` is the gate, so the presence-only sentence in section 6 is not. The HyperOS 4 route is `scripts/agc-trap-clean.sh`.
+
 **Do not use `sed -i`.** It replaces the file rather than rewriting it in place,
 which leaves the result root-owned and mislabelled, and AGC then cannot read its
 own preferences. Write to a temp file and `cat` the content back into the
@@ -380,6 +382,8 @@ measured harmless. Audit the twelve keys **by value**; a key present at `0` is
 inert, and only a non-zero value is a fault. `scripts/smoke.sh` reports presence
 only (`FIND-3.7-02`, open — section 9), so its `prefs.trap.count` field cannot
 make this distinction and must not be used alone.
+
+**Correction 2026-11-24.** `prefs.trap.armed` is the gate. The presence-only sentence above is not.
 
 ### What moves the pin itself
 
