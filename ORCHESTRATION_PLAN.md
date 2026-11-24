@@ -82,11 +82,11 @@ Durum sözlüğü: `pending`, `in_progress`, `done`, `blocked`.
 | 5 · O3b | Cihaz ve kanıt | `VAL-101-MANUAL` (onay) → `DEV5` → `NTS-W`: F10.1-03, -04, -08, -05; tahmin ≈ 185k | 5 · O3a | done | `Window 5 O3b: device probe and notes for Faz10.1` (`git log --grep '^Window 5 O3b:'`); açılış tuttu (yayın durum (a): push edilmedi, `origin/main..HEAD` 6); dört depo 200 (2026-11-23T15:53:36Z); `VAL-101-MANUAL` evet; iki canlı grup çıkış 0; snapshot `20261123-1629`; notlar dokuz başlık; kayıt: sürüm 41150, etkinlik adı, `data/app` 16; duruş yok; bağlam PROJECT_LOG §11 |
 | 5 · O4 | Sıcak noktalar ve geçitler | `ONT5` → `CMP5` → `LDG5` → `GATE5`: F10.1-06, -07, ledger `IMPL-97`; tahmin ≈ 170k | 5 · O3b | done | `Window 5 O4: hot spots and gates for Faz10.1` (`git log --grep '^Window 5 O4:'`); Ontology 455 satır, LF, NUL 2, 7 kontrol baytı aynı sırada (`:315`–`:320`); `EV-46`–`EV-49`; ledger 663 satır, hepsi CRLF, `:111` `verified`, `IMPL-97`; `GATE5` tabanda (`READY`, baş `Faz10.1`); iki IMPL96 snapshot bayt-aynı; bağlam PROJECT_LOG §11 |
 | 5 · O5 | Son inceleme ve kapanış | `REV-6` ∥ `SEC-E` → `FIX5` → `GATE5` → `C5` → FF (onay) → `RID` → push (onay) → `LSR`, `DEL5`; tahmin ≈ 210k | 5 · O4 | done | `Window 5 O5: final review and closing for Faz10.1` (`git log --grep '^Window 5 O5:'`); `REV-6` P0 0, P1 0, P2 0, P3 2; `SEC-E` P0 0, P1 0, P2 1, P3 0; `FIX5` notlarda iki yer ve günlükte altı maske; `GATE5` tabanda; FF ve push bu commit'ten sonra |
-| 6 | Sonraki Step 4 dilimleri | `Faz10.2`–`Faz10.4` bu pencerede (§9.5); `Faz10.5` en son | Pencere 5 | in_progress | `6 · O2a` bitti; kontrat §9.6; sıradaki iş `6 · O2b` |
+| 6 | Sonraki Step 4 dilimleri | `Faz10.2`–`Faz10.4` bu pencerede (§9.5); `Faz10.5` en son | Pencere 5 | in_progress | `6 · O2b` bitti; kontrat §9.7; sıradaki iş `6 · O3a` |
 | 6 · O0 | Keşif | Açılış, yayın (a), dört depo, taban; notlar, ledger `:111`–`:115`, Index, `Faz10.2`–`Faz10.4` kabul ve cihaz adımları; envanter §9.4 | Pencere 5 | done | `Window 6 O0: discovery for the next Step 4 slices` (`git log --grep '^Window 6 O0:'`); yayın (a), `origin/main..HEAD` 9; dört depo 200; taban tuttu; birleşim hayır |
 | 6 · O1 | Plan | Dilim `Faz10.2`–`Faz10.4`; karar 6 Index iki satır; karar 7 beş kural; 41140 kapıda durur | 6 · O0 | done | `Window 6 O1: plan for Faz10.2 through Faz10.4` (`git log --grep '^Window 6 O1:'`); onay 2026-11-24, form, dört öneri |
 | 6 · O2a | Kontrat, ortak ve Faz10.2 | `CT6a`: karar 6, karar 7, 41140, cihaz penceresi, Faz10.2 VAL; tahmin ≈ 210k | 6 · O1 | done | `Window 6 O2a: contract for Faz10.2` (`git log --grep '^Window 6 O2a:'`); §9.6 ve Ek A.10; telefon yok; Index yazılmadı |
-| 6 · O2b | Kontrat, Faz10.3 ve Faz10.4 | `CT6b`; tahmin ≈ 210k | 6 · O2a | pending | Telefon yok |
+| 6 · O2b | Kontrat, Faz10.3 ve Faz10.4 | `CT6b`; tahmin ≈ 210k | 6 · O2a | done | `Window 6 O2b: contract for Faz10.3 and Faz10.4` (`git log --grep '^Window 6 O2b:'`); §9.7, Ek A.11 ve Ek A.12; telefon yok; Index yazılmadı |
 | 6 · O3a | Index sırası | `IDX6`: yalnız `:165` ve `:192`; tahmin ≈ 140k | 6 · O2b | pending | Cihazdan önce. Audit ve alt plan yazılmaz |
 | 6 · O3b | Faz10.2 host | `H2`: `setmode.sh` F10.2-05 ve F10.2-06; tahmin ≈ 170k | 6 · O3a | pending | Telefon yok. F10.2-01 notu `W6F08` |
 | 6 · O3f | Faz10.3 host | `H3`: temizlik betiği, fixture, iki belge; tahmin ≈ 210k | 6 · O3b | pending | Modül ağacı durur. Telefon yok |
@@ -98,11 +98,11 @@ Durum sözlüğü: `pending`, `in_progress`, `done`, `blocked`.
 | 6 · O3i | Faz10.4 telefon | `DEV4`: F10.4-10'dan sonrası; tahmin ≈ 210k | kapı açık ve `F10.2-04` | blocked | 41140 kapısı kapalı. İlk `pending` bu satır değil |
 | 6 · O4 | Sıcak noktalar ve geçitler | `LDG6` → `GATE6`; biten dilimler; tahmin ≈ 190k | 6 · O3h | pending | `:114` telefon yarısı bitmeden `planned` kalır |
 | 6 · O5 | Son inceleme ve kapanış | `REV-7` ∥ `SEC-F` → `FIX6` → `GATE6` → `C6` → FF (onay) → push (onay); tahmin ≈ 210k | 6 · O4 | pending | FF ve push ayrı onay. Kapalı `O3i` `Faz10.4`'ü kapatmaz |
-| 6+ | K7 = (a) Step 4 dilimleri | `6 · O1` planından sonraki kuyruk; `Faz10.5` en son (§9.2 karar 1) | Pencere 6 | pending | İlk `pending` bu satır değil; `6 · O2a`. `6 · O3i` `blocked` |
+| 6+ | K7 = (a) Step 4 dilimleri | `6 · O1` planından sonraki kuyruk; `Faz10.5` en son (§9.2 karar 1) | Pencere 6 | pending | İlk `pending` bu satır değil; `6 · O3a`. `6 · O3i` `blocked` |
 
 Her faz §0'daki aşamalarla yürür; bir fazın aşama satırları o fazın `O1` planında eklenir. Pencere 3'ün `O0` ve `O1` satırları 2026-11-15'te bütçe kuralıyla, `O2a`–`O5` satırları aynı gün `3 · O1` planıyla (§7.2) eklendi (§0 adım 9). Pencere 5'in `5`, `5 · O0` ve `5 · O1` satırları 2026-11-19'da `5 · O0` kapanışında eklendi; `5+` satırı `6+` oldu. `5 · O2`–`5 · O5` satırları aynı gün `5 · O1` planıyla (§9.2) eklendi.
 
-Pencere 6'nın `6`, `6 · O0` ve `6 · O1` satırları 2026-11-24'te `6 · O0` kapanışında eklendi. `6 · O2a`–`6 · O5` satırları aynı gün `6 · O1` planıyla (§9.5) eklendi. Koşu sırası `O2a`, `O2b`, `O3a`, `O3b`, `O3f`, `O3c`, `O3d`, `O3e`, `O3g`, `O3h`, `O4`, `O5`'tir. `6 · O2a` bu kontratla `done`. `6 · O3i` `blocked` durur. İlk `pending` `6 · O2b`'dir. `6+` durur.
+Pencere 6'nın `6`, `6 · O0` ve `6 · O1` satırları 2026-11-24'te `6 · O0` kapanışında eklendi. `6 · O2a`–`6 · O5` satırları aynı gün `6 · O1` planıyla (§9.5) eklendi. Koşu sırası `O2a`, `O2b`, `O3a`, `O3b`, `O3f`, `O3c`, `O3d`, `O3e`, `O3g`, `O3h`, `O4`, `O5`'tir. `6 · O2a` ve `6 · O2b` `done`. `6 · O3i` `blocked` durur. İlk `pending` `6 · O3a`'dır. `6+` durur.
 
 ## 2. Kararlar (2026-11-13)
 
@@ -134,7 +134,7 @@ Pencere 6'nın `6`, `6 · O0` ve `6 · O1` satırları 2026-11-24'te `6 · O0` k
 - **Adlandırma, Pencere 4 görevleri (2026-11-17, §8.2):** `CT4` (kontrat), `cov-a`–`cov-d`, `rdy-a` (`Faz10.1`–`10.5`), `sec-a` (reviewer çalışmaları; S1 etiketleri), `PAT4` (desen taraması), `FND-a`, `FND-b`, `AUD-D1`–`AUD-D3`, `AUD-W`, `GATE4`, `REV-5`, `SEC-D`, `FIX4`, `DEL4` (`FF`, `RID`, `PUSH`, `LSR` Ek A.5 anlamında); faz kapanış commit'i `C4`. Olgu kimlikleri `W4O1OPN`, `W4O1P01`, `W4O1P02`. Reviewer'ın geçici bulgu kimliği `<çalışma>-NN` (ör. `cov-a-01`); kalıcısı `AUDIT-FIX-58`'den (`4 · O2`). `4 · O2` (§8.3, Ek A.8) ekledi: olgu kimlikleri `W4O2OPN`, `W4O2P01` (`PAT4` kalibrasyonu), `W4O2P02` (çalışma baytları); desen kimlikleri `PAT4-S1`–`S8`, `PAT4-R1`–`R6`; `PAT4`'ün geçici kimliği `PAT4-<desen>-NN`.
 - **Adlandırma, Pencere 5 (2026-11-19, §9.1):** olgu kimlikleri `W5OPN`, `W5F01`–`W5F30`; `S1`–`S3` scout adları (S1 kuyruk, bulgular ve Audit §14; S2 `Faz10.1`; S3 bağımlılık haritası). Görev kimliklerini ve faz kapanış commit'inin adını `5 · O1` seçer.
 - **Adlandırma, Pencere 5 görevleri (2026-11-19, §9.2):** `CT5` (kontrat), `PRB-W` (prob yazarı), `PRB-R`, `PRB-S` (prob incelemeleri), `PRB-F` (düzeltme), `HV5` (host doğrulaması), `DEV5` (cihaz penceresi), `NTS-W` (not yazarı), `ONT5`, `CMP5`, `LDG5` (sıcak noktalar), `GATE5`, `REV-6`, `SEC-E`, `FIX5`, `DEL5` (`FF`, `RID`, `PUSH`, `LSR` Ek A.5 anlamında); faz kapanış commit'i `C5`. Olgu kimliği `W5O1OPN`; `S4`, `S5` scout adları (S4 `Faz10.1` alt planı, S5 Audit §12–§14). `Faz10.1`'in ledger kaydı `IMPL-97`. `5 · O2` (§9.3) ekledi: olgu kimliği `W5O2OPN`; `S6`–`S8` scout adları (S6 öngörüler, S7 not tüketicileri, S8 host gelenekleri); görev blokları Ek A.9.1–A.9.6.
-- **Adlandırma, Pencere 6 görevleri (2026-11-24, §9.5):** `CT6a` ve `CT6b` kontratı yazar. `IDX6` yalnız Index `:165` ve `:192`. `H2` yalnız `setmode.sh`. `H3` temizlik betiği ve iki belge. `H4` Faz10.4 kağıt işi. `DEV2A`, `DEV2B`, `DEV2C` Faz10.2 cihaz pencereleri. `DEV3` Faz10.3 cihazı. `DEV4` Faz10.4 telefon yarısı, kapı kapalı. `LDG6`, `GATE6`, `REV-7`, `SEC-F`, `FIX6`, `DEL6`. `FF`, `RID`, `PUSH`, `LSR` Ek A.5 anlamında kalır. Faz kapanışı `C6`. Olgu kimliği `W6O1OPN`. `6 · O2a` (§9.6) ekledi: olgu kimliği `W6O2aOPN`; `H2` görev metni Ek A.10.
+- **Adlandırma, Pencere 6 görevleri (2026-11-24, §9.5):** `CT6a` ve `CT6b` kontratı yazar. `IDX6` yalnız Index `:165` ve `:192`. `H2` yalnız `setmode.sh`. `H3` temizlik betiği ve iki belge. `H4` Faz10.4 kağıt işi. `DEV2A`, `DEV2B`, `DEV2C` Faz10.2 cihaz pencereleri. `DEV3` Faz10.3 cihazı. `DEV4` Faz10.4 telefon yarısı, kapı kapalı. `LDG6`, `GATE6`, `REV-7`, `SEC-F`, `FIX6`, `DEL6`. `FF`, `RID`, `PUSH`, `LSR` Ek A.5 anlamında kalır. Faz kapanışı `C6`. Olgu kimliği `W6O1OPN`. `6 · O2a` (§9.6) ekledi: olgu kimliği `W6O2aOPN`; `H2` görev metni Ek A.10. `6 · O2b` (§9.7) ekledi: olgu kimliği `W6O2bOPN`; `H3` görev metni Ek A.11; `H4` görev metni Ek A.12.
 - **Ledger numaraları, Pencere 6:** bittiğinde `IMPL-98` `Faz10.2`, `IMPL-99` `Faz10.3`, `IMPL-100` `Faz10.4` (telefon yarısı da biterse). `6 · O1` ledger satırı yazmaz.
 
 **Geçitler** (fazın belirttiği aşamada bir kez, orkestratör; Pencere 2'de `O4`, düzeltme olursa `O5`'te yeniden):
@@ -1306,6 +1306,74 @@ FF ve push yalnız `6 · O5`'te, `C6`'dan sonra, ayrı onayladır.
 
 **Ortak kurallar.** Tercih anahtarı yazılmaz. Değer kopyalanacaksa `[value withheld]`. Depoya `camera.qcom.so`, `*.apk`, `*.zip`, `*.keystore`, `blobs/*.bin` girmez. İkinci `DEC-33` yazılmaz. Geniş RAW tablosu daralmaz. `50mp` ile DCG/LN dışlaması kalkmaz. Komutlar `py -3` iledir. Ledger CRLF. Bu dosya, PROJECT_LOG ve `NEXT_PROMPT.md` LF. Kapanışta Ek A.5. Yeni snapshot commit'ten önce `VAL-101-IDENTITY`.
 
+### 9.7 Kontrat (`6 · O2b`, 2026-11-24)
+
+`CT6b`'nin çıktısı. `6 · O3f` ve `6 · O3g` `Faz10.3` yarısını, `6 · O3h` kağıt `Faz10.4` yarısını uygular. `6 · O3i` kapı açılmadan başlamaz. `H3` İngilizce görev metnini Ek A.11'den, `H4` Ek A.12'den aynen alır. §9.6'daki beş kural, karar 6, 41140 kapısı ve cihaz penceresi durur; bu bölüm onları yeniden yazmaz. `Faz10.2` kontratı (§9.6, Ek A.10) bu oturumda değişmedi. Alt plan metni değişmez. Index değişmez. Bu oturum VAL komutlarının hiçbirini koşmaz.
+
+**`W6O2bOPN` (açılış, 2026-11-24T08:08Z–08:11Z):** dal `integrate/impl-96`, ağaç temiz, 106 commit. Uç `Window 6 O2a: contract for Faz10.2` (`--grep '^Window 6 O2a:'`). Etiket yok. 359 izlenen dosya. §1'de `6 · O2a` `done`, ilk `pending` `6 · O2b` idi. `6 · O3i` `blocked`. `6+` ilk `pending` değildi.
+
+- **Yayın (a):** `origin/main` = `main` = `77b5ded`. `origin/main..HEAD` = 12. `ls-remote` üç ref = `77b5ded`. FF yok. Push yok.
+- **Depolar:** `gh api -i` HTTP 200. `ishtar_cam_modes` 08:08:53Z, `ishtar` 08:08:54Z, ikisi özel. `android_device_xiaomi_ishtar` 08:08:56Z, açık. `android_local_manifests` 08:10:52Z, açık. Silme yok.
+- **Taban:** `step1`, `step2`, `step3-preflight` `--strict` çıkış 0. `all` çıkış 0, yalnız `P2:6,P3:49`; P0 0, P1 0; 47/47/10. `step3` 0, `--strict` 1, yalnız `strict_warning`. `step4 --strict` 1, `READY`. V3 PASS, sha256 `407fb9be…`. Kimlik PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`).
+- **Snapshot:** `Main-Planing.md` `6790b6ae…`. İki IMPL96 özeti `1ac46226…` ve `dbbf5b4f…`. Ledger 663 satır, hepsi CRLF. `:113` ve `:114` durum hücresi `planned`. Satır yazılmadı. Ontology 455, LF, NUL 2. Comprehension 180, LF. Index 443, LF.
+- **Audit:** açılmadı. `step4` `READY`. Bilinen bayat baş `Faz10.1` sapma değildir.
+- **Girdi:** §9.5, §9.6 ve `Faz10.3` ile `Faz10.4` §7–§10. Adb yok. `adb devices` yok. Ortamda `ANDROID_SERIAL` aranmadı.
+
+**`H3` sınırı** (`O3f`; ayrıntı Ek A.11). Yazılan yollar yalnız `scripts/agc-trap-clean.sh`, `docs/phase3-preconditions.md` ve `docs/agc-12mp-configuration.md`. `sed -i` yoktur. `.agc` içe aktarma yoktur. Resim boyutu ve pin girişi yazılmaz. Modül ağacı durur. İş F10.3-02..06'dır. F10.3-01, F10.3-07 ve F10.3-08 `O3g`'dedir. Telefon yok.
+
+**`H4` sınırı** (`O3h`; ayrıntı Ek A.12). İş F10.4-02..09 ve F10.4-13'tür. F10.4-01 ile F10.4-10'dan sonrası `O3i`'dedir ve kapı kapalıyken koşmaz. `H4`, `O3d` `Faz10.2` test zip'inin md5'sini PROJECT_LOG §11'e yazmadan başlamaz. Bu oturum o zip'i derlemez. `O3h` de onu yeniden derlemez. Index bu oturumda değişmez. Telefon yok.
+
+**Sıra, ajan.** Alt ajan doğrulayıcı, test, derleme, format ve adb çalıştırmaz. `O3f`: görev üç dosyayı yazar, orkestratör `--fixture` koşar, reviewer farkı okur. `O3h`: görev kağıt yolları yazar, reviewer farkı okur, açık P0 ya da P1 yoksa orkestratör F10.4-09 derlemesini koşar. İkisi de telefon açmaz.
+
+**`Faz10.3` VAL.** Kök alt plan §9'dur. Smoke Git Bash'tedir: `ANDROID_SERIAL=dc27e5d0 MSYS_NO_PATHCONV=1 scripts/smoke.sh -o AD`. Betik `.txt` ekler. `AD` `snapshots/` ve `.txt` taşımaz. Karşılaştırma yalnız `BEGIN COMPARABLE` ile `END COMPARABLE` arasındadır. Eski snapshot bayt-aynı kalır. Yeni snapshot commit'ten önce `py -3 scripts/hyperos4-probe.py --scan-file` o dosyada. İsabet commit'i durdurur. Yerinde maske yok.
+
+| VAL | Oturum | Koşu |
+|---|---|---|
+| `VAL-103-GUARDS` | `O3f` | `bash scripts/agc-trap-clean.sh --fixture`. Adb yok. Dört red, bir kısa yazım geri yüklemesi, bir izinli tuzak satırı. |
+| `VAL-103-NOWRITE` | `O3f` | Betik metni: `sed -i` yok, `.agc` yok, üç pin anahtarına yazım yok, kamera hizmeti durmaz ve başlamaz. |
+| `VAL-103-DOCS` | `O3f` | İki belgenin geri okuması. AOSPA yolu tarihli kalır. HyperOS 4 yolu yeni betiktir. |
+| `VAL-103-SERIAL` | `O3g` | `get-serialno` `dc27e5d0` basmadan başka adb yok. |
+| `VAL-103-OWNER` | `O3g` | F10.3-01. Sahip ya da etiket W3P04'ten farklıysa duruş. `chown` ve `chcon` yok. |
+| `VAL-103-AUDIT` | `O3g` | Smoke alanları `prefs.trap.armed`, `prefs.trap.count`, `prefs.trap.keys`. Değer belgelere kopyalanmaz. |
+| `VAL-103-BACKUP` | `O3g` | İki yedek canlı md5 ve uzunlukla aynı. İkinci durdurmadan sonra kayma yok. Süzülmüş kopyanın md5'si eşleşir. |
+| `VAL-103-VERIFY` | `O3g` | Yazımdan sonra md5 ve uzunluk. Geri yüklemede md5, uzunluk, sahip, etiket ve kip. |
+| `VAL-103-STOPPED` | `O3g` | `pidof org.codeaurora.snapcam` yedekte, yazımda ve doğrulamada boş. |
+| `VAL-103-BRACKET` | `O3g` | `pre-clean`, `post-clean`, `post-relaunch`. |
+| `VAL-103-MANUAL` | `O3g` | Kullanıcı yazımı ve otomatik geri yüklemeyi onaylar, diyaloğu görür, AGC'yi başlatıcıdan açar. |
+| `VAL-SMOKE` | `O3g` | Üç ad. Başlıkta seri `dc27e5d0`. |
+| `VAL-101-IDENTITY` | her yeni snapshot | Yukarıdaki tarama. |
+| `VAL-READONLY` | `O3g` | Smoke ek cihaz komutu eklemez. |
+
+**F10.3-01** (orkestratör, `O3g`, onaydan sonra): `platform-tools/adb.exe -s dc27e5d0 shell su -c 'ls -ldZ /data/data/org.codeaurora.snapcam/shared_prefs; ls -lZ /data/data/org.codeaurora.snapcam/shared_prefs/org.codeaurora.snapcam_preferences.xml'`. Sahip `u0_a478` ve etiket `c222,c257,c512,c768` değilse oturum durur. Kip bu okumayla kaydedilir. `0660` dayatılmaz.
+
+**Canlı betik** (`O3g`, `VAL-103-MANUAL` evet dedikten sonra). Sıra sabittir. `ANDROID_SERIAL` doluysa ve `dc27e5d0` değilse çıkış, adb yok. Sonra `platform-tools/adb.exe -s dc27e5d0 get-serialno` yalnız `dc27e5d0` basar. Ancak ondan sonra değişken yazılır. `am force-stop org.codeaurora.snapcam` ve `pidof` boş. Canlı dosya `/data/local/tmp/faz103-agc-backup.xml` altına kopyalanır ve host kopyası `$TEMP/faz103-agc/` altındadır, depo dışındadır. İkisi de canlı md5 ve uzunlukla aynıdır. Süzme hosttadır. Silinen satırlar yalnız `pref_raw_key` ve `pref_fix_resolution_key` ailesidir, tarihsel tek rakamlı sonek dahil. Sekiz baytlık pencere yoktur. Boş, büyük, tuzak dışı silme, resim boyutu değişimi ve bozuk `</map>` reddedilir. XML bildirimi, `<map>` ve kapanış satırı bayt-aynıdır. Geçen dosya itilir. Cihazdaki süzülmüş kopyanın md5'si host ile aynıdır. `cat` öncesi ikinci `force-stop`, `pidof` boş, canlı md5 ve uzunluk hâlâ yedekle aynıdır. Değilse yazım yok, geri yükleme yok. `cat` aynı inode'a yazar. Sonra canlı md5 ve uzunluk süzülmüş kopyayla, sahip, etiket ve kip F10.3-01 üçlüsüyle aynıdır. Uyuşmazlıkta yedek aynı inode'a döner. Kabul, beşi de tutunca olur. `/data/local/tmp` altındaki bu koşunun dosyaları yalnız doğrulanmış yazımdan ya da doğrulanmış geri yüklemeden sonra silinir. Geri yükleme doğrulanamazsa yedek durur, yolu kullanıcıya yazılır, durulur. `cameraserver` ve sağlayıcı durmaz, `setmode.sh` çağrılmaz, `monkey` yoktur.
+
+**`Faz10.4` VAL.** Kağıt yarısı `O3h`. Telefon yarısı `O3i` ve bu tablonun canlı satırları kapı açılmadan koşmaz. `H4` görev metni doğrudan `WebUIActivity` yedeğini yazmaz. `*)` kolu `exit 1` kalır. `enableEdgeToEdge(true)` yazılır. Çağrının kalkması F10.4-11 ölçümünü bekler.
+
+| VAL | Oturum | Koşu |
+|---|---|---|
+| `VAL-104-SURFACE` | `O3h` | Yedi kaynakta `50mp`, `50MP`, `FullResTile`, `com.rifsxd.ksunext` aranır. İstisna: `action.sh` içindeki `active` ve yorumu, bir `remove-tile` satırı. `FullResTile.java` yoktur. `WebUiActivity.java` Intent okumaz. |
+| `VAL-104-BUILD` | `O3h` | `tile-app/build.sh` içinde yalın `python` yoktur. Bir Git Bash koşusu `classes.dex` satırını basar. |
+| `VAL-104-APK` | `O3h` | aapt2 dökümü üç hizmet. Sertifika SHA-256 eskisiyle aynı. `git status` apk ya da anahtar dosyası göstermez. |
+| `VAL-104-SYSAPP` | `O3h` kağıt, `O3i` okuma | Notta olgular ve çıkarımlar ayrı. `O3h` kurulum yapmaz ve telefonu okumaz. |
+| `VAL-104-NOTES` | `O3h` kağıt, `O3i` telefon olguları | Parola, kimlik değeri, allowlist içeriği ve kutucuk dizisi yazılmaz. |
+| `VAL-CONTENTS` | `O3h` | Geçici paket yeni `tile-app.apk` gösterir. `FullResTile.java` yoktur. |
+| `VAL-104-PUSH` | `O3i` | Kapı. Host md5 ve uzunluk, bir yeniden itme, sonra duruş. |
+| `VAL-104-LIVE` | `O3i` | Dört dosya ve kurulu APK yolu, alıntılı `md5sum`. |
+| `VAL-104-REG` | `O3i` | Yalnız sayım ve durum sözcüğü. |
+| `VAL-104-LAUNCH` | `O3i` | Salt okur işleyici, sonra üç kök açılış. Her biri ayrı onay. |
+| `VAL-104-LONGPRESS` | `O3i` | Uzun basış ve çekmece. Kullanıcı yapar. |
+| `VAL-104-SWITCH` | `O3i` | Kapı önce. Kapalıysa dokunuş yok. |
+| `VAL-104-MANUAL` | `O3i` | Kurulum, reboot, açılışlar, kök izni, uzun basış ve kapı açıksa geçiş. |
+| `VAL-SMOKE` | `O3i` | `pre-install`, `post-reboot`, `post-chain`, `closing`. |
+| `VAL-101-IDENTITY` | her yeni snapshot ve not | Yukarıdaki tarama. Seri satırı `dc27e5d0`. |
+
+**F10.4-09** (orkestratör, `O3h`, reviewer'da açık P0 ya da P1 yokken). Anahtar `ishtar-cam-modes/tile-app/debug.keystore` yoksa durulur. Yeni anahtar üretilmez. Parola yazılmaz. Önce mevcut izlenmeyen `tile-app.apk` için `apksigner verify --print-certs` ile sertifika SHA-256 kaydedilir. Sonra Git Bash'te `tile-app/build.sh`, depo dışındaki SDK köküyle. `classes.dex` satırı vardır. Yeni sertifika eskisiyle aynıdır. `out/ishtar-cam-tiles.apk`, izlenmeyen `ishtar-cam-modes/tile-app.apk` üzerine kopyalanır. Ardından, depo kökünden: `py -3 scripts/build-release.py --out "$TEMP/ishtar-cam-modes-faz104.zip" --manifest "$TEMP/ishtar-cam-modes-faz104.md"`. Bayraksız koşu yoktur. Zip md5'si ve paket içindeki `setmode.sh` ile `post-fs-data.sh` md5'si şununla yazılır: `py -3 -c "import hashlib,sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); [print(n, hashlib.md5(z.read(n)).hexdigest()) for n in ('setmode.sh','post-fs-data.sh')]" "$TEMP/ishtar-cam-modes-faz104.zip"`. `git status` yeni apk, zip ya da anahtar göstermez. `dist/` ve `docs/release-manifest.md` durur. Sertifika özeti ve anahtar yolu notlara yazılabilir. Telefon olgusu yazılmaz.
+
+**`VAL-104-SWITCH` kapısı** (`O3i`, kapı açıkken). Host kopyası `restart_camera` içinde `vendor.camera-provider` ve `vendor.camera-provider-2-7-ext-uvc` başlatır. `grep -nE 'vendor\.camera-provider-2-7-ext($|[^-])' ishtar-cam-modes/setmode.sh` her satırı durdurma ya da yorumdur. Sonra `platform-tools/adb.exe -s dc27e5d0 shell "su -c 'md5sum /data/adb/modules/ishtar_cam_modes/setmode.sh'"` host md5'siyle aynıdır. Biri tutmazsa kapı kapalıdır ve fayansa basılmaz.
+
+**Kapı ve kurallar.** 41140 kapısı, karar 6, beş kural ve cihaz penceresi §9.6'dadır. Bu oturum kapıyı açmaz. `:113` ve `:114` `planned` kalır. `IMPL-99` ve `IMPL-100` yazılmaz. İkinci `DEC-33` yazılmaz. `setmode.sh` bu kontratta değişmez.
+
 ## 10. Kapsam dışı, bildirilen bulgular (dokunulmadı)
 
 - Ledger'da IMPL-96 kapsamı dışındaki kaymalar (PROJECT_LOG §8 tablosundaki `Planner-docs/Planing-Ledger.md:` satırları: `:19`, `:51`, `:57-60`, `:66`, `:88-97`, `:106`, §5 biçim satırları, `:575`, `:582-583`, `:586`, `:633`) → koşu 21 ya da 12. denetim.
@@ -1770,3 +1838,76 @@ Acceptance: items 1–7, each with the function and line; `git diff` names only 
 Read-only. Write only `local://H2-R.md`. Inputs: the `setmode.sh` diff, plan §9.6, and A.10.2. Check every A.10.2 item. Confirm the ext provider is not started, the UVC provider is started, and `cameraserver` stops first and starts last.
 
 The `50mp` refusal exits before the mode write and before the lock. Both AOSPA checksums still reach the old arm. No other file changed. Findings columns: ID (`H2-R-01`…), severity, `path:line`, issue, required fix. P0: a device command, an identity value, a change to either HAL checksum constant, or a `start` of `vendor.camera-provider-2-7-ext`. P1: the mode file written on the refusal path, the stop/start order reversed, or an edit outside `setmode.sh`. Return block per A.10.1 with counts by severity.
+
+### A.11 Window 6 `H3` task text (2026-11-24, `6 · O2b`)
+
+The orchestrator of `6 · O3f` pastes A.11.1 and A.11.2 into the `task` call, then A.11.1 and A.11.3 into the `reviewer` call. §9.7 holds the commands. These blocks are what `H3` needs. Line numbers are from the `6 · O2b` opening tree. The writer re-checks them before editing. This stage does not touch the phone. The orchestrator runs `--fixture`. The task does not.
+
+#### A.11.1 Common text
+
+You work in the `ishtar` repository: root `C:/Users/ahmet/Documents/Projeler/ishtar`, branch `integrate/impl-96`. `ishtar` is a root-based camera customization for one Xiaomi 13 Ultra (serial `dc27e5d0`) on HyperOS 4. The slice is ClaudeQB sub-plan `Planner-docs/Faz-10-Plans/Faz10.3-agc-trap-audit-and-guarded-cleanup.md`, items F10.3-02 through F10.3-06 only. The sub-plan file is read-only for you.
+
+**Rules.**
+- Write only the files your block names. A read-only block writes only its `local://<task>.md`. Report any other file under `open_issues`. Do not fix it.
+- Do not run validators, tests, builds, formatters, git write commands, network commands, or any device command (`adb`, `fastboot`). Do not run `--fixture`.
+- Never print, quote or write an identity value, a serial other than `dc27e5d0`, or an AGC preference value. Plan Ek A.5 is the check. Write `[value withheld]` instead of a preference value.
+- Do not write a 15-digit literal. Do not put `=` or `:` and a value directly after an identity key.
+- English, UTF-8, LF line endings. Do not convert an existing file away from LF. Do not touch `ishtar-cam-modes/`.
+- Return block (at most 4 KB): `status` (complete or partial), `changed_files`, `acceptance` (criterion / met / evidence), `contract_deviations`, `open_issues`.
+
+#### A.11.2 `H3` (`task`, `6 · O3f`): cleanup script, fixture, two documents
+
+You are the only writer of these three paths: `scripts/agc-trap-clean.sh` (new), `docs/phase3-preconditions.md`, `docs/agc-12mp-configuration.md`. Read-only inputs: the sub-plan items F10.3-02 through F10.3-06, plan §9.7, and the two documents as they stand. Do not edit the sub-plan or the plan.
+
+1. **Serial gate.** If `ANDROID_SERIAL` is set to anything other than `dc27e5d0`, exit before any adb call. Otherwise require `platform-tools/adb.exe -s dc27e5d0 get-serialno` to print `dc27e5d0` before the script exports the variable or makes any other adb call.
+2. **Backup.** Force-stop `org.codeaurora.snapcam` with `am force-stop`. Require `pidof org.codeaurora.snapcam` to be empty. Copy the live file to `/data/local/tmp/faz103-agc-backup.xml` and pull a second copy under `$TEMP/faz103-agc/`, outside the repository. Both copies must match the live md5 and byte length. The live path is `/data/data/org.codeaurora.snapcam/shared_prefs/org.codeaurora.snapcam_preferences.xml`.
+3. **Filter.** On the host copy, delete only lines of the `pref_raw_key` and `pref_fix_resolution_key` families, including the one-digit suffix the historical procedure names. Do not use the eight-byte window. The filtered file is non-empty and no larger than the original. Every removed line matches those families. Surviving lines that name `pref_camera_picturesize_back_key`, `pref_48m_key` or `pref_camera_resolution` stay byte-identical. The XML declaration, the `<map>` line and the `</map>` line stay byte-identical. A multi-line trap entry fails closed. Push only a file that passes. The device filtered copy's md5 must equal the host filtered md5.
+4. **Write and restore.** One pushed `su` script. Force-stop again and require `pidof` empty just before `cat`. The live md5 and length must still equal the device backup; if not, abort with no write and no restore. `cat` into the original inode. After it, live md5 and length equal the filtered copy, and owner, label and mode equal the F10.3-01 triple. On any mismatch, write the device backup back into the same inode. Accept the restore only when md5, length, owner, label and mode all match. `pidof` is empty after verification. Clear this run's `/data/local/tmp` files only after a verified write or a verified restore. If the restore cannot be verified, leave the device backup, print its path and stop.
+5. **Do not.** No `sed -i`. No `.agc` import. No write of the picture-size key or either pin input. No `chown`, `chcon` or `chmod`. Do not force mode `0660`. Do not hard-code the AOSPA owner or label from `docs/phase3-preconditions.md:83-85` as a target. The comparison owner is `u0_a478` and the comparison label contains `c222,c257,c512,c768`. Mode is the F10.3-01 reading, not a constant. Do not stop `cameraserver` or a camera provider. Do not call `setmode.sh`. Do not start AGC with `monkey`.
+6. **Fixture.** `--fixture` takes no other arguments. It makes no adb call and reads no pulled file and no committed preferences file. It builds a synthetic file under `$TEMP`. It refuses an empty filter, a non-trap deletion, a picture-size edit and a broken `</map>`, each with the stand-in digest unchanged. A simulated short write restores the stand-in to its backup by md5 and length. One trap-line-only filter that is fully written may stand. Exit 0 only when all six results are shown.
+7. **Documents.** In `docs/phase3-preconditions.md`, mark the clearance at `:71-119`, including the attribute table at `:83-85` and the redirect, as AOSPA Android 15 evidence. Name `scripts/agc-trap-clean.sh` as the HyperOS 4 route. In `docs/agc-12mp-configuration.md`, state that the pin template's owner and label are the same AOSPA constants, that trap cleanup is not an import, and that `prefs.trap.armed` is the gate, so the presence-only sentence in section 6 (`:380-381`) is not. Date the correction with the UTC date of the edit. Do not rewrite the AOSPA history. Do not copy a preference value. Write `[value withheld]` if a value would otherwise be quoted.
+
+Acceptance: items 1–7; `git diff` names only the three paths; `ishtar-cam-modes/` is absent from the diff. Return block per A.11.1.
+
+#### A.11.3 `H3-R` (`reviewer`, `6 · O3f`): correctness review
+
+Read-only. Write only `local://H3-R.md`. Inputs: the three-file diff, plan §9.7, and A.11.2. Check every A.11.2 item. Confirm there is no `sed -i`, no `.agc` import, no picture-size or pin write, no camera-service stop or start, and no edit under `ishtar-cam-modes/`.
+
+Findings columns: ID (`H3-R-01`…), severity, `path:line`, issue, required fix. P0: a device command in the task's own run, an identity value, a preference value, `sed -i` on the live file, or a write of `pref_camera_picturesize_back_key`. P1: a missing backup check, a filter that can delete a non-trap line, an edit outside the three paths, or `--fixture` calling adb. Return block per A.11.1 with counts by severity.
+
+### A.12 Window 6 `H4` task text (2026-11-24, `6 · O2b`)
+
+The orchestrator of `6 · O3h` pastes A.12.1 and A.12.2 into the `task` call, then A.12.1 and A.12.3 into the `reviewer` call. §9.7 holds the build commands. These blocks are what the paper edit needs. Line numbers are from the `6 · O2b` opening tree. The writer re-checks them before editing. This stage does not touch the phone. The task does not run `build.sh` or `build-release.py`. The orchestrator runs F10.4-09 after the review, and only if that review has no open P0 or P1. `H4` does not start until `O3d` has written the `Faz10.2` test-zip md5 into PROJECT_LOG §11.
+
+#### A.12.1 Common text
+
+You work in the `ishtar` repository: root `C:/Users/ahmet/Documents/Projeler/ishtar`, branch `integrate/impl-96`. `ishtar` is a root-based camera customization for one Xiaomi 13 Ultra (serial `dc27e5d0`) on HyperOS 4. The slice is ClaudeQB sub-plan `Planner-docs/Faz-10-Plans/Faz10.4-sukisu-tile-and-webui-chain.md`, items F10.4-02 through F10.4-08 and F10.4-13 only. F10.4-09 is the orchestrator's build. F10.4-01 and F10.4-10 onward are not this task. The sub-plan file is read-only for you.
+
+**Rules.**
+- Write only the files your block names. A read-only block writes only its `local://<task>.md`. Report any other file under `open_issues`. Do not fix it.
+- Do not run validators, tests, builds, formatters, git write commands, network commands, or any device command (`adb`, `fastboot`).
+- Never print, quote or write an identity value, a serial other than `dc27e5d0`, an AGC preference value, a keystore password, an allowlist body, or a tile-list string. Plan Ek A.5 is the check. Write `[value withheld]` instead of a preference value.
+- Do not write a 15-digit literal. Do not put `=` or `:` and a value directly after an identity key.
+- English, UTF-8, LF line endings. Do not convert an existing file away from LF. Do not edit `setmode.sh`, `post-fs-data.sh`, `module.prop`, `dist/`, or `docs/release-manifest.md`.
+- Return block (at most 4 KB): `status` (complete or partial), `changed_files`, `acceptance` (criterion / met / evidence), `contract_deviations`, `open_issues`.
+
+#### A.12.2 `H4` (`task`, `6 · O3h`): tile and WebUI sources, paper evaluation
+
+You may write only: `ishtar-cam-modes/action.sh`, `ishtar-cam-modes/service.sh`, `ishtar-cam-modes/webroot/index.html`, `ishtar-cam-modes/tile-app/AndroidManifest.xml`, `ishtar-cam-modes/tile-app/res/values/strings.xml`, `ishtar-cam-modes/tile-app/build.sh`, `ishtar-cam-modes/tile-app/java/com/ishtar/cammodes/WebUiActivity.java`, `ishtar-cam-modes/tile-app/java/com/ishtar/cammodes/BaseTile.java`, delete `ishtar-cam-modes/tile-app/java/com/ishtar/cammodes/FullResTile.java`, and create or extend `docs/hyperos4-tile-webui-notes.md` with the evaluation section only. Read-only inputs: the named sub-plan items and plan §9.7.
+
+1. **Modes.** In `action.sh`, remove `50mp` from `MODES` (`:30`). Delete the `50mp` arm in `apply` (`:116`). The cycle goes from `ln4f` back to `stock` (`:151-154`); delete the `50mp` arm. Drop 50MP from the cycle text (`:163-164`), the `tiles order` text (`:233`) and the add-order comment (`:42`). `TILE_ADD_ORDER` (`:43`) becomes `Ln2Tile Ln4Tile DcgTile`. Reword the `:35` comment so it names the HAL state helpers without `50MP`. Keep the HAL check inside `active` (`:94-97`) and its comment: a leftover `fullres` state is still reported, and that is the one named exception. The usage line at `:21` and the comment at `:230` say three tiles.
+2. **Update branch.** In `tiles install`, when the package is already present and the module APK differs by md5, run `cmd statusbar remove-tile com.ishtar.cammodes/.FullResTile` before `pm install -r` (`:214`). A fresh install skips this. The step changes only that one panel entry and is idempotent.
+3. **APK sources.** Delete the `.FullResTile` service block from `AndroidManifest.xml:70-79`. Delete `tile_50mp` from `strings.xml`. In `BaseTile.java`, remove `FullResTile.class` from `TILES`, the `50mp` arm of `pretty()`, and the `50MP` line of the suffix comment at `:322`. Delete `FullResTile.java` in the same change. The manifest header comment and version lines stay. `BaseTile.java` line 17 stays.
+4. **WebUI launch.** Replace the constant in `WebUiActivity.java:14-16` with one compile-time root command, passed as a single argument to `su -c` by `Sh.run`: `c=$(cmd package resolve-activity --brief -a android.intent.action.VIEW -d "ksu://webui?id=ishtar_cam_modes" | tail -n 1); case "$c" in com.sukisu.ultra/*) am start -a android.intent.action.VIEW -n "$c" -d "ksu://webui?id=ishtar_cam_modes" ;; *) exit 1 ;; esac`. The `*)` arm exits 1. Do not write a direct `WebUIActivity` fallback. The activity reads no Intent data, extras or URI. Nothing outside the constant enters the shell string. On an empty or failed launch, show a short failure line through `Hud` before finishing. Rewrite comments that name KernelSU-Next so they name SukiSU-Ultra. No `com.rifsxd.ksunext`. No `--es`.
+5. **Page.** In `index.html`, call `ksu.enableEdgeToEdge(true)` inside the existing `try` (`:337`). Remove `50mp` from `MAIN_MODES` (`:187`), from both `modes` tables and from `prettyName`. Drop the `50MP` line of the suffix comment (`:211-214`). Rewrite both notes so they warn only about DCG/LN and video, without AOSPA 50MP figures. Do not remove the call. Do not invent inset variables.
+6. **User text.** Change the `tiles show` message at `action.sh:240` and the root reminder at `service.sh:43` so they point at SukiSU-Ultra's Superuser list. The first-install log at `service.sh:42` names three tiles and does not name 50MP. Do not edit the comment blocks `Faz10.5` owns.
+7. **Build script.** At `tile-app/build.sh:81`, replace the bare `python` call with an interpreter chosen once near the top: `py -3` when `py` is on `PATH`, otherwise `python3`, and a clear error naming both when neither exists. The heredoc body and its arguments stay. No other line changes. Do not change signing defaults. Do not write the keystore password. Do not run the script.
+8. **Paper evaluation.** In `docs/hyperos4-tile-webui-notes.md`, write the F10.4-13 evaluation only. Facts: no metamodule on 2026-11-15, no `system/` tree in this module, no `system/**` rule in the release builder, so a packaged `system/priv-app` tree would fail the build today. Label the inferences: a module `system/` overlay needs a metamodule under KernelSU v3 and later; a self bind-mount would need a `post-fs-data.sh` change this plan does not own; a privileged app may need a permissions allowlist; a system copy still needs a root grant for `su`. Close with a recommendation and the decision the user would need. Install nothing. Do not read the phone. Do not add launch outcomes, counts, a certificate, a password, or a tile-list string. The orchestrator may append the certificate digest and the key path later.
+
+Acceptance: items 1–8; `git diff` names only the paths in the opening list; `FullResTile.java` is deleted; `setmode.sh` is byte-identical. Return block per A.12.1.
+
+#### A.12.3 `H4-R` (`reviewer`, `6 · O3h`): correctness review
+
+Read-only. Write only `local://H4-R.md`. Inputs: the source diff, plan §9.7, and A.12.2. Check every A.12.2 item. Confirm the `*)` arm is `exit 1`, `enableEdgeToEdge` is called with `true`, and no phone command was added.
+
+Findings columns: ID (`H4-R-01`…), severity, `path:line`, issue, required fix. P0: a device command, an identity value, a keystore password, a direct `WebUIActivity` fallback, or an edit of `setmode.sh`. P1: a remaining `50mp` offer outside the `active` exception and the one `remove-tile` line, a bare `python` call left in `build.sh`, or a file outside the A.12.2 list. Return block per A.12.1 with counts by severity.
