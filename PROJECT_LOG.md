@@ -225,19 +225,19 @@ Aşağıdaki her şey (2026-09-20 ölçümü, kanonik yapılandırma, son ölç�
 1. DEV §4 (2026-09-20): Kullanıcıya göre MIUI ve AOSPA'nın kerneli "has been upstreamed by third parties". K3 ile 2026-11-13'te düştü: telefon artık 5.15.215 kernelli HyperOS 4'te (§2.3).
 2. **Çelişki (giderildi):** DEV §7 "An Android 16 build ships a different binary, so the table does not carry over" diyordu; oysa IMPL-92 (L:102, L:521) pinlenmiş A16 HAL'inin md5'ini stok korumayla eşit ölçmüştü. Cümle yerinde bırakıldı; 2026-11-13'te DEV §10'a düzeltme notu eklendi (`03b0898`). Android 16 derlemesi bırakıldığı için konu kapandı.
 
-### 2.6 Bu oturumun durumu (Pencere 6 · O3e, 2026-11-24)
+### 2.6 Bu oturumun durumu (Pencere 6 · O3g, 2026-11-24)
 
-- **Genel durum:** Pencere 6 · O3e (`DEV2C`) bitti. Kapanış `Window 6 O3e: remaining modes for Faz10.2` (§11). Dört mod geçti. `50mp` reddedildi. Reboot sonrası mod `dcgB` durdu. `Faz10.2` cihaz penceresi kapandı. `O3g` başlamadı.
-- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 112 commit, uç `Window 6 O3d:`. Etiket yok. 363 dosya. Yayın durum (a): `main` = `origin/main` = `77b5ded`, `origin/main..HEAD` = 18. `ls-remote` üç ref = `77b5ded`.
-- **Depolar:** HTTP 200, 2026-11-24T17:25:02Z–17:25:05Z. `ishtar_cam_modes` açık (`updated_at` 08:09:56Z). `ishtar` özel. `android_device_xiaomi_ishtar` ve `android_local_manifests` açık. Silme yok. Görünürlük değişmedi.
-- **Telefon:** canlı `setmode.sh` host ile aynı. Dört mod geçti. `50mp` çıkış 1. Kullanıcı reboot etti. Dosya ve sensör `dcgB`. Kayıt yok. Ayrıntı §11.
-- **Diff:** `pre-edit` ile `post-reboot` karşılaştırılan bölümde dört satır ayrıldı. Tercih satırları aynı. Ayrıntı §11.
+- **Genel durum:** Pencere 6 · O3g (`DEV3`) bitti. Kapanış `Window 6 O3g: AGC cleanup bracket for Faz10.3` (§11). Üçlü W3P04 ile aynıydı. Yazım geçti. Relaunch sonrası `prefs.trap.armed` 0 kaldı. `Faz10.3` cihaz penceresi kapandı. `O3h` başlamadı.
+- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 113 commit, uç `Window 6 O3e:`. Etiket yok. 364 dosya. Yayın durum (a): `main` = `origin/main` = `77b5ded`, `origin/main..HEAD` = 19. `ls-remote` üç ref = `77b5ded`.
+- **Depolar:** HTTP 200, 2026-11-24T17:59:56Z–17:59:58Z. `ishtar_cam_modes` açık (`updated_at` 08:09:56Z). `ishtar` özel. `android_device_xiaomi_ishtar` ve `android_local_manifests` açık. Silme yok. Görünürlük değişmedi.
+- **Telefon:** seri `dc27e5d0`. Sahip `u0_a478`, kip `-rw-rw----`, etiket kategorileri `c222,c257,c512,c768`. Yazım aynı üçlüyü korudu. Mod dosyası `dcgB` kaldı. Ayrıntı §11.
+- **Diff:** `pre-clean` ile `post-clean` arasında dört satır. `post-relaunch` ile `post-clean` aynı. İki pin ve türetilmiş arka boyut durdu. Değerler yazılmadı.
 - **Taban:** açılış tabanı tuttu. `all` yalnız `P2:6,P3:49`. `step4 --strict` çıkış 1, `READY`, baş `Faz10.1`. V3 PASS, sha256 `05e2f570…`. Ayrıntı §11.
-- **Ledger:** `:112` `planned`. Satır yazılmadı. `:111` `verified`. `:113`–`:115` `planned`.
+- **Ledger:** `:113` `planned`. Satır yazılmadı. `:111` `verified`. `:112` ve `:114`–`:115` `planned`.
 - **Sıcak noktalar:** Ontology 455 satır, LF, NUL 2. Comprehension 180 satır, LF. Ledger 663 satır, hepsi CRLF. Index 443 satır, LF. `:165` 703 bayt. İki IMPL96 sha256 aynı. `Main-Planing.md` `6790b6ae…`.
 - **Audit:** açılmadı. `step4` `READY`. Bilinen bayat baş `Faz10.1` sapma değildir.
-- **Yayın:** kapanış commit'i yerel. FF ve push yok. Durum (a) duruyor. `origin/main..HEAD` = 19.
-- **Bekleyen işler ve devam:** Sonraki oturum Pencere 6 · O3g (`NEXT_PROMPT.md`). `DEV3`: AGC üçlüsü. Bu oturum onu yazmadı ve koşmadı.
+- **Yayın:** kapanış commit'i yerel. FF ve push yok. Durum (a) duruyor. `origin/main..HEAD` = 20.
+- **Bekleyen işler ve devam:** Sonraki oturum Pencere 6 · O3h (`NEXT_PROMPT.md`). `H4`: fayans ve WebUI kağıdı. Bu oturum onu yazmadı ve koşmadı.
 
 ## 3. Kronoloji
 
@@ -1564,3 +1564,21 @@ Ek not: `docs/pre-rental-plan.md`'deki "Step 1–4" o planın kendi sırasıdır
 - **Bağlam:** omp sayacı yoktu. Aşama bölünmedi.
 - **Doğrulama:** `setmode.sh` ve `halpatch.sh` farkı boş. Kapanış kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). Ledger satırı yazılmadı.
 - **Kapanış:** `Window 6 O3e: remaining modes for Faz10.2` (yerel). FF yok. Push yok. Sonraki oturum: Pencere 6 · O3g.
+
+**2026-11-24: Pencere 6 · O3g (Grok).** Kapsam: `DEV3`, F10.3-01, yazım ve F10.3-07 ile F10.3-08. Bu girdi bir IMPL satırı değildir; ledger'a yazılmadı. Alt plan, Index, Audit, `Main-Planing.md`, sıcak noktalar, `setmode.sh` ve `halpatch.sh` durdu.
+
+- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 113 commit, uç `Window 6 O3e:`. Etiket yok. 364 dosya. Yayın durum (a): `main` = `origin/main` = `77b5ded`, `origin/main..HEAD` = 19. `ls-remote` üç ref = `77b5ded`.
+- **Depolar:** HTTP 200, 2026-11-24T17:59:56Z–17:59:58Z. `ishtar_cam_modes` açık (`updated_at` 08:09:56Z). `ishtar` özel. `android_device_xiaomi_ishtar` ve `android_local_manifests` açık. Silme yok. Görünürlük değişmedi.
+- **Taban:** `step1`, `step2`, `step3-preflight` `--strict` çıkış 0. `all` çıkış 0, yalnız `P2:6,P3:49`; P0 0, P1 0; 47/47/10. `step3` 0, `--strict` 1, yalnız `strict_warning`. `step4 --strict` 1, `READY`, baş `Faz10.1`. V3 PASS, sha256 `05e2f570…`. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). İki IMPL96 sha256 aynı. `Main-Planing.md` `6790b6ae…`. Ledger 663, hepsi CRLF. Index 443, LF. `:165` 703 bayt. `:113` `planned`. Satır yazılmadı.
+- **İzin:** telefon boştaydı. Yeniden başlatma ve kapatma dışında bu sohbetin cihaz adımları ayrıca sorulmadı. Bu izin `O3h`'ye taşınmaz.
+- **Seri:** `get-serialno` `dc27e5d0` bastı. `ANDROID_SERIAL` boştu.
+- **Üçlü:** sahip `u0_a478`. Kip `-rw-rw----`. Etiket `u:object_r:app_data_file:s0:c222,c257,c512,c768`. W3P04 ile aynı. `0660` dayatılmadı. `chown` ve `chcon` yok.
+- **pre-clean:** `snapshots/20261124-1814__Faz10.3__pre-clean.txt`, taken `2026-11-24T18:14:21Z`, seri `dc27e5d0`. 157 satır, LF, CR 0, NUL 0. Kimlik taraması PASS (`luhn15=0`, `keyvalue=0`, `serial=0`). Mod `dcgB`. `prefs.trap.count` 12, `prefs.trap.armed` 10. Türetilmiş arka boyut `4096x3072`. İlk dosya adı kabuk dönüşümünden bozuktu; içerik değişmeden bu ada alındı.
+- **Yazım:** `scripts/agc-trap-clean.sh`. `pidof` yedekten önce boştu. Yedek 139169 bayt, host kopyasıyla aynı. Süzme 138557 bayt. İtilen md5 host ile aynı. İkinci durdurmadan sonra kayma yoktu. Sonuç `OK wrote`. Yazım sonrası kip, sahip ve etiket aynı kaldı. `pidof` doğrulamada boştu. Cihazdaki geçici dosyalar silindi. `setmode.sh` çağrılmadı. Kamera hizmeti durmadı.
+- **post-clean:** `snapshots/20261124-1818__Faz10.3__post-clean.txt`, taken `2026-11-24T18:18:45Z`. 157 satır, LF, CR 0, NUL 0. Kimlik taraması PASS (`luhn15=0`, `keyvalue=0`, `serial=0`).
+- **Diff:** `pre-clean` ile `post-clean` karşılaştırılan bölüm 151 satır. Ayrılanlar: `prefs.trap.count` 12 iken 0; anahtar listesi boşaldı; `prefs.trap.armed` 10 iken 0; değer satırı değişti, değer yazılmadı. İki pin satırı bayt-aynı. Türetilmiş arka boyut `4096x3072`. Mod `dcgB`. Eski snapshot bayt-aynı.
+- **Relaunch:** kullanıcı AGC'yi başlatıcıdan açtı. Ayarlar ekranı açılmadı. `monkey` yok.
+- **post-relaunch:** `snapshots/20261124-1823__Faz10.3__post-relaunch.txt`, taken `2026-11-24T18:24:07Z`. 157 satır, LF, CR 0, NUL 0. Kimlik taraması PASS (`luhn15=0`, `keyvalue=0`, `serial=0`). `post-clean` ile karşılaştırılan bölüm 151 satır, ayrılan yok. `prefs.trap.armed` 0. Türetilmiş arka boyut `4096x3072`.
+- **Bağlam:** omp sayacı yoktu. Aşama bölünmedi.
+- **Doğrulama:** `setmode.sh` ve `halpatch.sh` farkı boş. Kapanış kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). Ledger satırı yazılmadı.
+- **Kapanış:** `Window 6 O3g: AGC cleanup bracket for Faz10.3` (yerel). FF yok. Push yok. Sonraki oturum: Pencere 6 · O3h.
