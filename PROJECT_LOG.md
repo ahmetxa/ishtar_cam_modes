@@ -225,17 +225,17 @@ Aşağıdaki her şey (2026-09-20 ölçümü, kanonik yapılandırma, son ölç�
 1. DEV §4 (2026-09-20): Kullanıcıya göre MIUI ve AOSPA'nın kerneli "has been upstreamed by third parties". K3 ile 2026-11-13'te düştü: telefon artık 5.15.215 kernelli HyperOS 4'te (§2.3).
 2. **Çelişki (giderildi):** DEV §7 "An Android 16 build ships a different binary, so the table does not carry over" diyordu; oysa IMPL-92 (L:102, L:521) pinlenmiş A16 HAL'inin md5'ini stok korumayla eşit ölçmüştü. Cümle yerinde bırakıldı; 2026-11-13'te DEV §10'a düzeltme notu eklendi (`03b0898`). Android 16 derlemesi bırakıldığı için konu kapandı.
 
-### 2.6 Bu oturumun durumu (Pencere 6 · O0, 2026-11-24)
+### 2.6 Bu oturumun durumu (Pencere 6 · O1, 2026-11-24)
 
-- **Genel durum:** Pencere 6 · O0 (sonraki dilimlerin keşfi) bitti. Kapanış `Window 6 O0: discovery for the next Step 4 slices` (§11). Uygulama yok. Cihaza yazım yok. `O1` başlamadı.
-- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 103 commit, uç `Window 5 O5: final review and closing for Faz10.1`. Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 9. `ls-remote` üç ref = `77b5ded`. Dört depo 2026-11-23T21:31:47Z–21:31:51Z'de 200. Görünürlük aynı. Etiket yok. 359 dosya.
-- **Birleşim:** hayır, yalnız `O0`. Adb yok. FF yok. Push yok.
-- **Taban:** `5 · O5` tabanı. `all` yalnız `P2:6,P3:49`. `step4 --strict` çıkış 1, `READY`. V3 PASS. Kimlik taraması PASS (`prose_mentions=32`). Ayrıntı §11.
-- **Keşif:** envanter plan §9.4 (`W6OPN`, `W6F01`–`W6F16`). F10.2-01'in hizmet duruşu tutmuyor. F10.4-01, 41150 / `v4.3.0-r2` yüzünden alt planın 41140 kapısında durur. `O0` bu duruşu çözmedi.
-- **Sıcak noktalar:** Ontology 455 satır, LF, NUL 2. Comprehension 180 satır, LF. Ledger 663 satır, hepsi CRLF. `:111` `verified`, `IMPL-97`. `:112`–`:115` `planned`.
+- **Genel durum:** Pencere 6 · O1 (plan) bitti. Kapanış `Window 6 O1: plan for Faz10.2 through Faz10.4` (§11). Uygulama yok. Cihaza yazım yok. `O2a` başlamadı.
+- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 104 commit, uç `Window 6 O0: discovery for the next Step 4 slices`. Yayın durum (a): `origin/main` = `main` = `77b5ded`, `origin/main..HEAD` = 10. `ls-remote` üç ref = `77b5ded`. Dört depo HTTP 200. Görünürlük 07:15:32Z–07:15:35Z aynı. Etiket yok. 359 dosya.
+- **Onay:** form, dört soru, dördünde de öneri. Dilim `Faz10.2`–`Faz10.4`. `Faz10.5` yok. On üç aşama. Karar 6 yalnız Index iki satır. Karar 7 beş kural kontratta. 41140 kapısında telefon yarısı durur.
+- **Taban:** `6 · O0` tabanı. `all` yalnız `P2:6,P3:49`. `step4 --strict` çıkış 1, `READY`. V3 PASS. Kimlik taraması PASS (`prose_mentions=32`). Ayrıntı §11.
+- **Plan:** plan §9.5. `6 · O3i` `blocked`. İlk sıradaki iş `6 · O2a`.
+- **Sıcak noktalar:** Ontology 455 satır, LF, NUL 2. Comprehension 180 satır, LF. Ledger 663 satır, hepsi CRLF. `:111` `verified`, `IMPL-97`. `:112`–`:115` `planned`. Ledger'a satır yazılmadı.
 - **Audit:** §12 hâlâ `:111` için `planned` diyor ve kuyruk başı `Faz10.1`. Bilinen fark. Audit yazılmadı.
-- **Yayın:** kapanış commit'i yerel. FF ve push yok. `5 · O5`'in FF ve push'u da yok: durum (a) duruyor.
-- **Bekleyen işler ve devam:** Sonraki oturum Pencere 6 · O1 (`NEXT_PROMPT.md`). Plan ve kullanıcı onayı. Uygulama yok.
+- **Yayın:** kapanış commit'i yerel. FF ve push yok. Durum (a) duruyor.
+- **Bekleyen işler ve devam:** Sonraki oturum Pencere 6 · O2a (`NEXT_PROMPT.md`). Kontrat. Uygulama yok. Telefon yok.
 
 ## 3. Kronoloji
 
@@ -1441,3 +1441,14 @@ Ek not: `docs/pre-rental-plan.md`'deki "Step 1–4" o planın kendi sırasıdır
 - **Bağlam:** omp sayacı yoktu. Aşama bölünmedi.
 - **Doğrulama:** üç dosya LF, CR 0, NUL 0. `git diff --stat` yalnız plan, PROJECT_LOG ve `NEXT_PROMPT.md`. Geçitler tabanda. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`).
 - **Kapanış:** `Window 6 O0: discovery for the next Step 4 slices` (yerel). FF yok. Push yok. Sonraki oturum: Pencere 6 · O1.
+
+**2026-11-24: Pencere 6 · O1 (Grok).** Kapsam: `Faz10.2`–`Faz10.4` planı ve kullanıcı onayı. Bu girdi bir IMPL satırı değildir; ledger'a yazılmadı. Alt plan, Index, Audit, `Main-Planing.md`, sıcak noktalar, notlar ve cihaz durdu.
+
+- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 104 commit, uç `Window 6 O0:`. Etiket yok. 359 dosya. Yayın durum (a): `main` = `origin/main` = `77b5ded`, `origin/main..HEAD` = 10. `ls-remote` üç ref = `77b5ded`.
+- **Depolar:** HTTP 200. Görünürlük 2026-11-24T07:15:32Z–07:15:35Z: `ishtar_cam_modes` ve `ishtar` özel; `android_local_manifests` ve `android_device_xiaomi_ishtar` açık. Silme yok.
+- **Taban:** `step1`, `step2`, `step3-preflight` `--strict` çıkış 0. `all` çıkış 0, yalnız `P2:6,P3:49`; P0 0, P1 0; 47/47/10. `step3` 0, `--strict` 1. `step4 --strict` 1, `READY`. V3 PASS, sha256 `407fb9be…`. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). İki IMPL96 sha256 aynı. `Main-Planing.md` `6790b6ae…`.
+- **Onay:** form. Dilim `Faz10.2`, `Faz10.3`, `Faz10.4`. `Faz10.5` yok. On üç aşama, her biri ayrı oturum. Karar 6: yalnız Index `:165` ve `:192`. Karar 7: beş kural kontratta, alt plan metni durur. 41140: telefon yarısı kapıda durur. Kod başka yöneticiye uydurulmaz.
+- **Plan:** §9.5. Koşu sırası `O2a` → `O2b` → `O3a` → `O3b` → `O3f` → `O3c` → `O3d` → `O3e` → `O3g` → `O3h` → `O4` → `O5`. `O3i` `blocked`.
+- **Bağlam:** omp sayacı yoktu. Aşama bölünmedi.
+- **Doğrulama:** üç dosya LF, CR 0, NUL 0. `git diff --stat` yalnız plan, PROJECT_LOG ve `NEXT_PROMPT.md`. Kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). Planner belgeleri değişmedi.
+- **Kapanış:** `Window 6 O1: plan for Faz10.2 through Faz10.4` (yerel). FF yok. Push yok. Sonraki oturum: Pencere 6 · O2a.

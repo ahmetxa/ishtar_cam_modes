@@ -82,14 +82,27 @@ Durum sözlüğü: `pending`, `in_progress`, `done`, `blocked`.
 | 5 · O3b | Cihaz ve kanıt | `VAL-101-MANUAL` (onay) → `DEV5` → `NTS-W`: F10.1-03, -04, -08, -05; tahmin ≈ 185k | 5 · O3a | done | `Window 5 O3b: device probe and notes for Faz10.1` (`git log --grep '^Window 5 O3b:'`); açılış tuttu (yayın durum (a): push edilmedi, `origin/main..HEAD` 6); dört depo 200 (2026-11-23T15:53:36Z); `VAL-101-MANUAL` evet; iki canlı grup çıkış 0; snapshot `20261123-1629`; notlar dokuz başlık; kayıt: sürüm 41150, etkinlik adı, `data/app` 16; duruş yok; bağlam PROJECT_LOG §11 |
 | 5 · O4 | Sıcak noktalar ve geçitler | `ONT5` → `CMP5` → `LDG5` → `GATE5`: F10.1-06, -07, ledger `IMPL-97`; tahmin ≈ 170k | 5 · O3b | done | `Window 5 O4: hot spots and gates for Faz10.1` (`git log --grep '^Window 5 O4:'`); Ontology 455 satır, LF, NUL 2, 7 kontrol baytı aynı sırada (`:315`–`:320`); `EV-46`–`EV-49`; ledger 663 satır, hepsi CRLF, `:111` `verified`, `IMPL-97`; `GATE5` tabanda (`READY`, baş `Faz10.1`); iki IMPL96 snapshot bayt-aynı; bağlam PROJECT_LOG §11 |
 | 5 · O5 | Son inceleme ve kapanış | `REV-6` ∥ `SEC-E` → `FIX5` → `GATE5` → `C5` → FF (onay) → `RID` → push (onay) → `LSR`, `DEL5`; tahmin ≈ 210k | 5 · O4 | done | `Window 5 O5: final review and closing for Faz10.1` (`git log --grep '^Window 5 O5:'`); `REV-6` P0 0, P1 0, P2 0, P3 2; `SEC-E` P0 0, P1 0, P2 1, P3 0; `FIX5` notlarda iki yer ve günlükte altı maske; `GATE5` tabanda; FF ve push bu commit'ten sonra |
-| 6 | Sonraki Step 4 dilimleri | `Faz10.2`–`Faz10.4` notlarla; dilimi `6 · O1` seçer (§9.2 karar 1, 6, 7); `Faz10.5` en son | Pencere 5 | in_progress | `6 · O0` bitti; envanter §9.4; sıradaki iş `6 · O1` |
+| 6 | Sonraki Step 4 dilimleri | `Faz10.2`–`Faz10.4` bu pencerede (§9.5); `Faz10.5` en son | Pencere 5 | in_progress | `6 · O1` bitti; plan §9.5; sıradaki iş `6 · O2a` |
 | 6 · O0 | Keşif | Açılış, yayın (a), dört depo, taban; notlar, ledger `:111`–`:115`, Index, `Faz10.2`–`Faz10.4` kabul ve cihaz adımları; envanter §9.4 | Pencere 5 | done | `Window 6 O0: discovery for the next Step 4 slices` (`git log --grep '^Window 6 O0:'`); yayın (a), `origin/main..HEAD` 9; dört depo 200; taban tuttu; birleşim hayır |
-| 6 · O1 | Plan | Dilim, aşama tablosu, karar 6 ve 7, 41140 duruşu; kullanıcı onayı. Plan metni bu satırda yok | 6 · O0 | pending | Girdi §9.4 `W6F16`. `O0` plan yazmadı |
-| 6+ | K7 = (a) Step 4 dilimleri | `6 · O1` planından sonraki kuyruk; `Faz10.5` en son (§9.2 karar 1) | Pencere 6 | pending | İlk `pending` bu satır değil; `6 · O1` |
+| 6 · O1 | Plan | Dilim `Faz10.2`–`Faz10.4`; karar 6 Index iki satır; karar 7 beş kural; 41140 kapıda durur | 6 · O0 | done | `Window 6 O1: plan for Faz10.2 through Faz10.4` (`git log --grep '^Window 6 O1:'`); onay 2026-11-24, form, dört öneri |
+| 6 · O2a | Kontrat, ortak ve Faz10.2 | `CT6a`: karar 6, karar 7, 41140, cihaz penceresi, Faz10.2 VAL; tahmin ≈ 210k | 6 · O1 | pending | Telefon yok. Index yazılmaz |
+| 6 · O2b | Kontrat, Faz10.3 ve Faz10.4 | `CT6b`; tahmin ≈ 210k | 6 · O2a | pending | Telefon yok |
+| 6 · O3a | Index sırası | `IDX6`: yalnız `:165` ve `:192`; tahmin ≈ 140k | 6 · O2b | pending | Cihazdan önce. Audit ve alt plan yazılmaz |
+| 6 · O3b | Faz10.2 host | `H2`: `setmode.sh` F10.2-05 ve F10.2-06; tahmin ≈ 170k | 6 · O3a | pending | Telefon yok. F10.2-01 notu `W6F08` |
+| 6 · O3f | Faz10.3 host | `H3`: temizlik betiği, fixture, iki belge; tahmin ≈ 210k | 6 · O3b | pending | Modül ağacı durur. Telefon yok |
+| 6 · O3c | Faz10.2, değişmemiş v2.2 | `DEV2A`: F10.2-02, -03, -04; tahmin ≈ 170k | 6 · O3f | pending | İlk cihaz penceresi. Kurulum ve reboot kullanıcıda |
+| 6 · O3d | Faz10.2, düzenli paket | `DEV2B`: zip kapısı, kurulum, beş mod; tahmin ≈ 190k | 6 · O3c | pending | Pencere `O3e` kapanana kadar açık kalır |
+| 6 · O3e | Faz10.2, kalan modlar | `DEV2C`: dört mod, `50mp`, reboot, diff; tahmin ≈ 190k | 6 · O3d | pending | Bu kapanış `Faz10.2` penceresini kapatır |
+| 6 · O3g | Faz10.3 cihaz | `DEV3`: F10.3-01 ve yazım; tahmin ≈ 170k | 6 · O3e | pending | Üçlü farkı duruştur |
+| 6 · O3h | Faz10.4 kağıt | `H4`: F10.4-02..09 ve -13; tahmin ≈ 230k | 6 · O3g | pending | Zip md5 kayıtlı. Telefon yok |
+| 6 · O3i | Faz10.4 telefon | `DEV4`: F10.4-10'dan sonrası; tahmin ≈ 210k | kapı açık ve `F10.2-04` | blocked | 41140 kapısı kapalı. İlk `pending` bu satır değil |
+| 6 · O4 | Sıcak noktalar ve geçitler | `LDG6` → `GATE6`; biten dilimler; tahmin ≈ 190k | 6 · O3h | pending | `:114` telefon yarısı bitmeden `planned` kalır |
+| 6 · O5 | Son inceleme ve kapanış | `REV-7` ∥ `SEC-F` → `FIX6` → `GATE6` → `C6` → FF (onay) → push (onay); tahmin ≈ 210k | 6 · O4 | pending | FF ve push ayrı onay. Kapalı `O3i` `Faz10.4`'ü kapatmaz |
+| 6+ | K7 = (a) Step 4 dilimleri | `6 · O1` planından sonraki kuyruk; `Faz10.5` en son (§9.2 karar 1) | Pencere 6 | pending | İlk `pending` bu satır değil; `6 · O2a`. `6 · O3i` `blocked` |
 
 Her faz §0'daki aşamalarla yürür; bir fazın aşama satırları o fazın `O1` planında eklenir. Pencere 3'ün `O0` ve `O1` satırları 2026-11-15'te bütçe kuralıyla, `O2a`–`O5` satırları aynı gün `3 · O1` planıyla (§7.2) eklendi (§0 adım 9). Pencere 5'in `5`, `5 · O0` ve `5 · O1` satırları 2026-11-19'da `5 · O0` kapanışında eklendi; `5+` satırı `6+` oldu. `5 · O2`–`5 · O5` satırları aynı gün `5 · O1` planıyla (§9.2) eklendi.
 
-Pencere 6'nın `6`, `6 · O0` ve `6 · O1` satırları 2026-11-24'te `6 · O0` kapanışında eklendi. `6 · O1` yalnız sıradaki `pending` işaretidir; planı yoktur. `6+` durur.
+Pencere 6'nın `6`, `6 · O0` ve `6 · O1` satırları 2026-11-24'te `6 · O0` kapanışında eklendi. `6 · O2a`–`6 · O5` satırları aynı gün `6 · O1` planıyla (§9.5) eklendi. Koşu sırası `O2a`, `O2b`, `O3a`, `O3b`, `O3f`, `O3c`, `O3d`, `O3e`, `O3g`, `O3h`, `O4`, `O5`'tir. `6 · O3i` `blocked` durur. İlk `pending` `6 · O2a`'dır. `6+` durur.
 
 ## 2. Kararlar (2026-11-13)
 
@@ -121,6 +134,8 @@ Pencere 6'nın `6`, `6 · O0` ve `6 · O1` satırları 2026-11-24'te `6 · O0` k
 - **Adlandırma, Pencere 4 görevleri (2026-11-17, §8.2):** `CT4` (kontrat), `cov-a`–`cov-d`, `rdy-a` (`Faz10.1`–`10.5`), `sec-a` (reviewer çalışmaları; S1 etiketleri), `PAT4` (desen taraması), `FND-a`, `FND-b`, `AUD-D1`–`AUD-D3`, `AUD-W`, `GATE4`, `REV-5`, `SEC-D`, `FIX4`, `DEL4` (`FF`, `RID`, `PUSH`, `LSR` Ek A.5 anlamında); faz kapanış commit'i `C4`. Olgu kimlikleri `W4O1OPN`, `W4O1P01`, `W4O1P02`. Reviewer'ın geçici bulgu kimliği `<çalışma>-NN` (ör. `cov-a-01`); kalıcısı `AUDIT-FIX-58`'den (`4 · O2`). `4 · O2` (§8.3, Ek A.8) ekledi: olgu kimlikleri `W4O2OPN`, `W4O2P01` (`PAT4` kalibrasyonu), `W4O2P02` (çalışma baytları); desen kimlikleri `PAT4-S1`–`S8`, `PAT4-R1`–`R6`; `PAT4`'ün geçici kimliği `PAT4-<desen>-NN`.
 - **Adlandırma, Pencere 5 (2026-11-19, §9.1):** olgu kimlikleri `W5OPN`, `W5F01`–`W5F30`; `S1`–`S3` scout adları (S1 kuyruk, bulgular ve Audit §14; S2 `Faz10.1`; S3 bağımlılık haritası). Görev kimliklerini ve faz kapanış commit'inin adını `5 · O1` seçer.
 - **Adlandırma, Pencere 5 görevleri (2026-11-19, §9.2):** `CT5` (kontrat), `PRB-W` (prob yazarı), `PRB-R`, `PRB-S` (prob incelemeleri), `PRB-F` (düzeltme), `HV5` (host doğrulaması), `DEV5` (cihaz penceresi), `NTS-W` (not yazarı), `ONT5`, `CMP5`, `LDG5` (sıcak noktalar), `GATE5`, `REV-6`, `SEC-E`, `FIX5`, `DEL5` (`FF`, `RID`, `PUSH`, `LSR` Ek A.5 anlamında); faz kapanış commit'i `C5`. Olgu kimliği `W5O1OPN`; `S4`, `S5` scout adları (S4 `Faz10.1` alt planı, S5 Audit §12–§14). `Faz10.1`'in ledger kaydı `IMPL-97`. `5 · O2` (§9.3) ekledi: olgu kimliği `W5O2OPN`; `S6`–`S8` scout adları (S6 öngörüler, S7 not tüketicileri, S8 host gelenekleri); görev blokları Ek A.9.1–A.9.6.
+- **Adlandırma, Pencere 6 görevleri (2026-11-24, §9.5):** `CT6a` ve `CT6b` kontratı yazar. `IDX6` yalnız Index `:165` ve `:192`. `H2` yalnız `setmode.sh`. `H3` temizlik betiği ve iki belge. `H4` Faz10.4 kağıt işi. `DEV2A`, `DEV2B`, `DEV2C` Faz10.2 cihaz pencereleri. `DEV3` Faz10.3 cihazı. `DEV4` Faz10.4 telefon yarısı, kapı kapalı. `LDG6`, `GATE6`, `REV-7`, `SEC-F`, `FIX6`, `DEL6`. `FF`, `RID`, `PUSH`, `LSR` Ek A.5 anlamında kalır. Faz kapanışı `C6`. Olgu kimliği `W6O1OPN`.
+- **Ledger numaraları, Pencere 6:** bittiğinde `IMPL-98` `Faz10.2`, `IMPL-99` `Faz10.3`, `IMPL-100` `Faz10.4` (telefon yarısı da biterse). `6 · O1` ledger satırı yazmaz.
 
 **Geçitler** (fazın belirttiği aşamada bir kez, orkestratör; Pencere 2'de `O4`, düzeltme olursa `O5`'te yeniden):
 - `py -3 C:/Users/ahmet/.claude/plugins/cache/claudeqb/claudeqb/0.2.1/skills/claudeqb/scripts/validate_planner_docs.py --root . --mode all` → çıkış 0, `error_count=0`, `warning_count=1` (`step4_has_nonblocking_warnings=P2:6,P3:49`), `audit_status=PASS_WITH_WARNINGS`, `p0_findings=0`, `p1_findings=0`, `subplan_count=47`, `index_reference_count=47`, `phase_folder_count=10`, `secret_findings=0` (12. denetim tabanı, `4 · O4` `GATE4`, 2026-11-19, S3-32; önce koşu 21'in `P2:1,P3:9`'u). `step2`, `step1`, `step3-preflight` `--strict`: bulgu yok, çıkış 0. `--mode step3` çıkış 0; `--strict` ile yalnız aynı uyarının `strict_warning`'i, çıkış 1. Kimlik taraması (Ek A.5) PASS, `prose_mentions=28`.
@@ -1133,6 +1148,107 @@ Kapsam: 32 S3 maddesinin hepsi; eski §13 tablosunun 13 kimliği (açık P2 1, a
 | W6F14 | `Faz10.3` cihaz | Kabul: yedek, doğrulanmış yazım ya da geri yükleme; resim boyutu, `sed -i` ve `.agc` yok. Cihaz: tek onay ve kullanıcının yeniden açması. Kurulum yok. §10'da tek pencere cümlesi yok (`-71`). | `Faz10.3:101-117`, `:163` |
 | W6F15 | `Faz10.4` cihaz | Kabul: `50mp` yüzeyden gider, üç tile, aynı imza, uzun basış. Telefon yarısı `F10.2-04` sonrası. Dört host yazımı onayda yok (`-80`). Test paketi bütün ağaçtan derlenir (`-70`). | `Faz10.4:133-151`, `:206-214` |
 | W6F16 | `O1` açıkları | (1) dilim 10.2–10.4, 10.5 en son. (2) karar 6, Index `:165` ve `:192`. (3) karar 7: `-69`, `-70`, `-78`, `-80`, `W5F22`. (4) 41140 duruşu. (5) F10.3-01 canlı üçlü. (6) oturumlar ve onay. (7) Audit yazılmaz. | W6F05–W6F15; §9.2 karar 1, 6, 7 |
+
+### 9.5 Aşama ve görev planı (`6 · O1`, 2026-11-24)
+
+**Onay:** kullanıcı, 2026-11-24 (form). Dört soru, dördünde de öneri. Onay plan metninin yazılması içindir. Uygulama, FF ve push bu onayda yoktur.
+
+**`W6O1OPN` (açılış, 2026-11-24T07:15Z):** dal `integrate/impl-96`, ağaç temiz, 104 commit. Uç `Window 6 O0: discovery for the next Step 4 slices` (`--grep '^Window 6 O0:'` tek commit). Etiket yok. 359 izlenen dosya. §1'de `6 · O0` `done`, ilk `pending` `6 · O1` idi.
+
+- **Yayın (a):** `origin/main` = `main` = `77b5ded`. `origin/main..HEAD` = 10. `ls-remote` üç ref = `77b5ded`.
+- **Depolar:** HTTP 200. Görünürlük 07:15:32Z–07:15:35Z: `ishtar_cam_modes` ve `ishtar` özel; `android_local_manifests` ve `android_device_xiaomi_ishtar` açık. Silme yok.
+- **Taban:** `step1`, `step2`, `step3-preflight` `--strict` çıkış 0. `all` çıkış 0, yalnız `P2:6,P3:49`; P0 0, P1 0; 47/47/10. `step3` 0, `--strict` 1. `step4 --strict` 1, `READY`. V3 PASS, sha256 `407fb9be…`. Kimlik PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`).
+- **Snapshot:** `Main-Planing.md` `6790b6ae…`. Ledger 663 satır, hepsi CRLF. Audit 635, LF. Ontology 455, LF, NUL 2. Comprehension 180, LF. İki IMPL96 özeti `1ac46226…` ve `dbbf5b4f…`. `Faz10.1` probe `bbf29b22…`.
+- **Ledger:** `:111` `verified`, `IMPL-97`. `:112`–`:115` `planned`.
+- **Girdi:** §9.4. Scout yok. Adb yok. Audit, Index, alt plan ve `Main-Planing.md` yazılmadı.
+
+**Dilim:** `Faz10.2`, `Faz10.3` ve `Faz10.4`. `Faz10.5` bu dilimde yoktur. On üç aşama vardır. Her biri ayrı oturumdur. `O2a`+`O2b` yaklaşık 420k tutar. Birleşim yoktur.
+
+**Koşu sırası:** `O2a` → `O2b` → `O3a` → `O3b` → `O3f` → `O3c` → `O3d` → `O3e` → `O3g` → `O3h` → `O4` → `O5`. `O3i` bu zincirin dışındadır ve `blocked` kalır. Harf sırası koşu sırası değildir: `O3f`, `O3c`'den önce koşar.
+
+**Tahmin:** açılış yaklaşık 90k. Yazım turu yaklaşık 12k. Yürütme turu yaklaşık 10k. `O3h` yaklaşık 230k. Kaynak düzenlemesi 200k'yı geçerse APK derlemesi §0 adım 7 ile bölünür.
+
+| Aşama | Kapsam | Görev | Kapı | Tahmin | Önkoşul |
+|---|---|---|---|---|---|
+| `6 · O2a` | Ortak kurallar ve `Faz10.2` kontratı | `CT6a` | Taban. Telefon yok | ≈ 210k | `6 · O1` |
+| `6 · O2b` | `Faz10.3` ve `Faz10.4` kontratı | `CT6b` | Taban. Telefon yok | ≈ 210k | `6 · O2a` |
+| `6 · O3a` | Index `:165` ve `:192` | `IDX6` | İki satır. Audit yok | ≈ 140k | `6 · O2b` |
+| `6 · O3b` | `setmode.sh`, F10.2-05 ve F10.2-06 | `H2` | F10.2-01 durmaz (`W6F08`) | ≈ 170k | `6 · O3a` |
+| `6 · O3f` | AGC betiği, fixture, iki belge | `H3` | Modül ağacı durur | ≈ 210k | `6 · O3b` |
+| `6 · O3c` | Değişmemiş v2.2 braketi | `DEV2A` | `VAL-102-MANUAL` | ≈ 170k | `6 · O3f` |
+| `6 · O3d` | Zip kapısı, kurulum, beş mod | `DEV2B` | `-70`. Pencere açık kalır | ≈ 190k | `6 · O3c` |
+| `6 · O3e` | Dört mod, `50mp`, reboot, diff | `DEV2C` | `-69`. Pencere kapanır | ≈ 190k | `6 · O3d` |
+| `6 · O3g` | AGC canlı üçlü ve yazım | `DEV3` | F10.3-01 farkta durur | ≈ 170k | `6 · O3e` |
+| `6 · O3h` | Fayans ve WebUI kaynakları | `H4` | Zip md5 kayıtlı. Telefon yok | ≈ 230k | `6 · O3g` |
+| `6 · O3i` | `Faz10.4` telefon yarısı | `DEV4` | 41140 kapısı | ≈ 210k | Kapı açık ve `F10.2-04` |
+| `6 · O4` | Ledger ve geçitler | `LDG6`, `GATE6` | Biten dilimler | ≈ 190k | `6 · O3h` |
+| `6 · O5` | İnceleme, kapanış, yayın | `REV-7`, `SEC-F`, `C6` | FF ve push ayrı onay | ≈ 210k | `6 · O4` |
+
+**Görevler.** Alt ajan doğrulayıcı, test, format ve adb çalıştırmaz. Dönüş bloğu §3'tedir. Cihazda adb yalnız orkestratördedir.
+
+| Kimlik | Aşama | Ajan | İş | Yazma yetkisi | Bağımlı |
+|---|---|---|---|---|---|
+| `CT6a` | `O2a` | orkestratör | Aşağıdaki ortak kurallar ve `Faz10.2` VAL. `H2` için İngilizce görev metni | bu dosya, Ek | `6 · O1` |
+| `CT6b` | `O2b` | orkestratör | `Faz10.3` ve `Faz10.4` VAL. `H3` ve `H4` görev metinleri | bu dosya, Ek | `CT6a` |
+| `IDX6` | `O3a` | orkestratör | `:165` ve `:192` iki satır. 4e ile aynı iki koşul | Index | `CT6b` |
+| `H2` | `O3b` | `task`, sonra `reviewer` | F10.2-05 ve F10.2-06 | `ishtar-cam-modes/setmode.sh` | `IDX6` |
+| `H3` | `O3f` | `task`, sonra `reviewer` | F10.3-02..06. Fixture hostta | betik ve iki belge | `H2` |
+| `DEV2A` | `O3c` | orkestratör | F10.2-02, -03, -04. Kullanıcı kurar ve reboot eder | `snapshots/` | `H3` |
+| `DEV2B` | `O3d` | orkestratör | Zip kapısı, kurulum, `stock` `ln2` `ln4` `ln2s` `ln4s` | `snapshots/` | `DEV2A` |
+| `DEV2C` | `O3e` | orkestratör | `ln2f` `ln4f` `dcgA` `dcgB`, bir `50mp`, reboot, diff | `snapshots/` | `DEV2B` |
+| `DEV3` | `O3g` | orkestratör | F10.3-01, yazım ya da geri yükleme, relaunch | `snapshots/` | `DEV2C` |
+| `H4` | `O3h` | `task`, sonra `reviewer` | F10.4-02..09 ve F10.4-13. Telefon yok | alt planın kağıt yolları | `DEV3` |
+| `DEV4` | `O3i` | orkestratör | F10.4-10'dan sonrası. Kapı açılmadan başlamaz | `snapshots/` ve notlar | kapı |
+| `LDG6` | `O4` | orkestratör | Biten dilimin ledger satırı. `:111` ve `:115` durur | ledger §4 ve §5 | `H4` |
+| `GATE6` | `O4`, `O5` | orkestratör | §3 geçitleri | — | `LDG6` |
+| `REV-7`, `SEC-F` | `O5` | `reviewer`, `security-reviewer` | Pencere 6 diff'i | yalnız taslak | `6 · O4` |
+| `FIX6`, `C6`, `DEL6` | `O5` | orkestratör | Düzeltme, kapanış, depo ölçümü. FF ve push ayrı onay | — | `REV-7`, `SEC-F` |
+
+**Karar 6 (form, öneri):** `6 · O3a` yalnız Index `:165` ve `:192` satırını değiştirir. Eklenen koşul 4e ile aynıdır: aynı anda tek cihaz penceresi; `Faz10.4` telefon yarısı `F10.2-04` kaydından sonra. Destek eylemi (1) bu dilime girmez. Destek eylemi (2) sonraki Step 1'e kalır. Audit, alt plan ve `Main-Planing.md` yazılmaz.
+
+**Karar 7 (form, öneri):** beş kural kontratta durur. `CT6a` onları ölçümden önce yazar. Alt plan metni bu yüzden değişmez.
+
+1. **`-69`.** Bir modda 1080p60 ya da 4K60 düşerse o mod tarihli bir HyperOS 4 sınırı olarak yazılır. `Faz10.2` bu yüzden durmaz. Dilim bu yüzden düşmez. `Faz10.4` sayfa metni, video sonucunu ölçümden önce söylemez.
+2. **`-70` ve `W5F22`.** `Faz10.2` test paketi, modül ağacının yayımlanmış v2.2'ye farkı yalnız `setmode.sh` iken kurulur. `tile-app.apk` md5'si v2.2 kopyasıyla aynı olur. Ölçüm o anda alınır. `Faz10.4` ağaç düzenlemesi, bu zip'in md5'i yazıldıktan sonra başlar. Çıkış `%TEMP%` altındadır. `dist/` ve `docs/release-manifest.md` durur.
+3. **`-78`.** Değişmemiş v2.2 kurulu iken fayansa basılmaz ve karo uygulamasına kök izni verilmez. İlk açılış dört fayans ekleyebilir. Bu ekleme kaydedilir. Eylem düğmesi ve WebUI o pencerede kullanılmaz.
+4. **`-80`.** `Faz10.4` telefon yarısının onayı dört host yazımını adıyla sayar: QS yedeğinin `/data/local/tmp` altına yönlendirilmesi, test zip'inin `adb push`'u, koşullu `settings` geri yazımı, kapanıştaki `rm` temizliği. Onaysız hiçbiri koşmaz. Kapı kapalıyken bu yazımlar da beklemede kalır.
+5. Kurallar kontratın parçasıdır. Bu pencere alt plan dosyasına bu beş kuralı işlemez.
+
+**41140 kapısı (form, öneri):** telefon yarısı alt planın kapısında durur. Kod başka yöneticiye uydurulmaz. Ölçüm 41150 / `v4.3.0-r2` kayıttır. `H4` kağıt işi sürebilir. F10.4-05 çalışma anında sınıfı çözer. Doğrudan `WebUIActivity` yedeği, bir açılış ölçülmeden yazılmaz. Bilinmeyen bileşende çıkış 1 kolu durur. `6 · O3i` kullanıcı kapıyı açmadan başlamaz. `:114` o zamana kadar `planned` kalır. `O4` ve `O5` biten dilimleri kapatır. `Faz10.4`'ü bu yüzden `verified` saymazlar.
+
+**F10.2-01:** `W6F08` duruşu karşılamaz. UVC çalışıyor, ext çalışmıyor, iki dosya `vendor_file`. Üçü de 2026-11-15 ile aynı. `O3b` bunu yazar ve telefonu yeniden ölçmez.
+
+**F10.3-01:** canlı sahip, etiket ve kip `6 · O3g` başında okunur. Sahip ya da etiket W3P04'ten farklıysa oturum durur. `chown` ve `chcon` yoktur. Üçlü uydurulmaz. Bu, alt planın kendi duruşudur.
+
+**Cihaz pencereleri:** aynı anda biri açıktır. `O3c` kendi penceresini açar ve kapatır. `O3d` ile `O3e` tek penceredir. `pre-edit` anından `post-reboot` anına kadar başka plan telefonu açmaz. `O3g` ancak `O3e` kapanınca başlar. `O3i` ancak kapı açıksa, `F10.2-04` kayıtlıysa ve pencere boşsa başlar.
+
+**`H2` sınırı:** yalnız `setmode.sh`. İstemci sağlayıcılardan önce durur. Sağlayıcılar istemciden önce başlar. Başlatılanlar `vendor.camera-provider` ve `vendor.camera-provider-2-7-ext-uvc` olur. Ext başlatılmaz. `50mp` ret kolu mod dosyasından önce çıkar. `halpatch.sh` ve HAL md5 sabitleri durur.
+
+**`H3` yolları:** `scripts/agc-trap-clean.sh`, `docs/phase3-preconditions.md`, `docs/agc-12mp-configuration.md`. `sed -i` yoktur. `.agc` içe aktarma yoktur. Resim boyutu ve pin girişi yazılmaz. Modül ağacına dokunulmaz.
+
+**Zip:** `py -3 scripts/build-release.py` yalnız `--out` ve `--manifest` ile, ikisi de depo dışında. Bayraksız koşu yoktur. `O3d` bu kurulumu ilk iş olarak yapar. O anda ağaçta `Faz10.4` düzenlemesi yoktur.
+
+**Sıcak nokta:** `O4` biten dilimi yazar. `Faz10.2` kabulü tutarsa `:112` ve `IMPL-98`. `Faz10.3` kabulü tutarsa `:113` ve `IMPL-99`. Telefon yarısı bitmezse `:114` `planned` kalır ve `IMPL-100` yazılmaz. `:111` ve `:115` durur. Ontology bu dilimde F10.2-05 için yeniden yazılmaz. Alt plan, yeniden başlatma sırasını betikte arar.
+
+**Kontrat onay kapısı değildir.** `4 · O2` ve `5 · O2` emsali. `O2a` ve `O2b` yeni plan onayı sormaz. Cihaz kurulumu, reboot, deklanşör, video, AGC yazımı ve `Faz10.4` telefon yarısı kendi oturumunda sorulur.
+
+**Kapanış başlıkları:**
+
+- `Window 6 O2a: contract for Faz10.2`
+- `Window 6 O2b: contract for Faz10.3 and Faz10.4`
+- `Window 6 O3a: Index order for the device window`
+- `Window 6 O3b: setmode retarget for Faz10.2`
+- `Window 6 O3f: host cleanup script for Faz10.3`
+- `Window 6 O3c: unchanged v2.2 bracket for Faz10.2`
+- `Window 6 O3d: edited package and first modes for Faz10.2`
+- `Window 6 O3e: remaining modes for Faz10.2`
+- `Window 6 O3g: AGC cleanup bracket for Faz10.3`
+- `Window 6 O3h: tile and WebUI sources for Faz10.4`
+- `Window 6 O3i: phone half for Faz10.4`
+- `Window 6 O4: hot spots and gates for the finished slices`
+- `Window 6 O5: final review and closing for Window 6`
+
+FF ve push yalnız `6 · O5`'te, `C6`'dan sonra, ayrı onayladır.
 
 ## 10. Kapsam dışı, bildirilen bulgular (dokunulmadı)
 
