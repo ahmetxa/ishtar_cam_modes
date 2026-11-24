@@ -225,20 +225,20 @@ Aşağıdaki her şey (2026-09-20 ölçümü, kanonik yapılandırma, son ölç�
 1. DEV §4 (2026-09-20): Kullanıcıya göre MIUI ve AOSPA'nın kerneli "has been upstreamed by third parties". K3 ile 2026-11-13'te düştü: telefon artık 5.15.215 kernelli HyperOS 4'te (§2.3).
 2. **Çelişki (giderildi):** DEV §7 "An Android 16 build ships a different binary, so the table does not carry over" diyordu; oysa IMPL-92 (L:102, L:521) pinlenmiş A16 HAL'inin md5'ini stok korumayla eşit ölçmüştü. Cümle yerinde bırakıldı; 2026-11-13'te DEV §10'a düzeltme notu eklendi (`03b0898`). Android 16 derlemesi bırakıldığı için konu kapandı.
 
-### 2.6 Bu oturumun durumu (Pencere 6 · O3h, 2026-11-24)
+### 2.6 Bu oturumun durumu (Pencere 6 · O4, 2026-11-24)
 
-- **Genel durum:** Pencere 6 · O3h (`H4`) bitti. Kapanış `Window 6 O3h: tile and WebUI sources for Faz10.4` (§11). Kağıt yolları yazıldı. `H4-R` P0 0, P1 0, P2 0. F10.4-09 geçici paketi depo dışındadır. Telefon yok. `O4` başlamadı.
-- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 114 commit, uç `Window 6 O3g:`. Etiket yok. 367 dosya. Yayın durum (a): `main` = `origin/main` = `77b5ded`, `origin/main..HEAD` = 20. `ls-remote` üç ref = `77b5ded`.
-- **Depolar:** HTTP 200, 2026-11-24T18:32:29Z–18:32:32Z. `ishtar_cam_modes` açık (`updated_at` 08:09:56Z). `ishtar` özel. `android_device_xiaomi_ishtar` ve `android_local_manifests` açık. Silme yok. Görünürlük değişmedi.
-- **Telefon:** bu oturum okumadı ve yazmadı. `adb` yok. Son kayıt `6 · O3g` §11'dedir.
-- **Kağıt:** F10.4-02..08 ve F10.4-13. `FullResTile.java` silindi. `*)` kolu `exit 1`. `enableEdgeToEdge(true)` duruyor. `setmode.sh` bayt-aynı, md5 `ffcd267ee87227e560cc35245671547b`.
-- **Derleme:** sertifika SHA-256 `51d1eb54b3b6f45c1ea0b7d3e009fbe5aeb184759fcbab6ef9778df02e69063f`, eski APK ile aynı. Anahtar yolu `ishtar-cam-modes/tile-app/debug.keystore`. Parola yazılmadı. Yeni anahtar yok. Geçici zip md5 `c76bb5aa8733f1ce05b6fe749ac98ee4`. `dist/` ve `docs/release-manifest.md` durdu. `git status` apk, zip ya da anahtar göstermedi.
-- **Taban:** açılış tabanı tuttu. `all` yalnız `P2:6,P3:49`. `step4 --strict` çıkış 1, `READY`, baş `Faz10.1`. V3 PASS, sha256 `05e2f570…`. Ayrıntı §11.
-- **Ledger:** `:113` ve `:114` `planned`. Satır yazılmadı. `:111` `verified`. `:112` ve `:115` `planned`.
-- **Sıcak noktalar:** Ontology 455 satır, LF, NUL 2. Comprehension 180 satır, LF. Ledger 663 satır, hepsi CRLF. Index 443 satır, LF. `:165` 703 bayt. İki IMPL96 sha256 aynı. `Main-Planing.md` `6790b6ae…`. Bu oturum onları yazmadı.
+- **Genel durum:** Pencere 6 · O4 (`LDG6`, `GATE6`) bitti. Kapanış `Window 6 O4: hot spots and gates for the finished slices` (§11). `Faz10.3` kabulü tuttu: `:113` `verified`, `IMPL-99`. `Faz10.2` kabulü tutmadı: `:112` `planned`, `IMPL-98` yok. `:114` `planned`, `IMPL-100` yok. `O5` başlamadı.
+- **Açılış:** dal `integrate/impl-96`, ağaç temiz, 115 commit, uç `Window 6 O3h:`. Etiket yok. 367 dosya. Yayın durum (a): `main` = `origin/main` = `77b5ded`, `origin/main..HEAD` = 21. `ls-remote` üç ref = `77b5ded`.
+- **Depolar:** HTTP 200, 2026-11-24T19:17:05Z. `ishtar_cam_modes` açık (`updated_at` 08:09:56Z). `ishtar` özel. `android_device_xiaomi_ishtar` ve `android_local_manifests` açık. Silme yok. Görünürlük değişmedi.
+- **Telefon:** bu oturum okumadı ve yazmadı. `adb` yok. `O3g` boşta telefon izni taşınmadı.
+- **LDG6:** `:113` `verified`, Run ID `IMPL-99`, 10 boru. `IMPL-99`, `IMPL-97` hemen ardından, 7 boru. `:111`, `:112`, `:114` ve `:115` bayt-aynı. İkinci `DEC-33` yok. Ledger 664 satır, hepsi CRLF.
+- **Faz10.2 duruşu:** üç kabul maddesi tutmadı. O3c günlüğü `basliyor`, sensör bind ve `DURDU(HAL)` göstermedi. `mode.file` boştu; `stock` yazılmadı. Dokuz modda 1080p60 ve 4K60 çekilmedi. Kural 1 dilimi düşürmez; maddeyi `verified` yapmaz. Ayrıntı §11.
+- **Taban:** açılış ve ledger sonrası geçitler tabanda. `all` yalnız `P2:6,P3:49`. `step4 --strict` çıkış 1, `READY`, baş `Faz10.1`. V3 PASS, sha256 `7571b4bc…`. Eski pin `05e2f570…` H4 öncesi paketti.
+- **Sıcak noktalar:** Ontology 455 satır, LF, NUL 2. Comprehension 180 satır, LF. Index 443 satır, LF. `:165` 703 bayt. İki IMPL96 sha256 aynı. `Main-Planing.md` `6790b6ae…`. Bu oturum onları yazmadı.
 - **Audit:** açılmadı. `step4` `READY`. Bilinen bayat baş `Faz10.1` sapma değildir.
-- **Yayın:** kapanış commit'i yerel. FF ve push yok. Durum (a) duruyor. `origin/main..HEAD` = 21.
-- **Bekleyen işler ve devam:** Sonraki oturum Pencere 6 · O4 (`NEXT_PROMPT.md`). `LDG6` ve `GATE6`. Bu oturum ledger satırı yazmadı. `O3i` ve `O5` başlamadı.
+- **Betikler:** `setmode.sh`, `halpatch.sh` ve `post-fs-data.sh` bayt-aynı. `HAL_STOCK_MD5` değişmedi.
+- **Yayın:** kapanış commit'i yerel. FF ve push yok. Durum (a) duruyor. `origin/main..HEAD` = 22.
+- **Bekleyen işler ve devam:** Sonraki oturum Pencere 6 · O5 (`NEXT_PROMPT.md`). `REV-7` ve `SEC-F`. `Faz10.2` `verified` yazılmaz. `O3i` ve `IMPL-100` yok.
 
 ## 3. Kronoloji
 
@@ -1598,3 +1598,20 @@ Ek not: `docs/pre-rental-plan.md`'deki "Step 1–4" o planın kendi sırasıdır
 - **Bağlam:** omp sayacı yoktu. Aşama bölünmedi.
 - **Doğrulama:** `setmode.sh` ve `halpatch.sh` farkı boş. Kapanış kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`). Ledger satırı yazılmadı.
 - **Kapanış:** `Window 6 O3h: tile and WebUI sources for Faz10.4` (yerel). FF yok. Push yok. Sonraki oturum: Pencere 6 · O4.
+
+**2026-11-24: Pencere 6 · O4 (Grok).** Kapsam: `LDG6` ve `GATE6`. Ledger kaydı yalnız `IMPL-99`. Alt plan, Index, Audit, `Main-Planing.md`, Ontology, Comprehension ve üç kabuk betiği durdu.
+
+- **Açılış:** 2026-11-24T19:15:20Z. Dal `integrate/impl-96`, ağaç temiz, 115 commit, uç `Window 6 O3h: tile and WebUI sources for Faz10.4`. Etiket yok. 367 dosya. Yayın durum (a): `main` = `origin/main` = `77b5ded`, `origin/main..HEAD` = 21. `ls-remote` üç ref = `77b5ded`. Dalda upstream görünmüyor.
+- **Depolar:** HTTP 200, 2026-11-24T19:17:05Z. `ishtar_cam_modes` açık (`updated_at` 2026-11-24T08:09:56Z). `ishtar` özel (`updated_at` 2026-09-10T10:17:13Z). `android_device_xiaomi_ishtar` açık (`updated_at` 2026-09-11T12:33:38Z). `android_local_manifests` açık (`updated_at` 2026-09-11T12:33:36Z). Silme yok. Görünürlük değişmedi.
+- **Kimlik, açılış:** PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`).
+- **Kabul:** `Faz10.3` on beş madde tuttu. `Faz10.2` tutmadı. `Faz10.4` telefon yarısı kapalı. `:114` `planned`.
+- **Faz10.2 duruşu:** (1) Ölçüt, günlükte sensör bind ve `DURDU(HAL)` çıkışı ister. `O3c` günlük süzgeci `basliyor`, sensör bind ve `DURDU(HAL)` göstermedi. Smoke `post-v22` sensör bind sayısı 1, HAL tanınmadı, bind sayısı 0, `HAL_STOCK_MD5` değişmedi. Sonuç snapshot'ta; günlük satırları yok. (2) Ölçüt `mode.file` için `stock` ister. Ölçülen dosya boştu. Boş, `stock` sayılmaz. `VAL-102-BRACKET` de `stock` bekliyordu. (3) Dokuz sensör modunda 1080p60 ve 4K60 çekilmedi; telefon boştaydı. Kayıt yok. Kural 1 (`-69`) düşen bir kaydı tarihli sınır yapar; çekilmemiş kaydı `verified` yapmaz. Bu yüzden `:112` `planned` kaldı. `IMPL-98` yazılmadı.
+- **Faz10.2'de tutanlar, satır yazılmadan:** pre-v22 boş `module.version` ve `mode.file`. `dist/` md5 `e9578957…` kurulumdan önce REL ile aynı. `customize.sh` HyperOS HAL'de durmadı. Geçici paket md5 `19a4304c…`. Canlı `setmode.sh` md5 host ile aynı. H2: istemci sağlayıcılardan önce durur; başlayanlar `vendor.camera-provider` ve `vendor.camera-provider-2-7-ext-uvc`; ext durur, başlamaz; `50mp` uyuşmazlığı mod dosyasından ve `lock_acquire`'dan önce çıkar. H2-R P0 0, P1 0, P2 0, P3 0. Dokuz moddan sonra sağlayıcı ve UVC çalışır, ext durur, `cameraserver` çalışır. Dokuz blob: stok `9e4d0fe1…`, ln2 `8dbc3f52…`, ln4 `fd959e19…`, ln2s `2a65a521…`, ln4s `4b7eb29d…`, ln2f `bf36d1df…`, ln4f `acae87e3…`, dcgA `d6f72a6d…`, dcgB `ee73da4e…`, boyut 1062250, bind 1. `50mp` çıkış 1, mod dosyası `dcgB` kaldı, md5 `374d4bf0…`. PID değişmedi (sağlayıcı 11770, UVC 11774, `cameraserver` 11795). Reboot `dcgB` tuttu. Snapshot `snapshots/20261124-1625__Faz10.2__pre-edit.txt` ve `snapshots/20261124-1739__Faz10.2__post-reboot.txt`. Eski snapshot bayt-aynı. Karşılaştırılan fark dört satır. Tercih yazımı yok. HAL her geçişte stok yapılamadı; betik uyardı ve sürdü. `HAL_STOCK_MD5` değişmedi. ln2f, ln4f ve dcgB stok-video notu basar; not kaydı karşılamaz.
+- **LDG6:** `:113` `verified`, Run ID `IMPL-99`. Yol, snapshot kimliği `SNAP-2026-11-16-SUBPLANS` ve Superseded By aynı. Blocker `-`. Güncelleme `2026-11-24`. 10 boru. `IMPL-99`, `IMPL-97` hemen ardından, bölüm 6'ya bitişik, 7 boru. `:111`, `:112`, `:114` ve `:115` bayt-aynı. `IMPL-98` ve `IMPL-100` yok. İkinci `DEC-33` yok. 664 satır, 664 CRLF, yalnız LF 0, NUL 0.
+- **IMPL-99 özeti:** armed 10 sonra 0. Sahip `u0_a478` ve etiket `u:object_r:app_data_file:s0:c222,c257,c512,c768` W3P04 ile aynı. Kip korundu, `0660` dayatılmadı. Geri yükleme kolu çalışmadı. `pref_camera_picturesize_back_key` yazılmadı. `.agc` içe aktarılmadı. Üç snapshot adı ledger'da.
+- **GATE6:** `step1`, `step2`, `step3-preflight` `--strict` çıkış 0. `all` çıkış 0, yalnız `P2:6,P3:49`; P0 0, P1 0; 47/47/10. `step3` 0, `--strict` 1, yalnız `strict_warning`. `step4 --strict` 1, `READY`, baş `Faz10.1`. V3 PASS, iki derleme sha256 `7571b4bc112d0a6c3be1aca3bec2c653898eb61a75656432b7a6db5e7ef261e5`. Bu özet H4 paketinin özetidir. Eski pin `05e2f570…` H4 öncesi paketti. Sapma sayılmadı.
+- **Audit:** yazılmadı. Kuyruk başı `Faz10.1`. Ledger `:111` `verified`. Doğrulayıcıya yeni uyarı düşmedi.
+- **Betikler:** `setmode.sh` md5 `ffcd267ee87227e560cc35245671547b`. `halpatch.sh` md5 `874d7c2b0abb4e05916690d9599f77ed`. `post-fs-data.sh` md5 `7235687314cf06639afc95210e877682`. Üçü de bayt-aynı.
+- **Bağlam:** omp sayacı yoktu. Aşama bölünmedi.
+- **Doğrulama:** kapanış kimlik taraması PASS (`value_lines=6`, `NOT_REDACTED=0`, `LUHN15=0`, `prose_mentions=32`).
+- **Kapanış:** `Window 6 O4: hot spots and gates for the finished slices` (yerel). FF yok. Push yok. Sonraki oturum: Pencere 6 · O5.
