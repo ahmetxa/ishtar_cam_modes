@@ -29,6 +29,38 @@ mounted() {
   grep -q " /odm/lib64/camera/$BIN " /proc/1/mountinfo 2>/dev/null
 }
 
+CAMX_ODM=/odm/etc/camera/camxoverridesettings.txt
+CAMX_VND=/vendor/etc/camera/camxoverridesettings.txt
+CAMX_STOCK=$MODDIR/active/camxoverridesettings.stock.txt
+CAMX_ACT=$MODDIR/active/camxoverridesettings.txt
+
+camx_apply() {
+  [ -f "$CAMX_ODM" ] || return 0
+  if ! grep -q " $CAMX_ODM " /proc/1/mountinfo 2>/dev/null; then
+    mkdir -p "$MODDIR/active" 2>/dev/null || return 0
+    cat "$CAMX_ODM" > "$CAMX_STOCK" || return 0
+    cat "$CAMX_STOCK" > "$CAMX_ACT" || return 0
+    chown 0:0 "$CAMX_ACT" 2>/dev/null
+    chmod 0644 "$CAMX_ACT" 2>/dev/null
+    chcon u:object_r:vendor_configs_file:s0 "$CAMX_ACT" 2>/dev/null
+    mount --bind "$CAMX_ACT" "$CAMX_ODM" 2>/dev/null || return 0
+  elif [ ! -f "$CAMX_STOCK" ]; then
+    return 0
+  fi
+  if [ -f "$CAMX_VND" ] && ! grep -q " $CAMX_VND " /proc/1/mountinfo 2>/dev/null; then
+    mount --bind "$CAMX_ACT" "$CAMX_VND" 2>/dev/null
+  fi
+  case "$1" in
+    dcgA|dcgB|ln2f|ln4f|ln2|ln4)
+      sed 's/^setAutoHDRMode=1/setAutoHDRMode=0/; s/^perFrameSensorMode=TRUE/perFrameSensorMode=FALSE/; s/^EnableSeamlessStgCapture=1/EnableSeamlessStgCapture=0/; s/^EnableSHDRWithOfflineIFE=1/EnableSHDRWithOfflineIFE=0/' "$CAMX_STOCK" > "$CAMX_ACT" ;;
+    *)
+      cat "$CAMX_STOCK" > "$CAMX_ACT" ;;
+  esac
+  chown 0:0 "$CAMX_ACT" 2>/dev/null
+  chmod 0644 "$CAMX_ACT" 2>/dev/null
+  chcon u:object_r:vendor_configs_file:s0 "$CAMX_ACT" 2>/dev/null
+}
+
 # Kamera oturumu tutabilecek uygulamalar. Mod degisiminden ONCE kapatilirlar.
 #   com.xiaomi.module.evaluation = 50MP cekebilen modlu OpenCamera
 CAM_APPS="org.codeaurora.snapcam com.android.camera com.xiaomi.module.evaluation"
@@ -281,6 +313,7 @@ cat "$SRC" > "$ACT" || { echo "HATA: yazilamadi"; exit 1; }
 chown 0:0 "$ACT" 2>/dev/null
 chmod 0644 "$ACT" 2>/dev/null
 chcon u:object_r:vendor_file:s0 "$ACT" 2>/dev/null
+camx_apply "$SENSOR_MODE"
 sync
 
 NEW=$(md5of "$TGT")

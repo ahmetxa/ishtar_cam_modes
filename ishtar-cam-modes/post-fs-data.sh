@@ -76,6 +76,45 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+# CamX SHDR uyumluluk katmani (12-bit modlarda stok kamera cokmesini onler)
+#
+# 12-bit modlar (dcgA/dcgB/ln2f/ln4f/ln2/ln4) normal fotograf modlarini 12-bit
+# (0x2c) yapar, ama SHDR modlari (5/6/18/19) 10-bit (0x2b) kalir. Stok kamera
+# SAT acilisinda EnableSeamlessStgCapture=1 ile SHDR RDI_4 portunu da ayirdigi
+# icin CSID 'in 3 out 4' (-22) hatasiyla saglayiciyi dusurur ve tum boot
+# boyunca kameralari kilitler (FIND-3.4-02 / FIND-3.4-03).
+#
+# Stok camxoverridesettings.txt acilista cihazdan kopyalanir (OTA uyumlu) ve
+# tekil active/ kopyasi hem /odm hem /vendor overlay yoluna bind mount edilir.
+# 10-bit/stok modlarda icerik stokla birebir aynidir; 12-bit modlarda yalnizca
+# 4 SHDR satiri kapatilir.
+# ---------------------------------------------------------------------------
+CAMX_ODM=/odm/etc/camera/camxoverridesettings.txt
+CAMX_VND=/vendor/etc/camera/camxoverridesettings.txt
+CAMX_STOCK=$MODDIR/active/camxoverridesettings.stock.txt
+CAMX_ACT=$MODDIR/active/camxoverridesettings.txt
+
+if [ -f "$CAMX_ODM" ]; then
+  if cat "$CAMX_ODM" > "$CAMX_STOCK"; then
+    case "$SENSOR_MODE" in
+      dcgA|dcgB|ln2f|ln4f|ln2|ln4)
+        sed 's/^setAutoHDRMode=1/setAutoHDRMode=0/; s/^perFrameSensorMode=TRUE/perFrameSensorMode=FALSE/; s/^EnableSeamlessStgCapture=1/EnableSeamlessStgCapture=0/; s/^EnableSHDRWithOfflineIFE=1/EnableSHDRWithOfflineIFE=0/' "$CAMX_STOCK" > "$CAMX_ACT" ;;
+      *)
+        cat "$CAMX_STOCK" > "$CAMX_ACT" ;;
+    esac
+    chown 0:0 "$CAMX_ACT" 2>/dev/null
+    chmod 0644 "$CAMX_ACT" 2>/dev/null
+    chcon u:object_r:vendor_configs_file:s0 "$CAMX_ACT" 2>/dev/null
+    if mount --bind "$CAMX_ACT" "$CAMX_ODM"; then
+      [ -f "$CAMX_VND" ] && mount --bind "$CAMX_ACT" "$CAMX_VND" 2>/dev/null
+      log -t $TAG "OK: camxoverridesettings.txt bind mount kuruldu (mod=$SENSOR_MODE)"
+    else
+      log -t $TAG "UYARI: camxoverridesettings.txt bind mount basarisiz"
+    fi
+  fi
+fi
+
+# ---------------------------------------------------------------------------
 # 50MP HAL katmani
 #
 # camera.qcom.so'nun tamami pakete konmaz; cihazdaki STOK ikili active_hal/

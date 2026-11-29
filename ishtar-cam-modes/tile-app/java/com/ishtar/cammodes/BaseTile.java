@@ -1,6 +1,7 @@
 package com.ishtar.cammodes;
 
 import android.content.ComponentName;
+import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -203,6 +204,17 @@ public abstract class BaseTile extends TileService {
             }
             try {
                 requestListeningState(this, new ComponentName(this, c));
+            } catch (Exception ignored) {
+                // kutucuk Hizli Ayarlar'a eklenmemis olabilir
+            }
+        }
+    }
+
+    /** WebUI mod degisimi veya kok izni sonrasinda tum kutucuklari tazeler. */
+    static void refreshAll(Context ctx) {
+        for (Class<?> c : TILES) {
+            try {
+                requestListeningState(ctx, new ComponentName(ctx, c));
             } catch (Exception ignored) {
                 // kutucuk Hizli Ayarlar'a eklenmemis olabilir
             }
