@@ -52,10 +52,11 @@ camx_apply() {
   fi
   case "$1" in
     dcgA|dcgB|ln2f|ln4f|ln2|ln4)
-      sed 's/^setAutoHDRMode=1/setAutoHDRMode=0/; s/^perFrameSensorMode=TRUE/perFrameSensorMode=FALSE/; s/^EnableSeamlessStgCapture=1/EnableSeamlessStgCapture=0/; s/^EnableSHDRWithOfflineIFE=1/EnableSHDRWithOfflineIFE=0/' "$CAMX_STOCK" > "$CAMX_ACT" ;;
+      sed 's/^setAutoHDRMode=1/setAutoHDRMode=0/; s/^perFrameSensorMode=TRUE/perFrameSensorMode=FALSE/; s/^EnableSeamlessStgCapture=1/EnableSeamlessStgCapture=0/; s/^EnableSHDRWithOfflineIFE=1/EnableSHDRWithOfflineIFE=0/; /^isApertureDebugEnabled=/d' "$CAMX_STOCK" > "$CAMX_ACT" ;;
     *)
-      cat "$CAMX_STOCK" > "$CAMX_ACT" ;;
+      sed '/^isApertureDebugEnabled=/d' "$CAMX_STOCK" > "$CAMX_ACT" ;;
   esac
+  printf '\nisApertureDebugEnabled=TRUE\n' >> "$CAMX_ACT"
   chown 0:0 "$CAMX_ACT" 2>/dev/null
   chmod 0644 "$CAMX_ACT" 2>/dev/null
   chcon u:object_r:vendor_configs_file:s0 "$CAMX_ACT" 2>/dev/null

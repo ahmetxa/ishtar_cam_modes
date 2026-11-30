@@ -76,18 +76,20 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-# CamX SHDR uyumluluk katmani (12-bit modlarda stok kamera cokmesini onler)
-#
-# 12-bit modlar (dcgA/dcgB/ln2f/ln4f/ln2/ln4) normal fotograf modlarini 12-bit
-# (0x2c) yapar, ama SHDR modlari (5/6/18/19) 10-bit (0x2b) kalir. Stok kamera
-# SAT acilisinda EnableSeamlessStgCapture=1 ile SHDR RDI_4 portunu da ayirdigi
-# icin CSID 'in 3 out 4' (-22) hatasiyla saglayiciyi dusurur ve tum boot
-# boyunca kameralari kilitler (FIND-3.4-02 / FIND-3.4-03).
+# CamX uyumluluk katmani:
+#   1) 12-bit modlarda stok kamera SHDR cokmesini onler:
+#      12-bit modlar (dcgA/dcgB/ln2f/ln4f/ln2/ln4) normal fotograf modlarini
+#      12-bit (0x2c) yapar, ama SHDR modlari (5/6/18/19) 10-bit (0x2b) kalir.
+#      Stok kamera SAT acilisinda EnableSeamlessStgCapture=1 ile SHDR RDI_4
+#      portunu da ayirdigi icin CSID 'in 3 out 4' (-22) hatasiyla saglayiciyi
+#      dusurur ve tum boot boyunca kameralari kilitler (FIND-3.4-02 / 03).
+#   2) Tum modlarda isApertureDebugEnabled=TRUE ekler:
+#      CamX ApertureHwManager bu ayar olmadan
+#      persist.vendor.camera.manualApertureFnumber ozelligini hic okumaz.
+#      Ozellik silinince (auto) normal stok otomatik diyafram davranisi surer.
 #
 # Stok camxoverridesettings.txt acilista cihazdan kopyalanir (OTA uyumlu) ve
 # tekil active/ kopyasi hem /odm hem /vendor overlay yoluna bind mount edilir.
-# 10-bit/stok modlarda icerik stokla birebir aynidir; 12-bit modlarda yalnizca
-# 4 SHDR satiri kapatilir.
 # ---------------------------------------------------------------------------
 CAMX_ODM=/odm/etc/camera/camxoverridesettings.txt
 CAMX_VND=/vendor/etc/camera/camxoverridesettings.txt
@@ -98,10 +100,11 @@ if [ -f "$CAMX_ODM" ]; then
   if cat "$CAMX_ODM" > "$CAMX_STOCK"; then
     case "$SENSOR_MODE" in
       dcgA|dcgB|ln2f|ln4f|ln2|ln4)
-        sed 's/^setAutoHDRMode=1/setAutoHDRMode=0/; s/^perFrameSensorMode=TRUE/perFrameSensorMode=FALSE/; s/^EnableSeamlessStgCapture=1/EnableSeamlessStgCapture=0/; s/^EnableSHDRWithOfflineIFE=1/EnableSHDRWithOfflineIFE=0/' "$CAMX_STOCK" > "$CAMX_ACT" ;;
+        sed 's/^setAutoHDRMode=1/setAutoHDRMode=0/; s/^perFrameSensorMode=TRUE/perFrameSensorMode=FALSE/; s/^EnableSeamlessStgCapture=1/EnableSeamlessStgCapture=0/; s/^EnableSHDRWithOfflineIFE=1/EnableSHDRWithOfflineIFE=0/; /^isApertureDebugEnabled=/d' "$CAMX_STOCK" > "$CAMX_ACT" ;;
       *)
-        cat "$CAMX_STOCK" > "$CAMX_ACT" ;;
+        sed '/^isApertureDebugEnabled=/d' "$CAMX_STOCK" > "$CAMX_ACT" ;;
     esac
+    printf '\nisApertureDebugEnabled=TRUE\n' >> "$CAMX_ACT"
     chown 0:0 "$CAMX_ACT" 2>/dev/null
     chmod 0644 "$CAMX_ACT" 2>/dev/null
     chcon u:object_r:vendor_configs_file:s0 "$CAMX_ACT" 2>/dev/null
