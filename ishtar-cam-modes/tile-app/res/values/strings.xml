@@ -5,9 +5,10 @@
   secilir; WebUI'deki dil dugmesi ayni dosyayi yazar.
 -->
 <resources>
-    <string name="app_name">IMX989 Camera Modes</string>
+    <string name="app_name">13 Ultra Camera Tools</string>
     <string name="tile_dcg">DCG</string>
     <string name="tile_ln4">LN4</string>
     <string name="tile_ln2">LN2</string>
+    <string name="tile_aperture">f/4.0</string>
     <string name="no_root">no root access</string>
 </resources>

@@ -1,6 +1,6 @@
 ui_print ""
-ui_print "  ishtar IMX989 Camera Modes  v2.2"
-ui_print "  --------------------------------"
+ui_print "  13 Ultra Camera Tools  v2.2"
+ui_print "  ---------------------------"
 
 DEV=$(getprop ro.product.device)
 DEV2=$(getprop ro.product.vendor.device)
@@ -68,9 +68,9 @@ ui_print "    su -c sh /data/adb/modules/ishtar_cam_modes/setmode.sh 50mp"
 ui_print "  Durum:"
 ui_print "    su -c sh /data/adb/modules/ishtar_cam_modes/setmode.sh"
 ui_print ""
-ui_print "  Hizli Ayarlar kutucuklari (50MP DCG LN4 LN2) ilk acilista"
+ui_print "  Hizli Ayarlar kutucuklari (DCG LN4 LN2 f/4.0) ilk acilista"
 ui_print "  kendiliginden kurulur. Kutucuklarin calismasi icin KernelSU >"
-ui_print "  Superuser listesinden 'IMX989 Camera Modes' uygulamasina kok"
+ui_print "  Superuser listesinden '13 Ultra Camera Tools' uygulamasina kok"
 ui_print "  yetkisi verin. Uygulama cekmecede gorunur kalir; simgesine"
 ui_print "  dokununca modul arayuzu acilir."
 ui_print ""

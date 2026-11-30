@@ -14,11 +14,12 @@
 #   action.sh toggle <mod>   -> mod etkinse stock'a, degilse o moda gecer
 #   action.sh cycle          -> sirala (argumansiz calistirmayla ayni)
 #   action.sh list           -> kullanilabilir modlar (bosluklu)
-#   action.sh info           -> "etkin|mount|md5" tek satir ozet
+#   action.sh info           -> "etkin|mount|md5|dil|hal|diyafram" tek satir ozet
+#   action.sh aperture [get|on|off|toggle] -> f/4.0 manuel diyafram anahtari
 #   action.sh lang           -> arayuz dili: en | tr   (varsayilan en)
 #   action.sh lang <en|tr>   -> dili ayarla
 #   action.sh tiles install  -> kutucuk uygulamasini kur/guncelle
-#   action.sh tiles order    -> uc kutucugu WebUI sirasina diz
+#   action.sh tiles order    -> dort kutucugu WebUI sirasina diz
 #   action.sh tiles status   -> apk / takma ad / kok / kutucuk ozeti
 #
 # Cikis kodu: 0 basarili, 1 hata.
@@ -31,16 +32,49 @@ MODES="stock ln2 ln4 ln2s ln4s ln2f ln4f dcgA dcgB"
 SENSOR_MODES="stock ln2 ln4 ln2s ln4s ln2f ln4f dcgA dcgB"
 DEFAULT_OFF=stock
 PKG=com.ishtar.cammodes
+APERTURE_PROP=persist.vendor.camera.manualApertureFnumber
 
 # HAL durum yardimcilari (hal_state / hal_mounted)
 [ -f "$MODDIR/halpatch.sh" ] && . "$MODDIR/halpatch.sh"
 
 md5of() { md5sum "$1" 2>/dev/null | cut -d' ' -f1; }
 
+resetprop_bin() {
+  for p in "$(command -v resetprop 2>/dev/null)" /data/adb/ksu/bin/resetprop /data/adb/magisk/resetprop; do
+    [ -n "$p" ] && [ -x "$p" ] && { echo "$p"; return 0; }
+  done
+  return 1
+}
+
+aperture_state() {
+  V=$(getprop "$APERTURE_PROP" 2>/dev/null)
+  case "$V" in
+    4|4.0|4.00) echo f4.0 ;;
+    *)          echo auto ;;
+  esac
+}
+
+aperture_set() {
+  case "$1" in
+    f4.0|4.0|on)
+      setprop "$APERTURE_PROP" 4.0 >/dev/null 2>&1 || return 1 ;;
+    auto|off)
+      RP=$(resetprop_bin)
+      if [ -n "$RP" ]; then
+        "$RP" --delete "$APERTURE_PROP" >/dev/null 2>&1 || return 1
+      else
+        setprop "$APERTURE_PROP" "" >/dev/null 2>&1 || return 1
+      fi ;;
+    *)
+      echo "kullanim: action.sh aperture [get|on|off|toggle]" >&2; return 1 ;;
+  esac
+  aperture_state
+}
+
 # Kutucuklarin Hizli Ayarlar'a EKLENME sirasi. "cmd statusbar add-tile"
 # listenin BASINA ekliyor (cihazda olculdu), bu yuzden liste istenen siranin
-# TERSIDIR; sonuc DCG - LN4 - LN2 olur, yani WebUI'deki sirayla ayni.
-TILE_ADD_ORDER="Ln2Tile Ln4Tile DcgTile"
+# TERSIDIR; sonuc DCG - LN4 - LN2 - f/4.0 olur, yani WebUI'deki sirayla ayni.
+TILE_ADD_ORDER="ApertureTile Ln2Tile Ln4Tile DcgTile"
 
 tiles_add()   { for t in $TILE_ADD_ORDER; do cmd statusbar add-tile "$PKG/.$t" >/dev/null 2>&1; done; }
 tiles_order() { for t in $TILE_ADD_ORDER; do cmd statusbar remove-tile "$PKG/.$t" >/dev/null 2>&1; done; tiles_add; }
@@ -172,12 +206,24 @@ case "$1" in
     [ -n "$2" ] || { echo "kullanim: action.sh toggle <mod>" >&2; exit 1; }
     if [ "$(active)" = "$2" ]; then apply "$DEFAULT_OFF"; else apply "$2"; fi ;;
   info)
-    # "mod|mount|md5|dil|hal" -- kutucuk uygulamasi ve WebUI tek cagriyla okur.
-    # 5. alan v2.0'da eklendi; eski okuyucular ilk 4 alani kullanmaya devam eder.
+    # "mod|mount|md5|dil|hal|diyafram" -- kutucuk uygulamasi ve WebUI tek cagriyla okur.
+    # 5. alan v2.0'da, 6. alan diyafram anahtariyla eklendi; eski okuyucular
+    # ilk alanlari kullanmaya devam eder.
     if mounted; then M=aktif; else M=yok; fi
     L=$(cat "$MODDIR/lang" 2>/dev/null); case "$L" in tr|en) ;; *) L=en ;; esac
     if command -v hal_state >/dev/null 2>&1; then H=$(hal_state); else H=yok; fi
-    printf '%s|%s|%s|%s|%s\n' "$(active)" "$M" "$(md5of "$TGT")" "$L" "$H" ;;
+    printf '%s|%s|%s|%s|%s|%s\n' "$(active)" "$M" "$(md5of "$TGT")" "$L" "$H" "$(aperture_state)" ;;
+  aperture)
+    # Manuel f/4.0 diyafram anahtari (kamera servisini yeniden baslatmaz)
+    case "$2" in
+      ""|get)      aperture_state ;;
+      on|f4.0|4.0) aperture_set on ;;
+      off|auto)    aperture_set off ;;
+      toggle)
+        if [ "$(aperture_state)" = f4.0 ]; then aperture_set off; else aperture_set on; fi ;;
+      *)
+        echo "kullanim: action.sh aperture [get|on|off|toggle]" >&2; exit 1 ;;
+    esac ;;
   lang)
     # Arayuz dili: hem kutucuk uygulamasi hem WebUI buradan okur.
     # SISTEM DILINDEN BAGIMSIZDIR; varsayilan Ingilizce.
@@ -213,10 +259,16 @@ case "$1" in
           pm install -r "$APK" >/dev/null 2>&1 || { echo "kurulamadi" >&2; exit 1; }
           if [ "$FRESH" = 1 ]; then R=kuruldu; else R=guncellendi; fi
         fi
-        # Kutucuklar YALNIZCA ilk kurulumda eklenir. Guncellemede eklenseydi
-        # kullanicinin Hizli Ayarlar duzeni her acilista bozulurdu; sirayi
-        # yeniden dizmek isteyen 'action.sh tiles order' calistirir.
-        [ "$FRESH" = 1 ] && tiles_add
+        # Kutucuklar ilk kurulumda eklenir. Guncellemede yalnizca yeni eklenen
+        # ApertureTile henuz panelde yoksa bir kez eklenir; sonraki acilislarda
+        # (R=guncel) kullanicinin Hizli Ayarlar duzenine dokunulmaz.
+        if [ "$FRESH" = 1 ]; then
+          tiles_add
+        elif [ "$R" = guncellendi ]; then
+          if ! settings get secure sysui_qs_tiles 2>/dev/null | grep -q "$PKG/\.ApertureTile"; then
+            cmd statusbar add-tile "$PKG/.ApertureTile" >/dev/null 2>&1
+          fi
+        fi
         # Toast'lar bildirimleri kapali uygulamalarda bastiriliyor
         pm grant "$PKG" android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
         cmd appops set "$PKG" POST_NOTIFICATION allow >/dev/null 2>&1
@@ -226,10 +278,10 @@ case "$1" in
         printf '%s, baslatici=%s
 ' "$R" "$(launcher_sync)" ;;
       order)
-        # Uc kutucugu WebUI sirasina dizer. Kullanicinin duzenini BILEREK
+        # Dort kutucugu WebUI sirasina dizer. Kullanicinin duzenini BILEREK
         # bozar; bu yuzden yalnizca elle cagrilir.
         tiles_order
-        echo "kutucuk sirasi: DCG LN4 LN2" ;;
+        echo "kutucuk sirasi: DCG LN4 LN2 f/4.0" ;;
       sync)
         # Baslatici gorunurlugunu kurala gore tazeler (service.sh kullanir).
         launcher_sync ;;
@@ -258,6 +310,6 @@ case "$1" in
         echo "kullanim: action.sh tiles {install|order|sync|show|hide|status}" >&2; exit 1 ;;
     esac ;;
   *)
-    echo "kullanim: action.sh {get|list|state <mod>|set <mod>|toggle <mod>|info|lang|tiles}" >&2
+    echo "kullanim: action.sh {get|list|state <mod>|set <mod>|toggle <mod>|info|aperture|lang|tiles}" >&2
     exit 1 ;;
 esac

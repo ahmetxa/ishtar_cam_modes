@@ -219,6 +219,7 @@ public abstract class BaseTile extends TileService {
                 // kutucuk Hizli Ayarlar'a eklenmemis olabilir
             }
         }
+        ApertureTile.refresh(ctx);
     }
 
     private static void broadcast(final String current) {

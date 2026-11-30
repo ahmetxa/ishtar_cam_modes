@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IMX989 Camera Modes</title>
+<title>13 Ultra Camera Tools</title>
 <style>
   :root{
     --bg:#f4f5f7; --card:#ffffff; --fg:#14161a; --dim:#5b6472; --line:#e2e5ea;
@@ -71,6 +71,8 @@
   .note.show{display:block}
   .note b{font-weight:700}
 
+  .sec-lbl{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);margin:18px 2px 8px}
+
   details{margin-top:20px}
   summary{color:var(--dim);font-size:13px;cursor:pointer;padding:6px 2px;list-style:none}
   summary::-webkit-details-marker{display:none}
@@ -91,8 +93,8 @@
 
 <header>
   <div class="htxt">
-    <h1 id="t-title">IMX989 Camera Modes</h1>
-    <div class="sub" id="t-sub">Xiaomi 13 Ultra &middot; main camera sensor driver</div>
+    <h1 id="t-title">13 Ultra Camera Tools</h1>
+    <div class="sub" id="t-sub">Xiaomi 13 Ultra &middot; sensor modes &amp; manual aperture</div>
   </div>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en">EN</button>
@@ -112,6 +114,15 @@
 
 <div class="note" id="note"></div>
 
+<div class="sec-lbl" id="t-lens">Lens control</div>
+<button type="button" class="btn" id="btn-aperture" aria-pressed="false">
+  <span class="body">
+    <span class="name" id="ap-name">Aperture f/4.0</span>
+    <div class="desc" id="ap-desc">Lock main lens to f/4.0 (instant, no camera restart). Off = Auto.</div>
+  </span>
+  <span class="pill" id="ap-pill">AUTO</span>
+</button>
+
 <details>
   <summary id="t-more">Other modes (experimental / reference)</summary>
   <div class="grid" id="extra"></div>
@@ -127,8 +138,8 @@ const SWITCH_SECONDS = 12;
    Tercih modulun lang dosyasinda tutulur; kutucuk uygulamasi da oradan okur. */
 const I18N = {
   en: {
-    title: 'IMX989 Camera Modes',
-    sub: 'Xiaomi 13 Ultra · main camera sensor driver',
+    title: '13 Ultra Camera Tools',
+    sub: 'Xiaomi 13 Ultra · sensor modes & manual aperture',
     active: 'active mode',
     more: 'Other modes (experimental / reference)',
     loading: 'loading…',
@@ -148,12 +159,20 @@ const I18N = {
       ln4f: ['LN4', '12-bit + low noise 4. Same quality, but 1/20 instead of 1/25.'],
       ln2f: ['LN2', '12-bit + low noise 2. Lengthens exposure the most.']
     },
+    lensSection: 'Lens control',
+    apertureName: 'Aperture f/4.0',
+    apertureDesc: 'Lock main lens to f/4.0 (instant, no camera restart). Off = Auto.',
+    apertureOn: 'Aperture f/4.0',
+    apertureOff: 'Aperture Auto',
+    apertureFail: 'Aperture switch failed',
+    auto: 'AUTO',
+    f40: 'f/4.0',
     stock: 'Stock',
     on: 'ON', off: 'OFF'
   },
   tr: {
-    title: 'IMX989 Kamera Modları',
-    sub: 'Xiaomi 13 Ultra · ana kamera sensör sürücüsü',
+    title: '13 Ultra Camera Tools',
+    sub: 'Xiaomi 13 Ultra · sensör modları ve manuel diyafram',
     active: 'etkin mod',
     more: 'Diğer modlar (deneysel / referans)',
     loading: 'yükleniyor…',
@@ -173,6 +192,14 @@ const I18N = {
       ln4f: ['LN4', '12-bit + düşük gürültü 4. Aynı kalite, poz 1/25 yerine 1/20.'],
       ln2f: ['LN2', '12-bit + düşük gürültü 2. Pozu en çok uzatan seçenek.']
     },
+    lensSection: 'Lens kontrolü',
+    apertureName: 'Diyafram f/4.0',
+    apertureDesc: 'Ana lensi f/4.0 değerine sabitler (anında, yeniden başlatmasız). Kapalı = Otomatik.',
+    apertureOn: 'Diyafram f/4.0',
+    apertureOff: 'Diyafram Otomatik',
+    apertureFail: 'Diyafram değişimi başarısız',
+    auto: 'OTO',
+    f40: 'f/4.0',
     stock: 'Stok',
     on: 'AÇIK', off: 'KAPALI'
   }
@@ -181,7 +208,7 @@ const I18N = {
 const MAIN_MODES = ['dcgB', 'ln4f', 'ln2f'];
 const EXTRA = ['stock', 'dcgA', 'ln2s', 'ln4s', 'ln2', 'ln4'];
 
-let lang = 'en', current = null, busy = false;
+let lang = 'en', current = null, aperture = null, busy = false, apBusy = false;
 const T = () => I18N[lang];
 
 function exec(cmd){
@@ -225,6 +252,9 @@ function applyLanguage(){
   document.getElementById('t-title').textContent = t.title;
   document.getElementById('t-sub').textContent = t.sub;
   document.getElementById('t-active').textContent = t.active;
+  document.getElementById('t-lens').textContent = t.lensSection;
+  document.getElementById('ap-name').textContent = t.apertureName;
+  document.getElementById('ap-desc').textContent = t.apertureDesc;
   document.getElementById('t-more').textContent = t.more;
   document.getElementById('note').innerHTML = t.note;
   document.querySelectorAll('.lang button').forEach(b=>{
@@ -254,6 +284,10 @@ function render(){
     const p = el.querySelector('.pill');
     if (p) p.textContent = on ? t.on : t.off;
   });
+  const apBtn = document.getElementById('btn-aperture');
+  const apOn = aperture === 'f4.0';
+  apBtn.setAttribute('aria-pressed', apOn ? 'true' : 'false');
+  document.getElementById('ap-pill').textContent = apOn ? t.f40 : t.auto;
 }
 
 async function refresh(){
@@ -262,12 +296,32 @@ async function refresh(){
     document.getElementById('cur').textContent = r.stderr || '—';
     return;
   }
-  const [mode, mount, md5, l] = r.stdout.split('|');
+  const [mode, mount, md5, l, _hal, ap] = r.stdout.split('|');
   current = mode;
+  if (ap === 'f4.0' || ap === 'auto') { aperture = ap; }
   if (l === 'tr' || l === 'en') { lang = l; }
   document.getElementById('meta').innerHTML =
     T().mount + ': <code>' + mount + '</code><br>' + T().md5 + ': <code>' + (md5 || '-') + '</code>';
   applyLanguage();
+}
+
+async function toggleAperture(){
+  if (apBusy) return;
+  apBusy = true;
+  const apBtn = document.getElementById('btn-aperture');
+  apBtn.classList.add('busy');
+  const r = await exec(ACT + ' aperture toggle');
+  apBusy = false;
+  apBtn.classList.remove('busy');
+  const t = T();
+  if (r.errno === 0 && (r.stdout === 'f4.0' || r.stdout === 'auto')) {
+    aperture = r.stdout;
+    render();
+    toast(aperture === 'f4.0' ? t.apertureOn : t.apertureOff);
+  } else {
+    await refresh();
+    toast(t.apertureFail);
+  }
 }
 
 async function run(cmd, target){
@@ -309,6 +363,7 @@ function build(){
     b.onclick = ()=> run(ACT + ' toggle ' + id, current === id ? 'stock' : id);
     main.appendChild(b);
   });
+  document.getElementById('btn-aperture').onclick = toggleAperture;
   const ex = document.getElementById('extra');
   EXTRA.forEach(id=>{
     const b = document.createElement('button');

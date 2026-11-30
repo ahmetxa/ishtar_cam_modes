@@ -321,6 +321,7 @@ public class WebUiActivity extends Activity {
                     }
                     if (rc == 0 && (cleanCmd.contains(" set ")
                             || cleanCmd.contains(" toggle ")
+                            || cleanCmd.contains(" aperture ")
                             || cleanCmd.contains(" lang "))) {
                         BaseTile.refreshAll(getApplicationContext());
                     }
@@ -404,11 +405,11 @@ public class WebUiActivity extends Activity {
                 + ".pri{background:var(--pri);color:#fff;border-color:var(--pri)}"
                 + ".sec{background:var(--card);color:var(--fg)}"
                 + "</style></head><body>"
-                + "<h1>IMX989 Camera Modes</h1>"
-                + "<p>Xiaomi 13 Ultra &middot; main camera sensor driver</p>"
+                + "<h1>13 Ultra Camera Tools</h1>"
+                + "<p>Xiaomi 13 Ultra &middot; camera tools</p>"
                 + "<div class='card'>"
                 + "<div class='badge'>Root izni gerekli / Root access required</div>"
-                + "<div class='step'>1. SukiSU-Ultra &rarr; Superuser &rarr; IMX989 Camera Modes</div>"
+                + "<div class='step'>1. SukiSU-Ultra &rarr; Superuser &rarr; 13 Ultra Camera Tools</div>"
                 + "<p>K&ouml;k yetkisini a&ccedil;t&#305;ktan sonra geri d&ouml;n&uuml;n; aray&uuml;z ve H&#305;zl&#305; Ayarlar kutucuklar&#305; otomatik etkinle&#351;ir.</p>"
                 + "<p>Enable Superuser permission, then return here; both the UI and Quick Settings tiles will activate automatically.</p>"
                 + "</div>"

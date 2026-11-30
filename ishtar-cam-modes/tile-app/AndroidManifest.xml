@@ -8,8 +8,8 @@
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.ishtar.cammodes"
-    android:versionCode="11"
-    android:versionName="2.1">
+    android:versionCode="12"
+    android:versionName="2.2">
 
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
 
@@ -101,6 +101,17 @@
             android:name=".Ln2Tile"
             android:label="@string/tile_ln2"
             android:icon="@drawable/ic_ln2"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".ApertureTile"
+            android:label="@string/tile_aperture"
+            android:icon="@drawable/ic_aperture"
             android:exported="true"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
